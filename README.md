@@ -78,6 +78,13 @@ Une base PostgreSQL locale ou une branche Neon est nécessaire.
 | `pnpm content:validate` | Valider les contenus             |
 | `pnpm content:verify`   | Vérifier les extraits Java en CI |
 
+Pour lancer les tests E2E la première fois :
+
+```bash
+pnpm exec playwright install chromium
+pnpm test:e2e
+```
+
 ## Structure
 
 ```text
