@@ -83,6 +83,10 @@ pnpm typecheck
 pnpm test
 pnpm test:e2e
 pnpm format
+pnpm db:up
+pnpm db:down
+pnpm db:logs
+pnpm db:studio
 pnpm db:generate
 pnpm db:migrate
 pnpm db:seed

@@ -53,13 +53,25 @@ Copier `.env.example` vers `.env.local` et renseigner les valeurs. Ne jamais com
 
 ### Base de données
 
+En local, démarrer PostgreSQL via Docker :
+
 ```bash
-pnpm db:generate
+pnpm db:up
+cp .env.example .env.local
+# vérifier DATABASE_URL et DIRECT_URL
 pnpm db:migrate
 pnpm db:seed
 ```
 
-Une base PostgreSQL locale ou une branche Neon est nécessaire.
+En production, utiliser Neon : `DATABASE_URL` est l'URL pooled et `DIRECT_URL`
+l'URL directe utilisée pour les migrations.
+
+```bash
+pnpm db:generate   # générer une migration
+pnpm db:migrate    # appliquer les migrations
+pnpm db:down       # arrêter le conteneur local
+pnpm db:logs       # suivre les logs PostgreSQL
+```
 
 ## Scripts
 

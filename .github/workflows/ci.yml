@@ -16,6 +16,20 @@ jobs:
   quality:
     name: Lint, types, tests, build
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: teachmecode
+          POSTGRES_PASSWORD: teachmecode
+          POSTGRES_DB: teachmecode
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U teachmecode -d teachmecode"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -39,6 +53,30 @@ jobs:
 
       - name: Typecheck
         run: pnpm typecheck
+
+      - name: Check migrations
+        run: |
+          pnpm db:generate
+          if [ -n "$(git status --porcelain -- drizzle)" ]; then
+            echo "::error::Migrations non committées. Lancez pnpm db:generate et committez le résultat."
+            git status --porcelain -- drizzle
+            exit 1
+          fi
+        env:
+          DATABASE_URL: postgresql://teachmecode:teachmecode@localhost:5432/teachmecode
+          DIRECT_URL: postgresql://teachmecode:teachmecode@localhost:5432/teachmecode
+
+      - name: Apply migrations
+        run: pnpm db:migrate
+        env:
+          DATABASE_URL: postgresql://teachmecode:teachmecode@localhost:5432/teachmecode
+          DIRECT_URL: postgresql://teachmecode:teachmecode@localhost:5432/teachmecode
+
+      - name: Seed
+        run: pnpm db:seed
+        env:
+          DATABASE_URL: postgresql://teachmecode:teachmecode@localhost:5432/teachmecode
+          DIRECT_URL: postgresql://teachmecode:teachmecode@localhost:5432/teachmecode
 
       - name: Unit tests
         run: pnpm test

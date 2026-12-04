@@ -1,5 +1,7 @@
 import { pgTable, text, timestamp } from "drizzle-orm/pg-core";
 
+export * from "./auth-schema";
+
 /**
  * Table de métadonnées applicatives.
  * Les tables métier seront ajoutées au fil des milestones M0 à M7.
