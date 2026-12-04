@@ -60,7 +60,7 @@ src/
   lib/                 Auth, R2, rate limiting, i18n, sécurité, utilitaires
 content/               Contenus seedés et manifestes de vérification Java
 docs/                  Brief, architecture, modèle de contenu, sécurité, ADRs
-scripts/               Seed, validation de contenu, vérification Java, GitHub
+scripts/               Seed, validation de contenu, vérification Java
 .opencode/skills/      Skills projet chargeables par les agents
 ```
 
@@ -88,7 +88,6 @@ pnpm db:migrate
 pnpm db:seed
 pnpm content:validate
 pnpm content:verify
-pnpm github:sync
 ```
 
 Avant de considérer une tâche terminée : `pnpm lint`, `pnpm typecheck`, `pnpm test` et `pnpm build` doivent passer.

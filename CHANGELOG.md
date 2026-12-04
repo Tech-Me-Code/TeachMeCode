@@ -15,3 +15,7 @@ et le projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 - Templates GitHub, labels, milestones et backlog initial.
 - Squelette Next.js 16, TypeScript strict, Tailwind CSS 4.
 - Configuration Drizzle, Vitest, Playwright, Prettier.
+
+### Removed
+
+- Script de bootstrap GitHub `scripts/github/sync.mjs`, devenu inutile : GitHub est la source de vérité pour les labels, milestones et issues.

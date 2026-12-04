@@ -63,21 +63,20 @@ Une base PostgreSQL locale ou une branche Neon est nécessaire.
 
 ## Scripts
 
-| Commande                | Rôle                                      |
-| ----------------------- | ----------------------------------------- |
-| `pnpm dev`              | Serveur de développement                  |
-| `pnpm build`            | Build de production                       |
-| `pnpm lint`             | ESLint                                    |
-| `pnpm typecheck`        | TypeScript                                |
-| `pnpm test`             | Tests unitaires Vitest                    |
-| `pnpm test:e2e`         | Tests Playwright                          |
-| `pnpm format`           | Prettier                                  |
-| `pnpm db:generate`      | Générer une migration                     |
-| `pnpm db:migrate`       | Appliquer les migrations                  |
-| `pnpm db:seed`          | Seed de démonstration                     |
-| `pnpm content:validate` | Valider les contenus                      |
-| `pnpm content:verify`   | Vérifier les extraits Java en CI          |
-| `pnpm github:sync`      | Synchroniser labels, milestones et issues |
+| Commande                | Rôle                             |
+| ----------------------- | -------------------------------- |
+| `pnpm dev`              | Serveur de développement         |
+| `pnpm build`            | Build de production              |
+| `pnpm lint`             | ESLint                           |
+| `pnpm typecheck`        | TypeScript                       |
+| `pnpm test`             | Tests unitaires Vitest           |
+| `pnpm test:e2e`         | Tests Playwright                 |
+| `pnpm format`           | Prettier                         |
+| `pnpm db:generate`      | Générer une migration            |
+| `pnpm db:migrate`       | Appliquer les migrations         |
+| `pnpm db:seed`          | Seed de démonstration            |
+| `pnpm content:validate` | Valider les contenus             |
+| `pnpm content:verify`   | Vérifier les extraits Java en CI |
 
 ## Structure
 
