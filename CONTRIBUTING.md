@@ -58,6 +58,8 @@ content(java): add variables lesson
 - Ajouter une capture pour les changements UI.
 - Remplir la checklist de la PR.
 - Ne pas merger sans CI verte.
+- `main` est protégée : PR obligatoire, CI verte, 0 approbation, historique linéaire. Les admins sont soumis aux mêmes règles.
+- Les GitHub Actions sont épinglées par SHA ; ne pas remplacer un SHA par un tag flottant.
 
 ## Contenu pédagogique
 

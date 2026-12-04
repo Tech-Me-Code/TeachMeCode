@@ -155,7 +155,7 @@ Avant de considérer une tâche terminée : `pnpm lint`, `pnpm typecheck`, `pnpm
 6. Mettre à jour le milestone et les labels si nécessaire.
 7. Merger après CI verte et revue. Ne pas pousser directement sur `main`.
 
-Le dépôt est privé au démarrage : la protection de branche, CodeQL et le secret scanning seront activés lors du passage en public (voir M6). En attendant, le workflow PR reste obligatoire par convention.
+Le dépôt est public et `main` est protégée : PR obligatoire, CI verte, 0 approbation, règles appliquées aux admins, historique linéaire, force push et suppression bloqués, conversations à résoudre. Les GitHub Actions sont épinglées par SHA et restreintes ; CodeQL, le secret scanning et la push protection sont actifs. Les PR de forks externes nécessitent une approbation avant exécution.
 
 ## Definition of Done
 

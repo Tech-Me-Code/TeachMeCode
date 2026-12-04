@@ -98,7 +98,7 @@ Le suivi opérationnel vit dans les **milestones et issues GitHub** :
 - [ ] E2E des parcours critiques.
 - [ ] Cache ISR, revalidation, recherche PostgreSQL.
 - [ ] Revue sécurité, sauvegarde/restauration.
-- [ ] Passage en public : protection de branche, CodeQL, secret scanning.
+- [x] Passage en public : protection de branche, CodeQL, secret scanning, Dependabot et Actions épinglées.
 - [ ] Documentation de déploiement et rollback.
 
 **Sortie** : parcours critique stable, accessibilité vérifiée, dépôt public et sécurisé.
