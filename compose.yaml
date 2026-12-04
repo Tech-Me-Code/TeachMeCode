@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: teachmecode-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: teachmecode
+      POSTGRES_PASSWORD: teachmecode
+      POSTGRES_DB: teachmecode
+    ports:
+      - "5432:5432"
+    volumes:
+      - teachmecode-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U teachmecode -d teachmecode"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  teachmecode-postgres:

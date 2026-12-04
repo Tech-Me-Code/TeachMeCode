@@ -122,6 +122,15 @@ En v1, Java déclare `execute: false`, `compile: false`, `tests: false`. L'UI af
 
 Le contrat d'exécution est un stub versionné. Aucun adaptateur serveur ou local n'est actif.
 
+## Base de données
+
+- Développement local : PostgreSQL 17 via `compose.yaml`.
+- Production : Neon, avec `DATABASE_URL` (pooled) pour l'application et `DIRECT_URL` (directe) pour les migrations.
+- Client : `pg` + Drizzle, pool conservé sur `globalThis` en développement.
+- Schéma : `auth-schema.ts` (Better Auth, plugin admin et champs applicatifs) et `app_meta`.
+- Migrations générées avec `drizzle-kit generate`, relues puis appliquées explicitement avec `drizzle-kit migrate`.
+- Aucune migration automatique au démarrage de l'application.
+
 ## Déploiement
 
 - Vercel pour Next.js.

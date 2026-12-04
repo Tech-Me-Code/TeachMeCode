@@ -15,6 +15,9 @@ et le projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 - Templates GitHub, labels, milestones et backlog initial.
 - Squelette Next.js 16, TypeScript strict, Tailwind CSS 4.
 - Configuration Drizzle, Vitest, Playwright, Prettier.
+- PostgreSQL local via Docker Compose, client `pg` + Drizzle.
+- Schéma Better Auth (core, plugin admin, champs applicatifs) et migration initiale.
+- CI avec service PostgreSQL, vérification des migrations et seed.
 
 ### Removed
 
