@@ -22,6 +22,7 @@ et le projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 - Proxy Next.js pour la redirection optimiste des routes protégées.
 - Rôles `user`, `moderator`, `admin`, permissions explicites et bootstrap via `ADMIN_EMAILS`.
 - Pages protégées `/studio` et `/admin`.
+- CSP hybride (publique statique / privée à nonce) et en-têtes de sécurité HTTP.
 
 ### Removed
 
