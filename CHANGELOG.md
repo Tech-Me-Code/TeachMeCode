@@ -20,6 +20,8 @@ et le projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 - CI avec service PostgreSQL, vérification des migrations et seed.
 - Better Auth OAuth GitHub/Google, session serveur, pages connexion et tableau de bord.
 - Proxy Next.js pour la redirection optimiste des routes protégées.
+- Rôles `user`, `moderator`, `admin`, permissions explicites et bootstrap via `ADMIN_EMAILS`.
+- Pages protégées `/studio` et `/admin`.
 
 ### Removed
 
