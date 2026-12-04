@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { LayoutDashboard, LogOut } from "lucide-react";
+import { LayoutDashboard, LogOut, PenSquare, ShieldCheck } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
+import { isModeratorOrAdmin } from "@/domain/auth/roles";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -42,6 +43,7 @@ export function UserMenu() {
   }
 
   const user = session.user;
+  const isStaff = isModeratorOrAdmin(user.role);
 
   async function signOut() {
     await authClient.signOut();
@@ -78,6 +80,20 @@ export function UserMenu() {
             Tableau de bord
           </Link>
         </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link href="/studio">
+            <PenSquare aria-hidden="true" />
+            Studio
+          </Link>
+        </DropdownMenuItem>
+        {isStaff ? (
+          <DropdownMenuItem asChild>
+            <Link href="/admin">
+              <ShieldCheck aria-hidden="true" />
+              Administration
+            </Link>
+          </DropdownMenuItem>
+        ) : null}
         <DropdownMenuSeparator />
         <DropdownMenuItem variant="destructive" onSelect={() => void signOut()}>
           <LogOut aria-hidden="true" />

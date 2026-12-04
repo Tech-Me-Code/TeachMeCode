@@ -20,6 +20,9 @@
 ## Autorisation
 
 - Rôles : `user`, `moderator`, `admin`.
+- `moderator` : liste et lecture des utilisateurs, bannissement, révocation de sessions.
+- `admin` : toutes les permissions du plugin admin.
+- `ADMIN_EMAILS` : promotion initiale côté serveur, jamais modifiable depuis le client.
 - `creator_verified_at` est une capacité, pas un rôle admin.
 - Chaque Server Action et Route Handler vérifie l'identité et la propriété.
 - Les brouillons ne sont visibles que par leur auteur et les admins.

@@ -1,9 +1,11 @@
 import { betterAuth } from "better-auth";
 import { nextCookies } from "better-auth/next-js";
-import { admin } from "better-auth/plugins";
+import { admin as adminPlugin } from "better-auth/plugins";
 import { drizzleAdapter } from "@better-auth/drizzle-adapter";
 import { db } from "@/db/client";
 import * as schema from "@/db/schema";
+import { isAdminEmail } from "@/domain/auth/roles";
+import { ac, admin as adminRole, moderator, user as userRole } from "@/lib/permissions";
 
 const githubClientId = process.env.GITHUB_CLIENT_ID;
 const githubClientSecret = process.env.GITHUB_CLIENT_SECRET;
@@ -81,6 +83,28 @@ export const auth = betterAuth({
       },
     },
   },
-  plugins: [admin(), nextCookies()],
+  databaseHooks: {
+    user: {
+      create: {
+        before: async (user) => {
+          if (isAdminEmail(user.email, process.env.ADMIN_EMAILS)) {
+            return { data: { ...user, role: "admin" } };
+          }
+        },
+      },
+    },
+  },
+  plugins: [
+    adminPlugin({
+      ac,
+      roles: {
+        admin: adminRole,
+        moderator,
+        user: userRole,
+      },
+      defaultRole: "user",
+    }),
+    nextCookies(),
+  ],
   trustedOrigins: trustedOrigins.length > 0 ? trustedOrigins : ["http://localhost:3000"],
 });
