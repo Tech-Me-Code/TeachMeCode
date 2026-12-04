@@ -110,16 +110,30 @@ https://github.com/Tech-Me-Code/TeachMeCode/security/advisories/new
 
 Ne jamais ouvrir d'issue publique pour une vulnérabilité non corrigée.
 
+## Protections du dépôt
+
+Le dépôt est public et applique les protections suivantes :
+
+- `main` protégée : PR obligatoire, CI verte requise, 0 approbation, règles appliquées aux admins, historique linéaire, force push et suppression bloqués, conversations à résoudre.
+- GitHub Actions épinglées par SHA, permissions par défaut en lecture, actions restreintes et approbation requise pour les workflows des forks externes.
+- Secret scanning et push protection activés.
+- Dependabot alerts et security updates activés.
+- CodeQL activé pour JavaScript/TypeScript.
+- Signalement privé de vulnérabilités activé.
+- Branches Dependabot supprimées après fusion ou fermeture.
+
+Toute exception à ces règles doit être justifiée dans une PR et documentée ici.
+
 ## Avant le passage en public
 
-- `gitleaks` sur l'historique.
-- Aucun secret dans les issues, PR ou logs.
-- Protection de branche activée.
-- CodeQL et secret scanning activés.
-- Dependabot activé.
-- Revue des dépendances.
-- Politique de confidentialité et de modération publiées.
-- Sauvegarde et restauration testées.
+- [x] Scan des secrets dans les fichiers suivis et l'historique.
+- [x] Aucun `.env` réel suivi ; seul `.env.example` est présent.
+- [x] Protection de branche préparée.
+- [x] CodeQL et secret scanning préparés.
+- [x] Dependabot configuré.
+- [x] Licences AGPL-3.0 et CC BY-SA 4.0.
+- [ ] Politique de confidentialité et de modération publiées.
+- [ ] Sauvegarde et restauration testées.
 
 ## Risques résiduels acceptés
 
