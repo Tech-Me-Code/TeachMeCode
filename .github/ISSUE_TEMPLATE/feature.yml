@@ -1,0 +1,73 @@
+name: Fonctionnalité
+description: Proposer une fonctionnalité ou une amélioration
+title: "[Feature] "
+labels: ["type:feature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci de décrire le besoin avant la solution. Vérifiez qu'une issue équivalente n'existe pas déjà.
+  - type: textarea
+    id: context
+    attributes:
+      label: Contexte
+      description: Quel problème ou besoin cette fonctionnalité adresse-t-elle ?
+      placeholder: En tant que..., je veux..., afin de...
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Périmètre proposé
+      description: Ce qui est inclus et ce qui ne l'est pas.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critères d'acceptation
+      description: Liste vérifiable de ce qui doit fonctionner.
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+  - type: textarea
+    id: security
+    attributes:
+      label: Impact sécurité et vie privée
+      description: Autorisation, validation, XSS, uploads, données personnelles.
+      placeholder: Aucun impact identifié / décrire les contrôles.
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: Stratégie de test
+      description: Tests unitaires, intégration, E2E, accessibilité.
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dépendances
+      description: Issues ou décisions préalables.
+      placeholder: Aucune / #...
+  - type: dropdown
+    id: area
+    attributes:
+      label: Zone
+      options:
+        - auth
+        - content
+        - catalog
+        - learning
+        - studio
+        - moderation
+        - admin
+        - infra
+        - ui
+        - privacy
+        - runner
+    validations:
+      required: true

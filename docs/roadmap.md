@@ -1,0 +1,131 @@
+# Roadmap — TeachMeCode v1
+
+Le suivi opérationnel vit dans les **milestones et issues GitHub** :
+<https://github.com/Tech-Me-Code/TeachMeCode/milestones>
+
+## M0 — Socle technique
+
+**Objectif** : application déployable, authentifiée, connectée à PostgreSQL, avec CI et socle de sécurité.
+
+- [ ] Dépôt, Next.js, TypeScript strict, Tailwind, shadcn.
+- [ ] PostgreSQL/Neon, Drizzle, migrations.
+- [ ] Better Auth, OAuth GitHub/Google, liaison de comptes.
+- [ ] Rôles, plugin admin, bootstrap admin.
+- [ ] Design system, layout, navigation.
+- [ ] CSP, en-têtes de sécurité.
+- [ ] CI, Dependabot, documentation, licences.
+
+**Sortie** : connexion fonctionnelle, rôles, migrations, CI verte.
+
+## M1 — Contenu et catalogue
+
+**Objectif** : catalogue public et cours Java seedé.
+
+- [ ] Schémas Zod du cours et des exercices.
+- [ ] Tables de contenu versionné.
+- [ ] Seed des 2 modules de démonstration.
+- [ ] Registre des langages et capacités.
+- [ ] Catalogue, recherche, filtres.
+- [ ] Page cours et rendu des leçons BlockNote.
+- [ ] Upload R2 et route média protégée.
+- [ ] Vérification Java en CI.
+
+**Sortie** : un visiteur parcourt un cours et lit une leçon ; Java est affiché comme non exécutable.
+
+## M2 — Apprentissage et exercices
+
+**Objectif** : parcours complet jouable.
+
+- [ ] Contrat du moteur d'exercices.
+- [ ] Quiz, predict, Parsons, fill, debug.
+- [ ] Tentatives, feedback, indices, solution.
+- [ ] Inscription, progression, reprise.
+- [ ] XP, niveaux, anti-farming.
+- [ ] Dashboard apprenant.
+- [ ] Tests des évaluateurs et réévaluation serveur.
+
+**Sortie** : un apprenant termine une leçon, reçoit du feedback, gagne de l'XP et retrouve sa progression.
+
+## M3 — Studio cours
+
+**Objectif** : créer un cours depuis l'interface.
+
+- [ ] Liste et création de cours.
+- [ ] BlockNote et blocs personnalisés.
+- [ ] Arborescence modules/leçons.
+- [ ] Sélecteur et référence d'exercices.
+- [ ] Aperçu apprenant et validation.
+- [ ] Brouillon, publication, snapshot immuable.
+- [ ] File de revue du premier contenu.
+- [ ] E2E de création.
+
+**Sortie** : un créateur compose, prévisualise, soumet et publie un cours.
+
+## M4 — Studio exercices
+
+**Objectif** : créer les cinq types d'exercices.
+
+- [ ] Shell de builder et validation commune.
+- [ ] Quiz + predict.
+- [ ] Parsons + fill.
+- [ ] Debug.
+- [ ] Indices, feedback, solution, licence.
+- [ ] Réutilisation multi-cours et attribution.
+- [ ] Tests de validation et prévisualisation.
+
+**Sortie** : les cinq types sont créables, validés, prévisualisables et jouables.
+
+## M5 — Modération et administration
+
+**Objectif** : protéger la communauté et le catalogue.
+
+- [ ] Signalements contenu/utilisateur/image.
+- [ ] Masquage, dépublication, suspension.
+- [ ] Gestion utilisateurs, rôles, créateurs vérifiés.
+- [ ] Journal d'audit.
+- [ ] Quotas et rate limits.
+- [ ] E2E de modération.
+
+**Sortie** : un signalement mène à un masquage tracé ; le premier contenu est approuvé.
+
+## M6 — Conformité et qualité
+
+**Objectif** : lancer publiquement dans de bonnes conditions.
+
+- [ ] Export JSON et suppression de compte.
+- [ ] Pages légales et politique de conservation.
+- [ ] Audit WCAG 2.2 AA.
+- [ ] E2E des parcours critiques.
+- [ ] Cache ISR, revalidation, recherche PostgreSQL.
+- [ ] Revue sécurité, sauvegarde/restauration.
+- [ ] Passage en public : protection de branche, CodeQL, secret scanning.
+- [ ] Documentation de déploiement et rollback.
+
+**Sortie** : parcours critique stable, accessibilité vérifiée, dépôt public et sécurisé.
+
+## M7 — Extensions et contrats
+
+**Objectif** : préparer la suite sans la construire.
+
+- [ ] Contrat runner v1, OpenAPI, adaptateur stub.
+- [ ] Guide d'ajout d'un type d'exercice.
+- [ ] Guide d'ajout d'un langage/runtime.
+- [ ] ADRs.
+
+**Sortie** : les contrats et procédures sont documentés et testés.
+
+## Contenu Java v1
+
+- Module 0 — Découvrir un programme Java (3 leçons).
+- Module 1 — Variables et expressions (4 leçons).
+- Boss challenge de synthèse.
+- 20 exercices : 5 quiz, 4 predict, 4 Parsons, 4 fill, 3 debug.
+
+## Après la v1
+
+- Plus de modules Java.
+- Commentaires, avis et revue de code communautaire.
+- Exécution Java via runner serveur sandboxé ou Local Runner.
+- Autres langages et registre étendu.
+- Compétences, révisions espacées, streaks.
+- Email transactionnel et notifications.

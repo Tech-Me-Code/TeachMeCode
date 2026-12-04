@@ -1,0 +1,129 @@
+# Sécurité et vie privée — TeachMeCode
+
+## Principes
+
+- Tout contenu utilisateur est non fiable.
+- Toute décision d'autorisation est prise côté serveur.
+- Le refus est le comportement par défaut.
+- On ne collecte que les données nécessaires.
+- Aucune exécution de code en v1.
+
+## Authentification
+
+- OAuth GitHub et Google uniquement.
+- Scopes minimaux : identité et email.
+- Liaison de comptes uniquement si l'email est vérifié par le fournisseur.
+- Sessions httpOnly, `secure`, `sameSite=lax`.
+- Révocation des sessions au bannissement.
+- Pas de mot de passe stocké en v1.
+
+## Autorisation
+
+- Rôles : `user`, `moderator`, `admin`.
+- `creator_verified_at` est une capacité, pas un rôle admin.
+- Chaque Server Action et Route Handler vérifie l'identité et la propriété.
+- Les brouillons ne sont visibles que par leur auteur et les admins.
+- Les images non publiées ne sont pas servies publiquement.
+- Les actions admin sont journalisées dans `audit_log`.
+
+## Contenu riche
+
+- Stockage JSON BlockNote validé par Zod.
+- Rendu React, jamais de HTML brut.
+- Blocs inconnus rejetés ou ignorés.
+- Liens limités à `http`, `https`, `mailto`.
+- Images via une route média contrôlée.
+- CSP à nonce, `frame-ancestors 'none'`.
+
+## Uploads
+
+- Réservés aux créateurs vérifiés.
+- JPEG, PNG, WebP uniquement ; pas de SVG.
+- 4 Mo maximum.
+- Ré-encodage `sharp`, suppression EXIF.
+- Clé aléatoire, bucket privé.
+- Alt text obligatoire.
+- Signalement et masquage disponibles.
+
+## Rate limiting et abus
+
+- Authentification et callbacks OAuth.
+- Publication et mise à jour de contenu.
+- Signalements.
+- Uploads.
+- Soumissions de tentatives.
+- Recherche et endpoints publics coûteux.
+
+Implémentation v1 : table PostgreSQL avec fenêtre glissante, nettoyage périodique. Pas de Redis.
+
+## En-têtes HTTP
+
+- `Content-Security-Policy` avec nonce.
+- `Strict-Transport-Security`.
+- `X-Content-Type-Options: nosniff`.
+- `Referrer-Policy: strict-origin-when-cross-origin`.
+- `Permissions-Policy` minimal.
+- `frame-ancestors 'none'`.
+
+## Données personnelles
+
+Données collectées :
+
+- identifiant du fournisseur OAuth ;
+- nom d'affichage ;
+- email (liaison de comptes, jamais public) ;
+- avatar ;
+- préférences ;
+- progression et tentatives ;
+- contenus créés.
+
+Droits :
+
+- export JSON ;
+- suppression de compte ;
+- politique de confidentialité ;
+- conservation limitée des logs.
+
+Pas d'analytics, pas de cookie non essentiel, pas de publicité.
+
+## Journalisation
+
+- Logs applicatifs sans token, email ou contenu de code.
+- IP hachée si nécessaire pour le rate limiting ou l'audit.
+- Actions admin tracées avec acteur, cible, action, date.
+- Erreurs serveur sans payload utilisateur.
+
+## Sauvegardes
+
+- Neon PITR.
+- Versioning R2 ou copie périodique.
+- Test de restauration avant le lancement public.
+- Documentation de la procédure de rollback.
+
+## Signalement d'une vulnérabilité
+
+Utiliser les **advisories privées GitHub** :
+
+```text
+https://github.com/Tech-Me-Code/TeachMeCode/security/advisories/new
+```
+
+Ne jamais ouvrir d'issue publique pour une vulnérabilité non corrigée.
+
+## Avant le passage en public
+
+- `gitleaks` sur l'historique.
+- Aucun secret dans les issues, PR ou logs.
+- Protection de branche activée.
+- CodeQL et secret scanning activés.
+- Dependabot activé.
+- Revue des dépendances.
+- Politique de confidentialité et de modération publiées.
+- Sauvegarde et restauration testées.
+
+## Risques résiduels acceptés
+
+- Les corrigés sont inspectables : pas de certification à enjeu.
+- Pas d'antivirus dédié aux images : types limités et ré-encodage.
+- OAuth uniquement : récupération de compte assistée manuellement.
+- Vercel Hobby non commercial : migration à prévoir si le projet évolue.

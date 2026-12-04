@@ -1,0 +1,30 @@
+TeachMeCode
+Copyright (C) 2026 Tech-Me-Code contributors
+
+Ce projet est distribué sous GNU Affero General Public License v3.0 (AGPL-3.0).
+Le texte complet se trouve dans LICENSE.
+
+Les contenus pédagogiques publiés via la plateforme sont distribués sous
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
+Le texte complet se trouve dans CONTENT-LICENSE.
+
+Dépendances principales :
+
+- Next.js — MIT
+- React — MIT
+- Tailwind CSS — MIT
+- shadcn/ui — MIT
+- BlockNote — MPL-2.0
+- Drizzle ORM — Apache-2.0
+- Better Auth — MIT
+- Zod — MIT
+- CodeMirror — MIT
+- Shiki — MIT
+- Cloudflare R2 SDK (@aws-sdk/client-s3) — Apache-2.0
+- sharp — Apache-2.0
+- Vitest — MIT
+- Playwright — Apache-2.0
+
+Les mentions de licence des dépendances sont fournies par leurs paquets
+respectifs. Les fichiers BlockNote modifiés, le cas échéant, restent soumis à
+la MPL-2.0 et leurs modifications doivent être publiées.

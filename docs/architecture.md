@@ -1,0 +1,142 @@
+# Architecture — TeachMeCode
+
+## Contexte
+
+TeachMeCode est une plateforme communautaire d'apprentissage du développement. La v1 est une tranche verticale Java : catalogue, cours, leçons, exercices statiques, progression, XP et création de contenu.
+
+La v1 n'exécute aucun code. Elle prépare cependant les contrats nécessaires à l'ajout ultérieur d'un runner serveur sandboxé ou d'un Local Runner.
+
+## Objectifs d'architecture
+
+- **Sécurité** : autorisation serveur, contenu non fiable, uploads contrôlés, pas de HTML brut.
+- **Évolutivité** : types d'exercices et langages ajoutables sans réécrire le cœur.
+- **Maintenabilité** : monolithe modulaire, domaine pur, frontières explicites.
+- **Sobriété** : serverless, cache, pas d'exécution de code, pas d'IA, pas d'analytics.
+- **Portabilité** : PostgreSQL standard, pas d'API propriétaire indispensable.
+
+## Vue des composants
+
+```text
+Navigateur
+  └─ Next.js App Router
+       ├─ Server Components (lecture)
+       ├─ Server Actions (mutations)
+       ├─ Route Handlers (auth, média, health)
+       └─ Domaine TypeScript pur
+            ├─ Drizzle → PostgreSQL (Neon)
+            ├─ Better Auth → GitHub / Google
+            └─ R2 → images servies via route protégée
+```
+
+## Modules fonctionnels
+
+| Module        | Responsabilité                                             |
+| ------------- | ---------------------------------------------------------- |
+| Identité      | OAuth, sessions, profils, rôles, export/suppression        |
+| Catalogue     | Cours, challenges, recherche, filtres                      |
+| Apprentissage | Inscription, leçons, tentatives, feedback, progression, XP |
+| Studio        | Création de cours, d'exercices, aperçu, publication        |
+| Revue         | Premier contenu, approbation, créateur vérifié             |
+| Modération    | Signalements, masquage, suspension, audit                  |
+| Plateforme    | Registre des langages, contrat runner, configuration       |
+| Partagé       | Design system, i18n, validation, sécurité                  |
+
+## Frontières
+
+```text
+src/
+  app/          Routes et layouts
+  features/     Orchestration par module
+  domain/       Règles pures, sans React/DB/Next
+  db/           Schéma Drizzle, client, requêtes
+  lib/          Auth, R2, i18n, rate limiting, sécurité
+  components/   UI partagée
+content/        Contenus seedés et manifestes Java
+scripts/        Seed, validation, vérification, GitHub
+```
+
+Règles :
+
+- `domain/` ne dépend d'aucune infrastructure.
+- Les Server Actions et Route Handlers valident l'entrée, autorisent, puis appellent le domaine et la base.
+- Les composants React ne contiennent pas de règle métier profonde.
+- Les requêtes SQL restent dans `db/` ou dans la feature propriétaire.
+- Les contrats versionnés vivent dans `domain/`.
+
+## Flux principaux
+
+### Lecture d'une leçon
+
+1. Route publique `/cours/[slug]/lecons/[lessonId]`.
+2. Chargement de la version publiée et de l'inscription éventuelle.
+3. Rendu des blocs JSON par des composants React.
+4. Les exercices référencent une version d'exercice précise.
+
+### Soumission d'une tentative
+
+1. Server Action reçoit `exerciseVersionId` et la réponse.
+2. Validation Zod.
+3. Vérification de l'inscription et de la version.
+4. Réévaluation serveur avec l'évaluateur du domaine.
+5. Enregistrement de la tentative.
+6. Crédit XP si première réussite.
+7. Mise à jour de la progression.
+8. Retour du feedback.
+
+### Publication d'un cours
+
+1. Le brouillon est validé (schéma, références, blocs, exercices).
+2. Une transaction crée un snapshot `course_versions`.
+3. Le pointeur `current_published_version_id` est mis à jour.
+4. Les caches publics sont invalidés.
+5. L'ancienne version reste consultable pour les inscriptions épinglées.
+
+## Versionnement
+
+- `courses` et `exercises` sont des identités stables.
+- `course_versions` et `exercise_versions` sont immuables.
+- Les brouillons sont séparés.
+- Une inscription épingle une version de cours.
+- Les tentatives référencent une version d'exercice.
+- Les challenges sont réutilisables entre cours avec attribution.
+
+Voir [`docs/content-model.md`](content-model.md) et [`docs/adr/0003-content-versioning.md`](adr/0003-content-versioning.md).
+
+## Exécution et registre des langages
+
+Le registre déclare les capacités réelles :
+
+```ts
+type LanguageCapabilities = {
+  highlight: boolean;
+  edit: boolean;
+  execute: boolean;
+  compile: boolean;
+  tests: boolean;
+  stdin: boolean;
+  multiFile: boolean;
+};
+```
+
+En v1, Java déclare `execute: false`, `compile: false`, `tests: false`. L'UI affiche « exercices statiques — exécution non disponible ».
+
+Le contrat d'exécution est un stub versionné. Aucun adaptateur serveur ou local n'est actif.
+
+## Déploiement
+
+- Vercel pour Next.js.
+- Neon pour PostgreSQL.
+- Cloudflare R2 pour les médias.
+- GitHub Actions pour la CI.
+- Migrations exécutées explicitement, jamais au démarrage de l'application.
+
+## Décisions structurantes
+
+- Monolithe modulaire, pas de microservices.
+- PostgreSQL plutôt que D1 pour la portabilité.
+- BlockNote JSON, pas de HTML brut.
+- OAuth uniquement en v1.
+- Aucune exécution de code en v1.
+- Contenus versionnés et immuables.
+
+Voir [`docs/adr/`](adr/).

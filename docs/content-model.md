@@ -1,0 +1,217 @@
+# Modèle de contenu — TeachMeCode
+
+## Principes
+
+- Le contenu est un **document JSON validé par Zod**, jamais du HTML brut.
+- Les brouillons sont éditables ; les versions publiées sont **immuables**.
+- Un challenge est une entité autonome, réutilisable dans plusieurs cours.
+- Les versions d'exercice sont référencées explicitement dans les leçons.
+- Le contenu est en français ; le code Java suit les conventions anglaises.
+
+## Cours
+
+```ts
+type CourseDraft = {
+  schemaVersion: 1;
+  title: string;
+  slug: string;
+  description: string;
+  languageId: "java";
+  level: "debutant" | "intermediaire" | "avance";
+  categoryIds: string[];
+  technologyIds: string[];
+  objectives: string[];
+  prerequisites: string[];
+  estimatedMinutes: number;
+  license: "CC-BY-SA-4.0";
+  modules: ModuleDraft[];
+};
+
+type ModuleDraft = {
+  id: string; // UUID stable entre versions
+  title: string;
+  description?: string;
+  lessons: LessonDraft[];
+};
+
+type LessonDraft = {
+  id: string; // UUID stable entre versions
+  title: string;
+  objectives: string[];
+  blocks: BlockNoteDocument;
+};
+```
+
+### Blocs de leçon
+
+- `paragraph`
+- `heading`
+- `bulletListItem`
+- `numberedListItem`
+- `codeBlock` : `{ language, code, filename? }`
+- `quote`
+- `callout`
+- `image` : `mediaId`, `alt`, `caption?`
+- `divider`
+- `exerciseRef` : `{ exerciseVersionId, required, showHints }`
+
+`exerciseRef` pointe vers une version précise. La réutilisation conserve l'attribution à l'auteur d'origine.
+
+## Exercice
+
+```ts
+type ExerciseDefinition = {
+  schemaVersion: 1;
+  type: "quiz" | "predict" | "parsons" | "fill" | "debug";
+  languageId: "java";
+  title: string;
+  prompt: string;
+  difficulty: 1 | 2 | 3 | 4 | 5;
+  tags: string[];
+  payload: unknown;
+  solution: unknown;
+  hints: Array<{ order: number; text: string }>;
+  feedback: {
+    correct: string;
+    incorrect: string;
+    byOption?: Record<string, string>;
+  };
+  xp: number;
+};
+```
+
+### `quiz`
+
+```json
+{
+  "payload": {
+    "options": [
+      { "id": "a", "text": "int" },
+      { "id": "b", "text": "String" },
+      { "id": "c", "text": "boolean" }
+    ],
+    "multiple": false
+  },
+  "solution": { "correctOptionIds": ["a"] }
+}
+```
+
+### `predict`
+
+```json
+{
+  "payload": {
+    "code": "int x = 7;\nint y = 2;\nSystem.out.println(x / y);",
+    "options": [
+      { "id": "a", "text": "3" },
+      { "id": "b", "text": "3.5" },
+      { "id": "c", "text": "4" }
+    ]
+  },
+  "solution": { "correctOptionId": "a", "explanation": "La division de deux int est entière." }
+}
+```
+
+### `parsons`
+
+```json
+{
+  "payload": {
+    "lines": [
+      { "id": "l1", "text": "int total = 0;" },
+      { "id": "l2", "text": "for (int i = 1; i <= 3; i++) {" },
+      { "id": "l3", "text": "  total += i;" },
+      { "id": "l4", "text": "}" },
+      { "id": "l5", "text": "System.out.println(total);" }
+    ],
+    "distractors": [{ "id": "d1", "text": "  total -= i;" }]
+  },
+  "solution": { "order": ["l1", "l2", "l3", "l4", "l5"] }
+}
+```
+
+### `fill`
+
+```json
+{
+  "payload": {
+    "template": "int age = {{age}};\nSystem.out.println({{label}} + age);",
+    "blanks": [
+      { "id": "age", "caseSensitive": false, "trim": true },
+      { "id": "label", "caseSensitive": true, "trim": true }
+    ]
+  },
+  "solution": {
+    "answers": {
+      "age": ["21"],
+      "label": ["\"age = \""]
+    }
+  }
+}
+```
+
+### `debug`
+
+```json
+{
+  "payload": {
+    "code": "int[] notes = {12, 15, 9};\nfor (int i = 0; i <= notes.length; i++) {\n  System.out.println(notes[i]);\n}",
+    "question": "Quelle ligne provoque une erreur ?",
+    "options": [
+      { "id": "l1", "text": "Ligne 1" },
+      { "id": "l2", "text": "Ligne 2" },
+      { "id": "l3", "text": "Ligne 3" }
+    ]
+  },
+  "solution": {
+    "correctOptionId": "l2",
+    "explanation": "L'indice va jusqu'à notes.length inclus ; il faut i < notes.length."
+  }
+}
+```
+
+## Versionnement
+
+| Élément  | Identité           | Version                           |
+| -------- | ------------------ | --------------------------------- |
+| Cours    | `courses`          | `course_versions`                 |
+| Exercice | `exercises`        | `exercise_versions`               |
+| Leçon    | `lesson.id` stable | incluse dans le snapshot du cours |
+| Module   | `module.id` stable | inclus dans le snapshot du cours  |
+
+Règles :
+
+1. Publier un cours crée une `course_version` avec la structure complète.
+2. Publier un exercice crée une `exercise_version`.
+3. Une version publiée n'est jamais modifiée.
+4. Une inscription épingle une `course_version`.
+5. Une tentative épingle une `exercise_version`.
+6. Un cours peut référencer un challenge d'un autre auteur, avec attribution.
+
+## Validation
+
+`pnpm content:validate` vérifie :
+
+- schéma Zod ;
+- champs obligatoires ;
+- identifiants uniques ;
+- références d'exercices existantes ;
+- blocs autorisés ;
+- tailles maximales ;
+- licence et attribution ;
+- cohérence des indices et feedbacks.
+
+`pnpm content:verify` compile et exécute les extraits `runnable` avec Java 21.
+
+## Publication
+
+```text
+draft → in_review (premier contenu) → published
+              └→ changes_requested → draft
+published → hidden | archived
+```
+
+- Le premier contenu d'un créateur passe en revue.
+- Après approbation, le créateur est vérifié et peut publier immédiatement.
+- Les images sont réservées aux créateurs vérifiés.
+- Un contenu masqué reste consultable par son auteur et les admins.

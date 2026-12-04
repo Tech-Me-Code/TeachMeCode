@@ -1,0 +1,118 @@
+# TeachMeCode
+
+> **Learn. Code. Build. Share.**
+>
+> Plateforme communautaire, gratuite et open source pour apprendre le développement en pratiquant.
+
+TeachMeCode est en cours de construction. La v1 est une **tranche verticale Java** : catalogue, cours, leçons, exercices statiques, progression, XP et création de contenu communautaire.
+
+## État de la v1
+
+- [ ] Socle technique (auth, base, CI, sécurité)
+- [ ] Catalogue et contenu Java seedé
+- [ ] Cinq types d'exercices et progression
+- [ ] Studio de création de cours
+- [ ] Studio de création d'exercices
+- [ ] Modération et administration
+- [ ] Conformité, accessibilité et mise en public
+- [ ] Contrats d'extension
+
+Suivi : [milestones GitHub](https://github.com/Tech-Me-Code/TeachMeCode/milestones).
+
+## Ce que la v1 fait — et ne fait pas
+
+**Fait** : lire, tracer, prédire, réorganiser, compléter et corriger du Java 21 sans POO.
+
+**Ne fait pas** : exécuter ou compiler du Java, utiliser une IA, afficher des analytics, envoyer des emails, héberger du HTML brut.
+
+L'interface affiche toujours les capacités réelles. Aucun bouton « Exécuter » factice.
+
+## Stack
+
+- Next.js 16 App Router, React 19, TypeScript strict
+- Tailwind CSS 4, shadcn/ui, BlockNote
+- PostgreSQL (Neon), Drizzle ORM
+- Better Auth, OAuth GitHub/Google
+- Cloudflare R2, `sharp`
+- Vitest, Playwright, axe-core
+- Vercel, GitHub Actions
+
+## Démarrage
+
+```bash
+pnpm install
+cp .env.example .env.local
+pnpm dev
+```
+
+Ouvrir <http://localhost:3000>.
+
+### Variables d'environnement
+
+Copier `.env.example` vers `.env.local` et renseigner les valeurs. Ne jamais committer `.env.local`.
+
+### Base de données
+
+```bash
+pnpm db:generate
+pnpm db:migrate
+pnpm db:seed
+```
+
+Une base PostgreSQL locale ou une branche Neon est nécessaire.
+
+## Scripts
+
+| Commande                | Rôle                                      |
+| ----------------------- | ----------------------------------------- |
+| `pnpm dev`              | Serveur de développement                  |
+| `pnpm build`            | Build de production                       |
+| `pnpm lint`             | ESLint                                    |
+| `pnpm typecheck`        | TypeScript                                |
+| `pnpm test`             | Tests unitaires Vitest                    |
+| `pnpm test:e2e`         | Tests Playwright                          |
+| `pnpm format`           | Prettier                                  |
+| `pnpm db:generate`      | Générer une migration                     |
+| `pnpm db:migrate`       | Appliquer les migrations                  |
+| `pnpm db:seed`          | Seed de démonstration                     |
+| `pnpm content:validate` | Valider les contenus                      |
+| `pnpm content:verify`   | Vérifier les extraits Java en CI          |
+| `pnpm github:sync`      | Synchroniser labels, milestones et issues |
+
+## Structure
+
+```text
+src/
+  app/          Routes Next.js
+  components/   UI partagée
+  features/     Modules fonctionnels
+  domain/       Règles pures
+  db/           Drizzle
+  lib/          Auth, R2, i18n, sécurité
+content/        Contenus seedés et manifestes Java
+docs/           Architecture, contenu, sécurité, ADRs
+.opencode/      Skills projet pour les agents
+```
+
+## Documentation
+
+- [Brief produit](docs/brief-produit.md)
+- [Architecture](docs/architecture.md)
+- [Modèle de contenu](docs/content-model.md)
+- [Sécurité](docs/security.md)
+- [Roadmap](docs/roadmap.md)
+- [ADRs](docs/adr/)
+- [Instructions agents](AGENTS.md)
+
+## Contribuer
+
+Lire [`CONTRIBUTING.md`](CONTRIBUTING.md), choisir une issue et suivre le workflow GitHub. Pour une vulnérabilité, utiliser les advisories privées, jamais une issue publique.
+
+## Licences
+
+- Code : [AGPL-3.0](LICENSE)
+- Contenus pédagogiques : [CC BY-SA 4.0](CONTENT-LICENSE)
+
+## Contact
+
+Organisation GitHub : [Tech-Me-Code](https://github.com/Tech-Me-Code).

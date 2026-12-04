@@ -1,0 +1,65 @@
+name: Contenu pédagogique
+description: Proposer un cours, une leçon ou un exercice
+title: "[Content] "
+labels: ["type:content"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Le contenu doit respecter le programme Java 21 sans POO et le modèle de contenu.
+  - type: input
+    id: course
+    attributes:
+      label: Cours ou module concerné
+      placeholder: Module 1 — Variables et expressions
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type de contenu
+      options:
+        - Cours
+        - Module
+        - Leçon
+        - Quiz
+        - Prédiction
+        - Parsons
+        - Texte à trous
+        - Debug
+        - Mini-projet
+    validations:
+      required: true
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objectif pédagogique
+      description: Ce que l'apprenant saura faire après ce contenu.
+    validations:
+      required: true
+  - type: textarea
+    id: outline
+    attributes:
+      label: Plan proposé
+      description: Notions, exemples, exercices, indices, feedback et solution.
+    validations:
+      required: true
+  - type: checkboxes
+    id: compliance
+    attributes:
+      label: Conformité
+      options:
+        - label: Le contenu est en français.
+          required: true
+        - label: Il respecte Java 21 sans POO.
+          required: true
+        - label: Il ne promet pas d'exécution de code.
+          required: true
+        - label: La licence CC BY-SA 4.0 et l'attribution sont prévues.
+          required: true
+  - type: input
+    id: license
+    attributes:
+      label: Source ou attribution
+      description: Si le contenu est adapté d'une ressource externe, indiquez la source et sa licence.
+      placeholder: Contenu original / URL et licence
