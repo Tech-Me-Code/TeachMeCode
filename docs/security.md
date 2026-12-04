@@ -61,12 +61,16 @@ Implémentation v1 : table PostgreSQL avec fenêtre glissante, nettoyage périod
 
 ## En-têtes HTTP
 
-- `Content-Security-Policy` avec nonce.
-- `Strict-Transport-Security`.
+- CSP hybride :
+  - pages publiques : `script-src 'self' 'unsafe-inline'`, compatible avec le rendu statique et le cache ;
+  - pages privées (`/connexion`, `/tableau-de-bord`, `/studio`, `/admin`, `/compte`) : nonce + `strict-dynamic`, rendu dynamique.
+- `style-src 'self' 'unsafe-inline'` pour React et BlockNote.
+- `Strict-Transport-Security` en production.
 - `X-Content-Type-Options: nosniff`.
 - `Referrer-Policy: strict-origin-when-cross-origin`.
-- `Permissions-Policy` minimal.
-- `frame-ancestors 'none'`.
+- `Permissions-Policy` minimal (caméra, micro, géolocalisation désactivés).
+- `X-Frame-Options: DENY` et `frame-ancestors 'none'`.
+- `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`.
 
 ## Données personnelles
 
