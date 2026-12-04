@@ -18,6 +18,8 @@ et le projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 - PostgreSQL local via Docker Compose, client `pg` + Drizzle.
 - Schéma Better Auth (core, plugin admin, champs applicatifs) et migration initiale.
 - CI avec service PostgreSQL, vérification des migrations et seed.
+- Better Auth OAuth GitHub/Google, session serveur, pages connexion et tableau de bord.
+- Proxy Next.js pour la redirection optimiste des routes protégées.
 
 ### Removed
 
