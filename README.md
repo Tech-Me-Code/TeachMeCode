@@ -73,6 +73,18 @@ pnpm db:down       # arrêter le conteneur local
 pnpm db:logs       # suivre les logs PostgreSQL
 ```
 
+### OAuth en développement
+
+Créer les applications OAuth avec ces callbacks :
+
+- GitHub OAuth App : `http://localhost:3000/api/auth/callback/github`
+- Google OAuth Client : `http://localhost:3000/api/auth/callback/google`
+
+Renseigner `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `GOOGLE_CLIENT_ID` et
+`GOOGLE_CLIENT_SECRET` dans `.env.local`. Sans ces variables, `/connexion`
+affiche un avertissement de configuration et les pages publiques restent
+utilisables.
+
 ## Scripts
 
 | Commande                | Rôle                             |

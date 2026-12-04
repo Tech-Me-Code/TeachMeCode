@@ -16,6 +16,11 @@ jobs:
   quality:
     name: Lint, types, tests, build
     runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://teachmecode:teachmecode@localhost:5432/teachmecode
+      DIRECT_URL: postgresql://teachmecode:teachmecode@localhost:5432/teachmecode
+      BETTER_AUTH_SECRET: ci-only-teachmecode-secret-change-me
+      BETTER_AUTH_URL: http://localhost:3000
     services:
       postgres:
         image: postgres:17-alpine
@@ -71,6 +76,9 @@ jobs:
         env:
           DATABASE_URL: postgresql://teachmecode:teachmecode@localhost:5432/teachmecode
           DIRECT_URL: postgresql://teachmecode:teachmecode@localhost:5432/teachmecode
+
+      - name: Check Better Auth schema
+        run: pnpm auth:check
 
       - name: Seed
         run: pnpm db:seed

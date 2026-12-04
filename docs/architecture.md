@@ -131,6 +131,15 @@ Le contrat d'exécution est un stub versionné. Aucun adaptateur serveur ou loca
 - Migrations générées avec `drizzle-kit generate`, relues puis appliquées explicitement avec `drizzle-kit migrate`.
 - Aucune migration automatique au démarrage de l'application.
 
+## Authentification
+
+- Better Auth, OAuth GitHub/Google, aucun mot de passe stocké.
+- Sessions côté serveur, cookie `httpOnly`, `secure` en production et `SameSite=Lax`.
+- Liaison de comptes uniquement sur email vérifié : pas de `trustedProviders`.
+- Providers activés conditionnellement selon la présence des credentials, pour permettre le build sans secrets.
+- `src/proxy.ts` effectue une redirection optimiste des routes protégées ; `requireUser()` valide la session côté serveur.
+- Plugin admin activé ; les rôles fins (`moderator`) et les permissions arrivent avec M0-4.
+
 ## Déploiement
 
 - Vercel pour Next.js.

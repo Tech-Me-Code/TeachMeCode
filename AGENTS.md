@@ -90,6 +90,7 @@ pnpm db:studio
 pnpm db:generate
 pnpm db:migrate
 pnpm db:seed
+pnpm auth:check
 pnpm content:validate
 pnpm content:verify
 ```
