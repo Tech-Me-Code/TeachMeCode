@@ -40,7 +40,7 @@ Le suivi opérationnel vit dans les **milestones et issues GitHub** :
 - [x] Contrat du moteur d'exercices.
 - [x] Quiz, predict, Parsons, fill, debug.
 - [x] Tentatives, feedback, indices, solution.
-- [ ] Inscription, progression, reprise.
+- [x] Inscription, progression, reprise.
 - [x] XP, niveaux, anti-farming.
 - [ ] Dashboard apprenant.
 - [x] Tests des évaluateurs et réévaluation serveur.

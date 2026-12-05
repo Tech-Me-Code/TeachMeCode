@@ -1,15 +1,27 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, BookOpen, ChevronRight, Clock, UserRound } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  ChevronRight,
+  Clock,
+  UserRound,
+} from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/layout/container";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { db } from "@/db/client";
 import { moduleDraftSchema } from "@/domain/content/course";
 import { LanguageBadge } from "@/features/catalog/components/language-badge";
 import { getPublishedCourseBySlug } from "@/features/catalog/queries";
+import { startCourseAction } from "@/features/learning/actions";
+import { getCourseProgress, getEnrollment } from "@/features/learning/attempts";
+import { getSession } from "@/lib/session";
 
 type CoursePageProps = {
   params: Promise<{ slug: string }>;
@@ -45,7 +57,25 @@ export default async function CoursePage({ params }: CoursePageProps) {
     (total, courseModule) => total + courseModule.lessons.length,
     0,
   );
-  const firstLesson = modules[0]?.lessons[0];
+
+  const session = await getSession();
+  const [progress, enrollment] = session
+    ? await Promise.all([
+        getCourseProgress({
+          database: db,
+          userId: session.user.id,
+          courseVersionId: published.version.id,
+          modules,
+        }),
+        getEnrollment({
+          database: db,
+          userId: session.user.id,
+          courseId: published.course.id,
+        }),
+      ])
+    : [null, null];
+
+  const completedLessonIds = new Set(progress?.completedLessonIds ?? []);
 
   const t = await getTranslations("course");
   const catalog = await getTranslations("catalog");
@@ -92,14 +122,25 @@ export default async function CoursePage({ params }: CoursePageProps) {
         </ul>
 
         <div className="flex flex-wrap items-center gap-3">
-          {firstLesson ? (
+          {session ? (
+            <form action={startCourseAction}>
+              <input type="hidden" name="courseId" value={published.course.id} />
+              <input type="hidden" name="slug" value={published.version.slug} />
+              <Button type="submit" size="lg">
+                {enrollment ? t("resume") : t("start")}
+                <ArrowRight aria-hidden="true" />
+              </Button>
+            </form>
+          ) : (
             <Button asChild size="lg">
-              <Link href={`/cours/${published.version.slug}/lecons/${firstLesson.id}`}>
-                {t("start")}
+              <Link
+                href={`/connexion?redirect=${encodeURIComponent(`/cours/${published.version.slug}`)}`}
+              >
+                {t("loginToStart")}
                 <ArrowRight aria-hidden="true" />
               </Link>
             </Button>
-          ) : null}
+          )}
           <Button asChild variant="outline" size="lg">
             <Link href="/cours">
               <ArrowLeft aria-hidden="true" />
@@ -119,6 +160,33 @@ export default async function CoursePage({ params }: CoursePageProps) {
           </CardContent>
         </Card>
       </header>
+
+      {enrollment && progress ? (
+        <Card>
+          <CardHeader>
+            <CardTitle>{t("progress")}</CardTitle>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-3">
+            <div
+              role="progressbar"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={progress.percent}
+              aria-label={t("progress")}
+              className="bg-muted h-2 overflow-hidden rounded-full"
+            >
+              <div className="bg-primary h-full" style={{ width: `${progress.percent}%` }} />
+            </div>
+            <p className="text-muted-foreground text-sm">
+              {t("progressSummary", {
+                completed: progress.completedLessons,
+                total: progress.totalLessons,
+                percent: progress.percent,
+              })}
+            </p>
+          </CardContent>
+        </Card>
+      ) : null}
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
@@ -174,24 +242,41 @@ export default async function CoursePage({ params }: CoursePageProps) {
             ) : null}
 
             <ol className="mt-4 flex flex-col gap-2">
-              {courseModule.lessons.map((lesson, lessonIndex) => (
-                <li key={lesson.id}>
-                  <Link
-                    className="border-border/60 hover:bg-muted/40 flex items-start gap-3 rounded-lg border px-4 py-3 transition-colors"
-                    href={`/cours/${published.version.slug}/lecons/${lesson.id}`}
-                  >
-                    <span className="text-muted-foreground mt-0.5 font-mono text-xs">
-                      {String(lessonIndex + 1).padStart(2, "0")}
-                    </span>
-                    <span className="flex flex-col gap-1">
-                      <span className="font-medium">{lesson.title}</span>
-                      <span className="text-muted-foreground text-xs">
-                        {t("lesson", { index: lessonIndex + 1 })}
+              {courseModule.lessons.map((lesson, lessonIndex) => {
+                const completed = completedLessonIds.has(lesson.id);
+                const isNext = progress?.nextLessonId === lesson.id;
+
+                return (
+                  <li key={lesson.id}>
+                    <Link
+                      className="border-border/60 hover:bg-muted/40 flex items-start gap-3 rounded-lg border px-4 py-3 transition-colors"
+                      href={`/cours/${published.version.slug}/lecons/${lesson.id}`}
+                    >
+                      <span className="text-muted-foreground mt-0.5 font-mono text-xs">
+                        {String(lessonIndex + 1).padStart(2, "0")}
                       </span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
+                      <span className="flex flex-1 flex-col gap-1">
+                        <span className="font-medium">{lesson.title}</span>
+                        <span className="text-muted-foreground text-xs">
+                          {t("lesson", { index: lessonIndex + 1 })}
+                        </span>
+                      </span>
+                      <span className="flex items-center gap-2">
+                        {completed ? (
+                          <>
+                            <CheckCircle2
+                              className="size-4 text-emerald-700 dark:text-emerald-400"
+                              aria-hidden="true"
+                            />
+                            <span className="sr-only">{t("completedLesson")}</span>
+                          </>
+                        ) : null}
+                        {isNext ? <Badge variant="outline">{t("nextLesson")}</Badge> : null}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
             </ol>
           </section>
         ))}
