@@ -56,7 +56,12 @@ export function UserMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" className="rounded-full" aria-label={t("open")}>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="rounded-full"
+          aria-label={`${initials(user.name)} — ${t("open")}`}
+        >
           <Avatar className="size-8">
             <AvatarImage src={user.image ?? undefined} alt="" />
             <AvatarFallback>{initials(user.name)}</AvatarFallback>

@@ -102,6 +102,15 @@ En M2, les lectures utilisent la version courante du cours. L'inscription stocke
 4. Le contenu est servi par l'adaptateur R2 en production, ou par le stockage local en développement.
 5. Les réponses non autorisées renvoient 404 pour ne pas révéler l'existence du média.
 
+### Tableau de bord
+
+1. `requireUser()` valide la session.
+2. L'XP total est la somme des tentatives créditées.
+3. Le niveau et la progression sont calculés par le domaine XP.
+4. Les cours inscrits sont lus avec leur version épinglée et leurs leçons terminées.
+5. Les cinq derniers essais sont affichés avec leur statut et l'XP gagné.
+6. Aucune télémétrie n'est collectée.
+
 Voir [`docs/adr/0005-media-storage.md`](adr/0005-media-storage.md).
 
 ## Versionnement
