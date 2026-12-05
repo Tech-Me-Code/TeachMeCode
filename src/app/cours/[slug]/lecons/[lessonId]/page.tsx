@@ -11,8 +11,9 @@ import { moduleDraftSchema, type ModuleDraft } from "@/domain/content/course";
 import { LanguageBadge } from "@/features/catalog/components/language-badge";
 import { LessonBlocks, type LessonExerciseSlot } from "@/features/catalog/components/lesson-blocks";
 import { getPublishedCourseBySlug } from "@/features/catalog/queries";
-import { getLessonAttemptState } from "@/features/learning/attempts";
-import { lessonExerciseRefs } from "@/features/learning/progress";
+import { CompleteLessonButton } from "@/features/learning/components/complete-lesson-button";
+import { getCourseProgress, getLessonAttemptState } from "@/features/learning/attempts";
+import { lessonExerciseRefs, requiredExerciseVersionIds } from "@/features/learning/progress";
 import { getExercisePlayerDataByIds } from "@/features/learning/queries";
 import { getSession } from "@/lib/session";
 
@@ -86,6 +87,17 @@ export default async function LessonPage({ params }: LessonPageProps) {
   const refs = lessonExerciseRefs(modules, lessonId);
   const exerciseVersionIds = [...new Set(refs.map((ref) => ref.exerciseVersionId))];
   let exerciseSlots: Map<string, LessonExerciseSlot> | undefined;
+  const progress = session
+    ? await getCourseProgress({
+        database: db,
+        userId: session.user.id,
+        courseVersionId: published.version.id,
+        modules,
+      })
+    : null;
+  const lessonCompleted = progress?.completedLessonIds.includes(lessonId) ?? false;
+  const requiredIds = requiredExerciseVersionIds(modules, lessonId);
+  const canCompleteManually = Boolean(session) && requiredIds.length === 0 && !lessonCompleted;
 
   if (session && exerciseVersionIds.length > 0) {
     const [players, states] = await Promise.all([
@@ -154,6 +166,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
             {courseT("module", { index: entry.moduleIndex + 1 })} · {entry.module.title}
           </Badge>
           <LanguageBadge languageId={published.version.languageId} showNotice />
+          {lessonCompleted ? <Badge variant="secondary">{courseT("lessonCompleted")}</Badge> : null}
         </div>
         <div className="max-w-3xl">
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{entry.lesson.title}</h1>
@@ -176,6 +189,18 @@ export default async function LessonPage({ params }: LessonPageProps) {
           loginRedirect={loginRedirect}
         />
       </article>
+
+      {requiredIds.length > 0 && !lessonCompleted ? (
+        <p className="text-muted-foreground text-sm">{courseT("lessonRequiresExercises")}</p>
+      ) : null}
+
+      {canCompleteManually ? (
+        <CompleteLessonButton
+          courseVersionId={published.version.id}
+          lessonId={lessonId}
+          nextLessonHref={nextLessonHref}
+        />
+      ) : null}
 
       <nav className="border-border/70 flex flex-wrap items-center justify-between gap-3 border-t pt-6">
         <Button asChild variant="outline">

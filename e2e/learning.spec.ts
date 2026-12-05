@@ -88,4 +88,24 @@ describeAuthenticated("parcours d'apprentissage authentifié", () => {
 
     await expect(debug.getByText("Bonne réponse")).toBeVisible();
   });
+
+  test("démarre le cours, affiche la progression et termine une leçon manuellement", async ({
+    page,
+  }) => {
+    await page.goto("/cours/decouvrir-java");
+
+    await expect(page.getByRole("link", { name: "Se connecter" })).toHaveCount(0);
+    await page.getByRole("button", { name: /Commencer le cours|Reprendre/ }).click();
+    await expect(page).toHaveURL(/\/cours\/decouvrir-java\/lecons\//);
+
+    await page.goto("/cours/decouvrir-java");
+    await expect(page.getByRole("progressbar")).toBeVisible();
+
+    await page.goto("/cours/decouvrir-java/lecons/m1-l3");
+    await page.getByRole("button", { name: "Terminer la leçon" }).click();
+    await expect(page).toHaveURL(/\/lecons\/m1-l4$/);
+
+    await page.goto("/cours/decouvrir-java/lecons/m1-l3");
+    await expect(page.getByText("Leçon terminée").first()).toBeVisible();
+  });
 });

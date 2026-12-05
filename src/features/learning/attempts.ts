@@ -574,6 +574,25 @@ export async function getLessonAttemptState(options: {
   return state;
 }
 
+export type EnrollmentRecord = {
+  id: string;
+  courseVersionId: string;
+};
+
+export async function getEnrollment(options: {
+  database: LearningDatabase;
+  userId: string;
+  courseId: string;
+}): Promise<EnrollmentRecord | null> {
+  const rows = await options.database
+    .select({ id: enrollments.id, courseVersionId: enrollments.courseVersionId })
+    .from(enrollments)
+    .where(and(eq(enrollments.userId, options.userId), eq(enrollments.courseId, options.courseId)))
+    .limit(1);
+
+  return rows[0] ?? null;
+}
+
 export type CourseProgress = {
   completedLessonIds: string[];
   totalLessons: number;
