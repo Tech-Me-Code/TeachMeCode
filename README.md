@@ -10,7 +10,7 @@ TeachMeCode est en cours de construction. La v1 est une **tranche verticale Java
 
 - [x] Socle technique (auth, base, CI, sécurité)
 - [x] Catalogue et contenu Java seedé
-- [ ] Cinq types d'exercices et progression
+- [x] Cinq types d'exercices et progression
 - [ ] Studio de création de cours
 - [ ] Studio de création d'exercices
 - [ ] Modération et administration

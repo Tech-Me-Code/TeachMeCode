@@ -42,7 +42,7 @@ Le suivi opérationnel vit dans les **milestones et issues GitHub** :
 - [x] Tentatives, feedback, indices, solution.
 - [x] Inscription, progression, reprise.
 - [x] XP, niveaux, anti-farming.
-- [ ] Dashboard apprenant.
+- [x] Dashboard apprenant.
 - [x] Tests des évaluateurs et réévaluation serveur.
 
 **Sortie** : un apprenant termine une leçon, reçoit du feedback, gagne de l'XP et retrouve sa progression.
