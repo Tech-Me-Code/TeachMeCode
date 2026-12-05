@@ -4,19 +4,9 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { COURSE_CATEGORIES, COURSE_LEVELS } from "@/domain/content/common";
+import { COURSE_CATEGORIES, COURSE_LEVELS, type CourseLevel } from "@/domain/content/common";
 import { slugify } from "../slug";
-
-export type MetadataDefaults = {
-  title?: string;
-  slug?: string;
-  description?: string;
-  level?: string;
-  categoryIds?: string[];
-  objectives?: string[];
-  prerequisites?: string[];
-  estimatedMinutes?: number;
-};
+import type { MetadataFormValues } from "../metadata-values";
 
 const textareaClassName =
   "border-input bg-background focus-visible:border-ring focus-visible:ring-ring/50 min-h-24 w-full rounded-md border px-3 py-2 text-sm shadow-xs outline-none focus-visible:ring-[3px]";
@@ -37,19 +27,23 @@ function FieldError({ messages }: { messages?: string[] }) {
 }
 
 export function MetadataFields({
-  defaults,
+  values,
+  onChange,
   fieldErrors,
   slugReadOnly = false,
 }: {
-  defaults: MetadataDefaults;
+  values: MetadataFormValues;
+  onChange: (values: MetadataFormValues) => void;
   fieldErrors?: Record<string, string[]>;
   slugReadOnly?: boolean;
 }) {
   const t = useTranslations("studio.form");
   const catalog = useTranslations("catalog");
-  const [title, setTitle] = useState(defaults.title ?? "");
-  const [slug, setSlug] = useState(defaults.slug ?? "");
-  const [slugTouched, setSlugTouched] = useState(Boolean(defaults.slug));
+  const [slugTouched, setSlugTouched] = useState(Boolean(values.slug));
+
+  function update(partial: Partial<MetadataFormValues>) {
+    onChange({ ...values, ...partial });
+  }
 
   return (
     <div className="grid gap-5">
@@ -58,13 +52,13 @@ export function MetadataFields({
         <Input
           id="course-title"
           name="title"
-          value={title}
+          value={values.title}
           onChange={(event) => {
-            const value = event.target.value;
-            setTitle(value);
-            if (!slugTouched) {
-              setSlug(slugify(value));
-            }
+            const title = event.target.value;
+            update({
+              title,
+              ...(!slugTouched ? { slug: slugify(title) } : {}),
+            });
           }}
           required
           maxLength={160}
@@ -78,10 +72,10 @@ export function MetadataFields({
         <Input
           id="course-slug"
           name="slug"
-          value={slug}
+          value={values.slug}
           onChange={(event) => {
             setSlugTouched(true);
-            setSlug(event.target.value);
+            update({ slug: event.target.value });
           }}
           required
           readOnly={slugReadOnly}
@@ -101,7 +95,8 @@ export function MetadataFields({
         <textarea
           id="course-description"
           name="description"
-          defaultValue={defaults.description ?? ""}
+          value={values.description}
+          onChange={(event) => update({ description: event.target.value })}
           required
           maxLength={4000}
           rows={4}
@@ -116,7 +111,8 @@ export function MetadataFields({
         <select
           id="course-level"
           name="level"
-          defaultValue={defaults.level ?? "debutant"}
+          value={values.level}
+          onChange={(event) => update({ level: event.target.value as CourseLevel })}
           className={selectClassName}
         >
           {COURSE_LEVELS.map((level) => (
@@ -137,7 +133,14 @@ export function MetadataFields({
                 type="checkbox"
                 name="categoryIds"
                 value={category}
-                defaultChecked={defaults.categoryIds?.includes(category)}
+                checked={values.categoryIds.includes(category)}
+                onChange={(event) =>
+                  update({
+                    categoryIds: event.target.checked
+                      ? [...values.categoryIds, category]
+                      : values.categoryIds.filter((id) => id !== category),
+                  })
+                }
                 className="size-4"
               />
               {catalog(`categories.${category}`)}
@@ -152,7 +155,8 @@ export function MetadataFields({
         <textarea
           id="course-objectives"
           name="objectives"
-          defaultValue={defaults.objectives?.join("\n") ?? ""}
+          value={values.objectivesText}
+          onChange={(event) => update({ objectivesText: event.target.value })}
           required
           rows={5}
           className={textareaClassName}
@@ -170,7 +174,8 @@ export function MetadataFields({
         <textarea
           id="course-prerequisites"
           name="prerequisites"
-          defaultValue={defaults.prerequisites?.join("\n") ?? ""}
+          value={values.prerequisitesText}
+          onChange={(event) => update({ prerequisitesText: event.target.value })}
           rows={3}
           className={textareaClassName}
           aria-describedby="course-prerequisites-hint"
@@ -189,7 +194,8 @@ export function MetadataFields({
           type="number"
           min={5}
           max={6000}
-          defaultValue={defaults.estimatedMinutes ?? 60}
+          value={values.estimatedMinutes}
+          onChange={(event) => update({ estimatedMinutes: event.target.value })}
           required
           aria-invalid={Boolean(fieldErrors?.estimatedMinutes)}
         />

@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { db } from "@/db/client";
 import { requireUser } from "@/lib/session";
-import { createCourseDraft, saveCourseDraft, updateCourseMetadata } from "./drafts";
+import { createCourseDraft, saveCourseDraft } from "./drafts";
 import { courseMetadataSchema, metadataFromFormData } from "./metadata";
 
 export type MetadataFormState = {
@@ -38,56 +38,6 @@ export async function createCourseAction(
 
   revalidatePath("/studio");
   redirect(`/studio/cours/${courseId}`);
-}
-
-const saveMetadataSchema = z.strictObject({
-  courseId: z.uuid(),
-  revision: z.coerce.number().int().min(0),
-});
-
-export async function saveMetadataAction(
-  _previousState: MetadataFormState,
-  formData: FormData,
-): Promise<MetadataFormState> {
-  const session = await requireUser();
-  const parsedIdentity = saveMetadataSchema.safeParse({
-    courseId: formData.get("courseId"),
-    revision: formData.get("revision"),
-  });
-
-  if (!parsedIdentity.success) {
-    return { status: "error", message: "Requête invalide." };
-  }
-
-  const parsedMetadata = courseMetadataSchema.safeParse(metadataFromFormData(formData));
-
-  if (!parsedMetadata.success) {
-    return {
-      status: "error",
-      message: "Corrige les champs signalés.",
-      fieldErrors: parsedMetadata.error.flatten().fieldErrors,
-    };
-  }
-
-  const result = await updateCourseMetadata(db, {
-    userId: session.user.id,
-    courseId: parsedIdentity.data.courseId,
-    metadata: parsedMetadata.data,
-    expectedRevision: parsedIdentity.data.revision,
-  });
-
-  if (!result.ok) {
-    return { status: "error", message: result.message };
-  }
-
-  revalidatePath("/studio");
-  revalidatePath(`/studio/cours/${parsedIdentity.data.courseId}`);
-
-  return {
-    status: "success",
-    message: "Métadonnées enregistrées.",
-    revision: result.revision,
-  };
 }
 
 const saveDraftSchema = z.strictObject({

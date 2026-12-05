@@ -409,6 +409,34 @@
       "notReady": "L’éditeur de leçons BlockNote arrive à l’étape suivante.",
       "module": "Module {index}",
       "lesson": "Leçon {index}"
+    },
+    "program": {
+      "title": "Programme",
+      "description": "Ajoute, renomme et réordonne les modules et les leçons. Les IDs restent stables.",
+      "addModule": "Ajouter un module",
+      "newModuleTitle": "Nouveau module",
+      "newLessonTitle": "Nouvelle leçon",
+      "moduleTitle": "Titre du module",
+      "lessonTitle": "Titre de la leçon",
+      "addLesson": "Ajouter une leçon",
+      "moveUp": "Monter",
+      "moveDown": "Descendre",
+      "deleteModule": "Supprimer le module {title}",
+      "deleteLesson": "Supprimer la leçon {title}",
+      "confirmModule": "Supprimer ce module et ses leçons ?",
+      "confirmLesson": "Supprimer cette leçon ?",
+      "exercises": "Exercices",
+      "selectExercise": "Choisir un exercice",
+      "addExercise": "Ajouter",
+      "removeExercise": "Retirer l’exercice {title}",
+      "noExercises": "Aucun exercice publié disponible.",
+      "required": "Obligatoire",
+      "save": "Enregistrer le brouillon",
+      "saving": "Enregistrement…",
+      "saved": "Brouillon enregistré.",
+      "dirty": "Modifications non enregistrées.",
+      "error": "Le brouillon n’a pas pu être enregistré.",
+      "hintsEnabled": "Indices activés"
     }
   }
 }
