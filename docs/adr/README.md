@@ -8,6 +8,7 @@ Les décisions structurantes du projet sont documentées ici.
 | [0002](0002-no-execution-v1.md)    | Aucune exécution de code en v1      | Accepté |
 | [0003](0003-content-versioning.md) | Versionnement immuable des contenus | Accepté |
 | [0004](0004-oauth-only.md)         | OAuth uniquement en v1              | Accepté |
+| [0005](0005-media-storage.md)      | Stockage média local/R2             | Accepté |
 
 ## Format
 
