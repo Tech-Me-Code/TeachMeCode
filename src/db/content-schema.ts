@@ -186,6 +186,7 @@ export const exerciseDrafts = pgTable(
       .primaryKey()
       .references(() => exercises.id, { onDelete: "cascade" }),
     document: jsonb("document").$type<unknown>().notNull(),
+    revision: integer("revision").notNull().default(0),
     basedOnVersionId: uuid("based_on_version_id").references(() => exerciseVersions.id, {
       onDelete: "set null",
     }),

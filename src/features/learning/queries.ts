@@ -3,6 +3,7 @@ import { exerciseVersions, exercises } from "@/db/schema";
 import {
   exerciseDefinitionSchema,
   type DebugExercise,
+  type ExerciseDefinition,
   type ExerciseType,
   type FillExercise,
   type ParsonsExercise,
@@ -31,6 +32,34 @@ export function playerExerciseType(type: string): ExerciseType | null {
   return ["quiz", "predict", "parsons", "fill", "debug"].includes(type)
     ? (type as ExerciseType)
     : null;
+}
+
+/**
+ * Projette une définition complète vers les données nécessaires au joueur.
+ * Utilisé par l’aperçu du studio, sans exposer la solution dans le DOM.
+ */
+export function playerExerciseFromDefinition(definition: ExerciseDefinition): PlayerExercise {
+  const base: PlayerBase = {
+    id: definition.key,
+    title: definition.title,
+    prompt: definition.prompt,
+    difficulty: definition.difficulty,
+    xp: definition.xp,
+    hints: definition.hints,
+  };
+
+  switch (definition.type) {
+    case "quiz":
+      return { ...base, type: "quiz", payload: definition.payload };
+    case "predict":
+      return { ...base, type: "predict", payload: definition.payload };
+    case "parsons":
+      return { ...base, type: "parsons", payload: definition.payload };
+    case "fill":
+      return { ...base, type: "fill", payload: definition.payload };
+    case "debug":
+      return { ...base, type: "debug", payload: definition.payload };
+  }
 }
 
 /**
