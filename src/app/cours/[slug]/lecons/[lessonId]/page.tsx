@@ -6,10 +6,15 @@ import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/layout/container";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { db } from "@/db/client";
 import { moduleDraftSchema, type ModuleDraft } from "@/domain/content/course";
 import { LanguageBadge } from "@/features/catalog/components/language-badge";
-import { LessonBlocks } from "@/features/catalog/components/lesson-blocks";
+import { LessonBlocks, type LessonExerciseSlot } from "@/features/catalog/components/lesson-blocks";
 import { getPublishedCourseBySlug } from "@/features/catalog/queries";
+import { getLessonAttemptState } from "@/features/learning/attempts";
+import { lessonExerciseRefs } from "@/features/learning/progress";
+import { getExercisePlayerDataByIds } from "@/features/learning/queries";
+import { getSession } from "@/lib/session";
 
 type LessonPageProps = {
   params: Promise<{ slug: string; lessonId: string }>;
@@ -77,6 +82,48 @@ export default async function LessonPage({ params }: LessonPageProps) {
   const previous = index > 0 ? lessons[index - 1] : undefined;
   const next = index < lessons.length - 1 ? lessons[index + 1] : undefined;
 
+  const session = await getSession();
+  const refs = lessonExerciseRefs(modules, lessonId);
+  const exerciseVersionIds = [...new Set(refs.map((ref) => ref.exerciseVersionId))];
+  let exerciseSlots: Map<string, LessonExerciseSlot> | undefined;
+
+  if (session && exerciseVersionIds.length > 0) {
+    const [players, states] = await Promise.all([
+      getExercisePlayerDataByIds(db, exerciseVersionIds),
+      getLessonAttemptState({
+        database: db,
+        userId: session.user.id,
+        courseVersionId: published.version.id,
+        lessonId,
+        exerciseVersionIds,
+      }),
+    ]);
+
+    exerciseSlots = new Map();
+
+    for (const id of exerciseVersionIds) {
+      const exercise = players.get(id);
+      const state = states.get(id);
+
+      if (exercise && state) {
+        exerciseSlots.set(id, { exercise, state });
+      }
+    }
+  }
+
+  const nextLessonHref = next
+    ? `/cours/${published.version.slug}/lecons/${next.lesson.id}`
+    : undefined;
+  const loginRedirect = `/cours/${published.version.slug}/lecons/${lessonId}`;
+  const playerContext = session
+    ? {
+        courseVersionId: published.version.id,
+        courseSlug: published.version.slug,
+        lessonId,
+        nextLessonHref,
+      }
+    : undefined;
+
   const t = await getTranslations("lesson");
   const courseT = await getTranslations("course");
   const catalog = await getTranslations("catalog");
@@ -121,7 +168,13 @@ export default async function LessonPage({ params }: LessonPageProps) {
       </header>
 
       <article className="max-w-3xl">
-        <LessonBlocks blocks={entry.lesson.blocks} />
+        <LessonBlocks
+          blocks={entry.lesson.blocks}
+          exerciseSlots={exerciseSlots}
+          playerContext={playerContext}
+          isAuthenticated={Boolean(session)}
+          loginRedirect={loginRedirect}
+        />
       </article>
 
       <nav className="border-border/70 flex flex-wrap items-center justify-between gap-3 border-t pt-6">

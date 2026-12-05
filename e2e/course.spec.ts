@@ -27,6 +27,16 @@ test("une leçon rend les blocs, le code et les appels à l'action", async ({ pa
   await expect(page.getByRole("button", { name: /Exécuter/i })).toHaveCount(0);
 });
 
+test("un visiteur non connecté est invité à se connecter à la place des exercices", async ({
+  page,
+}) => {
+  await page.goto("/cours/decouvrir-java/lecons/m0-l1");
+
+  await expect(page.getByText("Connecte-toi pour t’entraîner").first()).toBeVisible();
+  await expect(page.locator('a[href^="/connexion?redirect="]').first()).toBeVisible();
+  await expect(page.getByRole("button", { name: "Valider" })).toHaveCount(0);
+});
+
 test("la navigation entre leçons fonctionne", async ({ page }) => {
   await page.goto("/cours/decouvrir-java/lecons/m0-l1");
   await page.getByRole("link", { name: "Leçon suivante" }).click();

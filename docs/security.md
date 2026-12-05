@@ -146,6 +146,7 @@ Toute exception à ces règles doit être justifiée dans une PR et documentée 
 ## Risques résiduels acceptés
 
 - Les corrigés sont inspectables : pas de certification à enjeu.
+- Les exercices sont visibles en lecture seule sans compte ; la soumission, l'XP et la progression exigent une session authentifiée.
 - Pas d'antivirus dédié aux images : types limités et ré-encodage.
 - OAuth uniquement : récupération de compte assistée manuellement.
 - Vercel Hobby non commercial : migration à prévoir si le projet évolue.
