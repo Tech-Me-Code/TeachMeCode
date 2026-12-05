@@ -149,14 +149,15 @@ Le contrat d'exécution est un stub versionné. Aucun adaptateur serveur ou loca
 ## Base de données
 
 - Développement local : PostgreSQL 17 via `compose.yaml`.
-- Production : Neon, avec `DATABASE_URL` (pooled) pour l'application et `DIRECT_URL` (directe) pour les migrations.
+- Production : Neon, avec `DATABASE_URL` (pooled) pour l'application et `DIRECT_URL` ou `DATABASE_URL_UNPOOLED` (directe) pour les migrations.
 - Client : `pg` + Drizzle, pool conservé sur `globalThis` en développement.
 - Schéma : `auth-schema.ts` (Better Auth, plugin admin et champs applicatifs), `content-schema.ts` (contenu versionné, progression et médias) et `app_meta`.
 - Les versions publiées (`course_versions`, `exercise_versions`) sont protégées par un trigger PostgreSQL qui refuse toute modification ou suppression.
 - Les pointeurs `current_published_version_id` sont garantis par des clés étrangères ajoutées dans la migration.
 - La recherche du catalogue utilise une colonne `tsvector` générée en configuration `french` et un index GIN.
-- Migrations générées avec `drizzle-kit generate`, relues puis appliquées explicitement avec `drizzle-kit migrate`.
-- Aucune migration automatique au démarrage de l'application.
+- Migrations générées avec `drizzle-kit generate`, relues puis appliquées en production au début du build Vercel via `scripts/db/migrate-production.mjs`.
+- Les previews, la CI et le développement local n'appliquent jamais de migration automatiquement.
+- Aucune migration au démarrage du serveur Next.js.
 
 ## Internationalisation
 
@@ -181,7 +182,7 @@ Le contrat d'exécution est un stub versionné. Aucun adaptateur serveur ou loca
 - Neon pour PostgreSQL.
 - Vercel Blob pour les médias.
 - GitHub Actions pour la CI.
-- Migrations exécutées explicitement, jamais au démarrage de l'application.
+- Migrations exécutées automatiquement au début du build de production Vercel, jamais au démarrage de l'application.
 
 ## Décisions structurantes
 
