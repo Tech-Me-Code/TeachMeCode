@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "key": "predict-concatenation",
+  "type": "predict",
+  "languageId": "java",
+  "title": "Prédire une concaténation",
+  "prompt": "Qu’affiche ce programme ?",
+  "difficulty": 1,
+  "tags": ["chaines", "variables"],
+  "payload": {
+    "code": "int age = 21;\nSystem.out.println(\"Age : \" + age);",
+    "options": [
+      { "id": "a", "text": "Age : 21" },
+      { "id": "b", "text": "Age : age" },
+      { "id": "c", "text": "21" },
+      { "id": "d", "text": "Une erreur" }
+    ]
+  },
+  "solution": {
+    "correctOptionId": "a",
+    "explanation": "La chaîne de gauche transforme l’addition en concaténation : la valeur de age est ajoutée au texte."
+  },
+  "hints": [{ "order": 1, "text": "L’un des opérandes de + est une chaîne." }],
+  "feedback": {
+    "correct": "Oui, le résultat est « Age : 21 ».",
+    "incorrect": "Le signe + concatène la chaîne et la valeur de age.",
+    "byOption": {
+      "b": "Java utilise la valeur de la variable, pas son nom.",
+      "c": "Le texte « Age : » fait aussi partie de la sortie.",
+      "d": "Le programme est valide."
+    }
+  },
+  "xp": 10,
+  "license": "CC-BY-SA-4.0",
+  "attribution": { "authorName": "Tech-Me-Code" }
+}

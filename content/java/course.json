@@ -1,0 +1,676 @@
+{
+  "schemaVersion": 1,
+  "title": "Découvrir Java et les variables",
+  "slug": "decouvrir-java",
+  "description": "Un premier parcours pour lire, compiler et écrire des programmes Java 21 simples, sans POO. Huit leçons courtes et vingt exercices statiques.",
+  "languageId": "java",
+  "level": "debutant",
+  "categoryIds": ["bases", "conditions", "boucles", "tableaux"],
+  "technologyIds": ["java"],
+  "objectives": [
+    "Reconnaître la structure d’un programme Java.",
+    "Compiler et exécuter un programme en ligne de commande.",
+    "Déclarer et utiliser des variables simples.",
+    "Calculer avec des opérateurs et des conversions.",
+    "Écrire une condition et une boucle simple."
+  ],
+  "prerequisites": ["Aucun prérequis technique."],
+  "estimatedMinutes": 180,
+  "license": "CC-BY-SA-4.0",
+  "attribution": {
+    "authorName": "Tech-Me-Code",
+    "sourceUrl": "https://github.com/Tech-Me-Code/TeachMeCode"
+  },
+  "modules": [
+    {
+      "id": "module-0",
+      "title": "Découvrir un programme Java",
+      "description": "Lire, compiler et exécuter un premier programme.",
+      "lessons": [
+        {
+          "id": "m0-l1",
+          "title": "Un programme Java, de l’extérieur",
+          "objectives": [
+            "Identifier la classe et la méthode main.",
+            "Reconnaître une instruction d’affichage."
+          ],
+          "blocks": [
+            {
+              "id": "m0-l1-b1",
+              "type": "heading",
+              "props": { "level": 2 },
+              "content": [{ "type": "text", "text": "Un programme Java, de l’extérieur" }]
+            },
+            {
+              "id": "m0-l2-b1",
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Un programme Java est un fichier texte qui contient une classe. Pour l’instant, la classe est simplement un contenant : elle porte le nom du fichier et regroupe le point de départ du programme."
+                }
+              ]
+            },
+            {
+              "id": "m0-l3-b1",
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "La méthode main est le point d’entrée. Quand la machine Java démarre le programme, elle cherche cette méthode et exécute ses instructions dans l’ordre."
+                }
+              ]
+            },
+            {
+              "id": "m0-l4-b1",
+              "type": "codeBlock",
+              "props": {
+                "language": "java",
+                "filename": "PremierProgramme.java",
+                "runnable": true,
+                "snippetId": "premier-programme"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "public class PremierProgramme {\n    public static void main(String[] args) {\n        System.out.println(\"Bonjour, Java !\");\n    }\n}\n"
+                }
+              ]
+            },
+            {
+              "id": "m0-l5-b1",
+              "type": "bulletListItem",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "public class PremierProgramme déclare une classe publique nommée comme le fichier."
+                }
+              ]
+            },
+            {
+              "id": "m0-l6-b1",
+              "type": "bulletListItem",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "public static void main(String[] args) est la signature attendue pour démarrer le programme."
+                }
+              ]
+            },
+            {
+              "id": "m0-l7-b1",
+              "type": "bulletListItem",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "System.out.println affiche une ligne dans la console."
+                }
+              ]
+            },
+            {
+              "id": "m0-l8-b1",
+              "type": "callout",
+              "props": { "variant": "info" },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "TeachMeCode n’exécute pas de code dans le navigateur. Les extraits complets sont vérifiés hors plateforme, en CI, avec Java 21."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m0-l2",
+          "title": "Compiler puis exécuter",
+          "objectives": [
+            "Distinguer compilation et exécution.",
+            "Nommer correctement le fichier source."
+          ],
+          "blocks": [
+            {
+              "id": "m0-l2a-b1",
+              "type": "heading",
+              "props": { "level": 2 },
+              "content": [{ "type": "text", "text": "Deux étapes, deux commandes" }]
+            },
+            {
+              "id": "m0-l2a-b2",
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Java compile le source en bytecode, puis la machine Java exécute ce bytecode. La compilation produit un fichier .class, l’exécution ne lit pas directement le fichier .java."
+                }
+              ]
+            },
+            {
+              "id": "m0-l2a-b3",
+              "type": "numberedListItem",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Enregistrer le code dans un fichier nommé exactement comme la classe publique, par exemple PremierProgramme.java."
+                }
+              ]
+            },
+            {
+              "id": "m0-l2a-b4",
+              "type": "numberedListItem",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Compiler avec javac PremierProgramme.java : un fichier PremierProgramme.class apparaît."
+                }
+              ]
+            },
+            {
+              "id": "m0-l2a-b5",
+              "type": "numberedListItem",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Exécuter avec java PremierProgramme : le programme affiche son résultat."
+                }
+              ]
+            },
+            {
+              "id": "m0-l2a-b6",
+              "type": "callout",
+              "props": { "variant": "warning" },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Le nom du fichier doit correspondre au nom de la classe publique. Java est sensible à la casse : premierprogramme.java ne remplace pas PremierProgramme.java."
+                }
+              ]
+            },
+            {
+              "id": "m0-l2a-b7",
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Cette plateforme ne propose pas de bouton « Exécuter ». Tu peux lire et tracer les programmes, puis les essayer dans ton propre JDK 21."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m0-l3",
+          "title": "Afficher du texte et des valeurs",
+          "objectives": ["Différencier print et println.", "Concaténer du texte et une variable."],
+          "blocks": [
+            {
+              "id": "m0-l3a-b1",
+              "type": "heading",
+              "props": { "level": 2 },
+              "content": [{ "type": "text", "text": "Afficher du texte et des valeurs" }]
+            },
+            {
+              "id": "m0-l3a-b2",
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "System.out.println affiche puis passe à la ligne. System.out.print affiche sans passer à la ligne. Le texte entre guillemets s’appelle une chaîne de caractères."
+                }
+              ]
+            },
+            {
+              "id": "m0-l3a-b3",
+              "type": "codeBlock",
+              "props": {
+                "language": "java",
+                "filename": "Variables.java",
+                "runnable": true,
+                "snippetId": "variables"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "public class Variables {\n    public static void main(String[] args) {\n        int age = 21;\n        String prenom = \"Ada\";\n        System.out.println(prenom + \" a \" + age + \" ans.\");\n    }\n}\n"
+                }
+              ]
+            },
+            {
+              "id": "m0-l3a-b4",
+              "type": "bulletListItem",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Le signe + concatène une chaîne avec une valeur : \"Ada\" + \" a \" donne \"Ada a \"."
+                }
+              ]
+            },
+            {
+              "id": "m0-l3a-b5",
+              "type": "bulletListItem",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "System.out.println ajoute un retour à la ligne après l’affichage."
+                }
+              ]
+            },
+            {
+              "id": "m0-l3a-b6",
+              "type": "callout",
+              "props": { "variant": "success" },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Le programme vérifié en CI affiche exactement : Ada a 21 ans."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m0-l4",
+          "title": "Lire les erreurs de compilation",
+          "objectives": [
+            "Reconnaître trois erreurs fréquentes.",
+            "Corriger un point-virgule manquant."
+          ],
+          "blocks": [
+            {
+              "id": "m0-l4a-b1",
+              "type": "heading",
+              "props": { "level": 2 },
+              "content": [{ "type": "text", "text": "Lire les erreurs de compilation" }]
+            },
+            {
+              "id": "m0-l4a-b2",
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Une erreur de compilation signifie que Java ne comprend pas le source : le programme ne démarre pas. Le message indique souvent le numéro de ligne et le symbole attendu."
+                }
+              ]
+            },
+            {
+              "id": "m0-l4a-b3",
+              "type": "codeBlock",
+              "props": {
+                "language": "java",
+                "filename": "Erreur.java"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "int age = 21\nSystem.out.println(age);\n"
+                }
+              ]
+            },
+            {
+              "id": "m0-l4a-b4",
+              "type": "bulletListItem",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Point-virgule manquant : chaque instruction se termine par ;."
+                }
+              ]
+            },
+            {
+              "id": "m0-l4a-b5",
+              "type": "bulletListItem",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Casse incorrecte : system.out.println ne remplace pas System.out.println."
+                }
+              ]
+            },
+            {
+              "id": "m0-l4a-b6",
+              "type": "bulletListItem",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Nom de fichier incorrect : la classe publique et le fichier doivent porter le même nom."
+                }
+              ]
+            },
+            {
+              "id": "m0-l4a-b7",
+              "type": "callout",
+              "props": { "variant": "danger" },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Corrige d’abord la première erreur : les suivantes sont souvent des conséquences en cascade."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "module-1",
+      "title": "Variables et expressions",
+      "description": "Stocker des valeurs, calculer et prendre des décisions.",
+      "lessons": [
+        {
+          "id": "m1-l1",
+          "title": "Déclarer une variable",
+          "objectives": ["Choisir un type adapté.", "Déclarer et affecter une variable."],
+          "blocks": [
+            {
+              "id": "m1-l1-b1",
+              "type": "heading",
+              "props": { "level": 2 },
+              "content": [{ "type": "text", "text": "Déclarer une variable" }]
+            },
+            {
+              "id": "m1-l1-b2",
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Une variable est un nom associé à une valeur. En Java, il faut préciser son type avant de l’utiliser. Les types de base de ce parcours sont int pour les entiers, double pour les décimaux, boolean pour vrai ou faux et String pour le texte."
+                }
+              ]
+            },
+            {
+              "id": "m1-l1-b3",
+              "type": "codeBlock",
+              "props": {
+                "language": "java",
+                "filename": "Variables.java",
+                "runnable": true,
+                "snippetId": "variables"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "public class Variables {\n    public static void main(String[] args) {\n        int age = 21;\n        String prenom = \"Ada\";\n        System.out.println(prenom + \" a \" + age + \" ans.\");\n    }\n}\n"
+                }
+              ]
+            },
+            {
+              "id": "m1-l1-b4",
+              "type": "bulletListItem",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Le nom d’une variable commence par une lettre, puis peut contenir des lettres, des chiffres et des underscores."
+                }
+              ]
+            },
+            {
+              "id": "m1-l1-b5",
+              "type": "bulletListItem",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Par convention, on utilise camelCase : prenomUtilisateur, noteFinale."
+                }
+              ]
+            },
+            {
+              "id": "m1-l1-b6",
+              "type": "callout",
+              "props": { "variant": "info" },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Une variable doit être déclarée avant d’être lue. Utiliser un nom inconnu provoque une erreur de compilation."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m1-l2",
+          "title": "Calculer avec des opérateurs",
+          "objectives": ["Utiliser +, -, *, / et %.", "Comprendre la priorité des opérations."],
+          "blocks": [
+            {
+              "id": "m1-l2a-b1",
+              "type": "heading",
+              "props": { "level": 2 },
+              "content": [{ "type": "text", "text": "Calculer avec des opérateurs" }]
+            },
+            {
+              "id": "m1-l2a-b2",
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Les opérateurs arithmétiques sont +, -, *, / et %. La multiplication et la division sont prioritaires sur l’addition et la soustraction. Les parenthèses permettent de forcer l’ordre."
+                }
+              ]
+            },
+            {
+              "id": "m1-l2a-b3",
+              "type": "codeBlock",
+              "props": {
+                "language": "java",
+                "filename": "Operations.java",
+                "runnable": true,
+                "snippetId": "operations"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "public class Operations {\n    public static void main(String[] args) {\n        System.out.println(7 / 2);\n        System.out.println(7 % 2);\n        System.out.println(2 + 3 * 4);\n    }\n}\n"
+                }
+              ]
+            },
+            {
+              "id": "m1-l2a-b4",
+              "type": "callout",
+              "props": { "variant": "warning" },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "La division de deux int est entière : 7 / 2 vaut 3, pas 3.5. Le reste est donné par 7 % 2, qui vaut 1."
+                }
+              ]
+            },
+            {
+              "id": "m1-l2a-b5",
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "L’expression 2 + 3 * 4 vaut 14, car 3 * 4 est calculé avant l’addition."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m1-l3",
+          "title": "Convertir et concaténer",
+          "objectives": ["Convertir un int en double.", "Distinguer addition et concaténation."],
+          "blocks": [
+            {
+              "id": "m1-l3a-b1",
+              "type": "heading",
+              "props": { "level": 2 },
+              "content": [{ "type": "text", "text": "Convertir et concaténer" }]
+            },
+            {
+              "id": "m1-l3a-b2",
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Java convertit automatiquement un int en double dans un calcul décimal. Pour forcer une division décimale, on peut convertir explicitement avec (double)."
+                }
+              ]
+            },
+            {
+              "id": "m1-l3a-b3",
+              "type": "codeBlock",
+              "props": {
+                "language": "java",
+                "filename": "Conversion.java",
+                "runnable": true,
+                "snippetId": "conversion"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "public class Conversion {\n    public static void main(String[] args) {\n        int entier = 7;\n        System.out.println(entier / 2);\n        System.out.println((double) entier / 2);\n    }\n}\n"
+                }
+              ]
+            },
+            {
+              "id": "m1-l3a-b4",
+              "type": "bulletListItem",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "entier / 2 utilise la division entière et affiche 3."
+                }
+              ]
+            },
+            {
+              "id": "m1-l3a-b5",
+              "type": "bulletListItem",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "(double) entier / 2 convertit avant la division et affiche 3.5."
+                }
+              ]
+            },
+            {
+              "id": "m1-l3a-b6",
+              "type": "callout",
+              "props": { "variant": "info" },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Le même signe + peut additionner des nombres ou concaténer du texte. Le type des opérandes détermine le comportement."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m1-l4",
+          "title": "Prendre une décision avec if",
+          "objectives": [
+            "Écrire une condition avec if et else.",
+            "Utiliser les comparaisons et les opérateurs logiques."
+          ],
+          "blocks": [
+            {
+              "id": "m1-l4a-b1",
+              "type": "heading",
+              "props": { "level": 2 },
+              "content": [{ "type": "text", "text": "Prendre une décision avec if" }]
+            },
+            {
+              "id": "m1-l4a-b2",
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Une condition est une expression booléenne. Si elle vaut true, le bloc associé s’exécute ; sinon, le bloc else s’exécute lorsqu’il existe."
+                }
+              ]
+            },
+            {
+              "id": "m1-l4a-b3",
+              "type": "codeBlock",
+              "props": {
+                "language": "java",
+                "filename": "Conditions.java",
+                "runnable": true,
+                "snippetId": "conditions"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "public class Conditions {\n    public static void main(String[] args) {\n        int note = 12;\n        if (note >= 10) {\n            System.out.println(\"Admis\");\n        } else {\n            System.out.println(\"Refusé\");\n        }\n    }\n}\n"
+                }
+              ]
+            },
+            {
+              "id": "m1-l4a-b4",
+              "type": "bulletListItem",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Comparaisons : ==, !=, <, <=, >, >=. Le résultat est un boolean."
+                }
+              ]
+            },
+            {
+              "id": "m1-l4a-b5",
+              "type": "bulletListItem",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Combinaisons logiques : && (et), || (ou), ! (non)."
+                }
+              ]
+            },
+            {
+              "id": "m1-l4a-b6",
+              "type": "callout",
+              "props": { "variant": "warning" },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Pour comparer deux chaînes de caractères, on utilise equals, pas ==. Le signe == compare les références, pas le contenu."
+                }
+              ]
+            },
+            {
+              "id": "m1-l4a-b7",
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Deux exemples complets pour relier les notions : une boucle qui accumule une somme, puis un tableau parcouru avec une boucle."
+                }
+              ]
+            },
+            {
+              "id": "m1-l4a-b8",
+              "type": "codeBlock",
+              "props": {
+                "language": "java",
+                "filename": "BoucleSomme.java",
+                "runnable": true,
+                "snippetId": "boucle-somme"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "public class BoucleSomme {\n    public static void main(String[] args) {\n        int total = 0;\n        for (int i = 1; i <= 3; i++) {\n            total += i;\n        }\n        System.out.println(total);\n    }\n}\n"
+                }
+              ]
+            },
+            {
+              "id": "m1-l4a-b9",
+              "type": "codeBlock",
+              "props": {
+                "language": "java",
+                "filename": "TableauNotes.java",
+                "runnable": true,
+                "snippetId": "tableau-notes"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "public class TableauNotes {\n    public static void main(String[] args) {\n        int[] notes = {12, 15, 9};\n        for (int i = 0; i < notes.length; i++) {\n            System.out.println(notes[i]);\n        }\n    }\n}\n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

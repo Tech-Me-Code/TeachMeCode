@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "key": "parsons-afficher-nom",
+  "type": "parsons",
+  "languageId": "java",
+  "title": "Afficher un prénom",
+  "prompt": "Remets les lignes dans l’ordre pour déclarer un prénom puis l’afficher.",
+  "difficulty": 1,
+  "tags": ["variables", "affichage"],
+  "payload": {
+    "lines": [
+      { "id": "l1", "text": "String prenom = \"Ada\";" },
+      { "id": "l2", "text": "System.out.println(prenom);" }
+    ],
+    "distractors": [{ "id": "d1", "text": "System.out.println(\"prenom\");" }]
+  },
+  "solution": { "order": ["l1", "l2"] },
+  "hints": [{ "order": 1, "text": "Il faut d’abord déclarer la variable avant de l’utiliser." }],
+  "feedback": {
+    "correct": "Oui : la variable est déclarée puis affichée.",
+    "incorrect": "Déclare d’abord prenom, puis affiche sa valeur sans guillemets.",
+    "byOption": {
+      "d1": "Les guillemets afficheraient le mot prenom au lieu de sa valeur."
+    }
+  },
+  "xp": 10,
+  "license": "CC-BY-SA-4.0",
+  "attribution": { "authorName": "Tech-Me-Code" }
+}

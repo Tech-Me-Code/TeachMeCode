@@ -1,4 +1,4 @@
-# Contenus
+﻿# Contenus
 
 Ce dossier contient les contenus pédagogiques seedés et les manifestes de vérification.
 
@@ -7,16 +7,14 @@ Ce dossier contient les contenus pédagogiques seedés et les manifestes de vér
 ```text
 content/
 └─ java/
-   ├─ 00-decouvrir-un-programme/
-   ├─ 01-variables-et-expressions/
-   └─ ...
+   ├─ course.json
+   ├─ exercises/
+   └─ snippets/
 ```
 
-Chaque leçon peut contenir :
-
-- un document JSON de cours ou d'exercice ;
-- un fichier `.java` pour les extraits complets ;
-- un manifeste `.manifest.json` pour la vérification CI.
+- `course.json` décrit les modules, les leçons et les blocs.
+- `exercises/` contient un fichier JSON par exercice.
+- `snippets/` contient les extraits Java complets et leur manifeste `snippets.manifest.json`.
 
 ## Validation
 
@@ -25,7 +23,7 @@ pnpm content:validate
 pnpm content:verify
 ```
 
-- `content:validate` vérifie les schémas et les champs obligatoires.
+- `content:validate` vérifie les schémas, les champs obligatoires, les identifiants, les références et les manifestes.
 - `content:verify` compile et exécute les extraits `runnable` avec Java 21.
 
 Les extraits incomplets (trous, Parsons, debug) ne sont pas exécutés.

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "key": "predict-division",
+  "type": "predict",
+  "languageId": "java",
+  "title": "Prédire une division entière",
+  "prompt": "Qu’affiche ce programme ?",
+  "difficulty": 2,
+  "tags": ["operateurs"],
+  "payload": {
+    "code": "int x = 9;\nint y = 2;\nSystem.out.println(x / y);",
+    "options": [
+      { "id": "a", "text": "4" },
+      { "id": "b", "text": "4.5" },
+      { "id": "c", "text": "5" },
+      { "id": "d", "text": "Une erreur" }
+    ]
+  },
+  "solution": {
+    "correctOptionId": "a",
+    "explanation": "x et y sont des int : la division est entière et tronque la partie décimale."
+  },
+  "hints": [
+    { "order": 1, "text": "Les deux variables sont des int." },
+    { "order": 2, "text": "La division entière ne fait pas d’arrondi." }
+  ],
+  "feedback": {
+    "correct": "Exact : 9 / 2 vaut 4 en division entière.",
+    "incorrect": "Avec deux int, la division entière tronque : 9 / 2 vaut 4.",
+    "byOption": {
+      "b": "4.5 nécessiterait un double.",
+      "c": "La division entière ne fait pas d’arrondi au supérieur.",
+      "d": "Le programme est valide."
+    }
+  },
+  "xp": 10,
+  "license": "CC-BY-SA-4.0",
+  "attribution": { "authorName": "Tech-Me-Code" }
+}

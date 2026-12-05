@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "key": "quiz-main",
+  "type": "quiz",
+  "languageId": "java",
+  "title": "La signature de main",
+  "prompt": "Quelle signature permet à la machine Java de démarrer un programme ?",
+  "difficulty": 1,
+  "tags": ["structure"],
+  "payload": {
+    "options": [
+      { "id": "a", "text": "public static void main(String[] args)" },
+      { "id": "b", "text": "public void main(String[] args)" },
+      { "id": "c", "text": "static main(String[] args)" },
+      { "id": "d", "text": "public static int main(String[] args)" }
+    ],
+    "multiple": false
+  },
+  "solution": { "correctOptionIds": ["a"] },
+  "hints": [
+    {
+      "order": 1,
+      "text": "La méthode doit être publique et statique pour être appelée sans créer d’objet."
+    },
+    { "order": 2, "text": "Elle ne retourne rien : le type de retour est void." }
+  ],
+  "feedback": {
+    "correct": "Exact : public static void main(String[] args) est le point d’entrée standard.",
+    "incorrect": "La méthode main doit être public, static, retourner void et recevoir un tableau de String.",
+    "byOption": {
+      "b": "Il manque static : la JVM ne peut pas l’appeler sans instance.",
+      "c": "Il manque public : la méthode n’est pas accessible au démarrage.",
+      "d": "Le type de retour doit être void, pas int."
+    }
+  },
+  "xp": 10,
+  "license": "CC-BY-SA-4.0",
+  "attribution": { "authorName": "Tech-Me-Code" }
+}

@@ -1,41 +1,44 @@
-# Contenus Java
+﻿# Contenus Java
 
-Les extraits Java complets et exécutables sont vérifiés **hors plateforme**, en CI, avec Temurin 21.
+Ce dossier contient le cours de démonstration, les exercices et les extraits vérifiés en CI.
 
-## Manifeste
+## Organisation
 
-Placer le fichier `.java` et son manifeste dans le même dossier :
-
-```json
-{
-  "schemaVersion": 1,
-  "snippets": [
-    {
-      "id": "variables-affectation",
-      "file": "VariablesAffectation.java",
-      "className": "VariablesAffectation",
-      "expectedStdout": "age = 21\n",
-      "timeoutMs": 5000
-    }
-  ]
-}
+```text
+content/java/
+├─ course.json
+├─ exercises/
+│  ├─ quiz-*.json
+│  ├─ predict-*.json
+│  ├─ parsons-*.json
+│  ├─ fill-*.json
+│  └─ debug-*.json
+└─ snippets/
+   ├─ *.java
+   └─ snippets.manifest.json
 ```
 
-Nommer le manifeste `*.manifest.json`.
-
-## Règles
-
-- Une classe publique par fichier, même nom que le fichier.
-- Une méthode `main`.
-- Aucune dépendance externe.
-- Pas de réseau, de fichier ou de `System.exit`.
-- Sortie déterministe, indépendante de la locale et du fuseau.
-- Timeout court.
+- `course.json` : document de cours validé par `courseDraftSchema`.
+- `exercises/*.json` : vingt exercices validés par `exerciseDefinitionSchema`.
+- `snippets/*.java` : extraits complets et exécutables.
+- `snippets/snippets.manifest.json` : sortie attendue de chaque extrait.
 
 ## Vérification locale
 
 ```bash
+pnpm content:validate
 pnpm content:verify
 ```
 
-Un JDK 21 doit être installé. En CI, le workflow `content-verify.yml` s'en charge.
+- `content:validate` vérifie les schémas, les identifiants, les références d'exercices et la correspondance entre les blocs `runnable` et le manifeste.
+- `content:verify` compile et exécute les extraits avec Java 21, hors plateforme.
+- Un JDK 21 est requis pour `content:verify` ; la CI utilise Temurin 21.
+
+## Règles
+
+- Français pour les consignes et les feedbacks.
+- Java 21, algorithmie procédurale, sans POO.
+- Aucune exécution dans la plateforme.
+- Licence CC BY-SA 4.0 et attribution obligatoires.
+- Indices, feedback et solution obligatoires pour chaque exercice.
+- Les extraits incomplets (trous, Parsons, debug) ne sont pas exécutés.

@@ -85,8 +85,8 @@ function verifySnippet(manifestPath, snippet) {
       );
     }
 
-    const actual = run.stdout ?? "";
-    const expected = snippet.expectedStdout;
+    const actual = (run.stdout ?? "").replace(/\r\n/g, "\n");
+    const expected = snippet.expectedStdout.replace(/\r\n/g, "\n");
 
     if (actual !== expected) {
       throw new Error(

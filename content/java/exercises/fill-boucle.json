@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "key": "fill-boucle",
+  "type": "fill",
+  "languageId": "java",
+  "title": "Borne d’une boucle",
+  "prompt": "Complète la condition pour que la boucle s’exécute exactement trois fois.",
+  "difficulty": 2,
+  "tags": ["boucles"],
+  "payload": {
+    "template": "for (int i = 0; i < {{n}}; i++) {\n    System.out.println(i);\n}",
+    "blanks": [{ "id": "n", "caseSensitive": false, "trim": true }]
+  },
+  "solution": { "answers": { "n": ["3"] } },
+  "hints": [{ "order": 1, "text": "Les valeurs affichées seront 0, 1 et 2." }],
+  "feedback": {
+    "correct": "Oui, i prend les valeurs 0, 1 et 2 : trois passages.",
+    "incorrect": "Avec i qui commence à 0, i < 3 donne trois passages."
+  },
+  "xp": 15,
+  "license": "CC-BY-SA-4.0",
+  "attribution": { "authorName": "Tech-Me-Code" }
+}

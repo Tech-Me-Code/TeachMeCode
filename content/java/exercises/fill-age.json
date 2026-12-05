@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "key": "fill-age",
+  "type": "fill",
+  "languageId": "java",
+  "title": "Compléter une déclaration",
+  "prompt": "Complète le trou pour que la variable age vaille 21.",
+  "difficulty": 1,
+  "tags": ["variables"],
+  "payload": {
+    "template": "int age = {{age}};",
+    "blanks": [{ "id": "age", "caseSensitive": false, "trim": true }]
+  },
+  "solution": { "answers": { "age": ["21"] } },
+  "hints": [{ "order": 1, "text": "Le type int attend un nombre entier, sans guillemets." }],
+  "feedback": {
+    "correct": "Oui, age vaut 21.",
+    "incorrect": "Écris le nombre entier 21, sans guillemets ni point-virgule supplémentaire."
+  },
+  "xp": 10,
+  "license": "CC-BY-SA-4.0",
+  "attribution": { "authorName": "Tech-Me-Code" }
+}

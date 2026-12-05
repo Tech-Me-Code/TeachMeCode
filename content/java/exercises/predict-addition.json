@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "key": "predict-addition",
+  "type": "predict",
+  "languageId": "java",
+  "title": "Prédire une addition",
+  "prompt": "Qu’affiche ce programme ?",
+  "difficulty": 1,
+  "tags": ["variables", "operateurs"],
+  "payload": {
+    "code": "int a = 3;\nint b = 4;\nSystem.out.println(a + b);",
+    "options": [
+      { "id": "a", "text": "7" },
+      { "id": "b", "text": "34" },
+      { "id": "c", "text": "3 + 4" },
+      { "id": "d", "text": "Une erreur" }
+    ]
+  },
+  "solution": {
+    "correctOptionId": "a",
+    "explanation": "a et b sont des int : + effectue une addition, donc 3 + 4 vaut 7."
+  },
+  "hints": [{ "order": 1, "text": "Regarde le type des deux variables." }],
+  "feedback": {
+    "correct": "Oui, l’addition de deux int donne 7.",
+    "incorrect": "Les deux variables sont des int : l’opérateur + additionne.",
+    "byOption": {
+      "b": "34 serait une concaténation de texte, pas une addition de nombres.",
+      "c": "Java calcule l’expression, il n’affiche pas son texte source.",
+      "d": "Le programme est valide."
+    }
+  },
+  "xp": 10,
+  "license": "CC-BY-SA-4.0",
+  "attribution": { "authorName": "Tech-Me-Code" }
+}

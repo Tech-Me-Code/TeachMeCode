@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "key": "predict-precedence",
+  "type": "predict",
+  "languageId": "java",
+  "title": "Priorité des opérateurs",
+  "prompt": "Qu’affiche cette instruction ?",
+  "difficulty": 2,
+  "tags": ["operateurs"],
+  "payload": {
+    "code": "System.out.println(2 + 3 * 4);",
+    "options": [
+      { "id": "a", "text": "14" },
+      { "id": "b", "text": "20" },
+      { "id": "c", "text": "24" },
+      { "id": "d", "text": "9" }
+    ]
+  },
+  "solution": {
+    "correctOptionId": "a",
+    "explanation": "La multiplication est prioritaire : 3 * 4 vaut 12, puis 2 + 12 vaut 14."
+  },
+  "hints": [{ "order": 1, "text": "La multiplication est évaluée avant l’addition." }],
+  "feedback": {
+    "correct": "Exact : 2 + (3 × 4) = 14.",
+    "incorrect": "La multiplication est prioritaire sur l’addition : 2 + 12 = 14.",
+    "byOption": {
+      "b": "20 correspondrait à (2 + 3) * 4.",
+      "c": "24 correspondrait à 2 * 3 * 4.",
+      "d": "9 correspondrait à 2 + 3 + 4."
+    }
+  },
+  "xp": 15,
+  "license": "CC-BY-SA-4.0",
+  "attribution": { "authorName": "Tech-Me-Code" }
+}

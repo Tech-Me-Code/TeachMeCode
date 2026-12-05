@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "key": "fill-index",
+  "type": "fill",
+  "languageId": "java",
+  "title": "Accéder à une case",
+  "prompt": "Complète l’indice pour afficher la deuxième note du tableau, c’est-à-dire 15.",
+  "difficulty": 2,
+  "tags": ["tableaux"],
+  "payload": {
+    "template": "int[] notes = {12, 15, 9};\nSystem.out.println(notes[{{index}}]);",
+    "blanks": [{ "id": "index", "caseSensitive": false, "trim": true }]
+  },
+  "solution": { "answers": { "index": ["1"] } },
+  "hints": [{ "order": 1, "text": "Les indices d’un tableau commencent à 0." }],
+  "feedback": {
+    "correct": "Oui, notes[1] vaut 15.",
+    "incorrect": "La première case est notes[0] ; la deuxième est notes[1]."
+  },
+  "xp": 15,
+  "license": "CC-BY-SA-4.0",
+  "attribution": { "authorName": "Tech-Me-Code" }
+}
