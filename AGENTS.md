@@ -184,6 +184,8 @@ Une tâche est terminée lorsque :
 5. Ajouter la validation, l'aperçu et les tests E2E.
 6. Mettre à jour `docs/content-model.md` et le skill `exercise-engine`.
 
+La procédure complète est documentée dans [`docs/extending-exercises.md`](docs/extending-exercises.md#ajouter-un-type-dexercice).
+
 ## Ajouter un langage ou un runtime
 
 1. Ajouter l'entrée au registre des langages avec ses capacités réelles.
@@ -191,6 +193,8 @@ Une tâche est terminée lorsque :
 3. Ajouter la coloration, les extensions de fichiers et la documentation.
 4. Ajouter un adaptateur d'exécution derrière le contrat versionné, sans coupler le cœur au runtime.
 5. Mettre à jour l'UI de capacité et les tests.
+
+La procédure complète est documentée dans [`docs/extending-exercises.md`](docs/extending-exercises.md#ajouter-un-langage-ou-un-runtime).
 
 ## Actions interdites
 
