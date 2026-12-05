@@ -53,8 +53,8 @@ Le suivi opérationnel vit dans les **milestones et issues GitHub** :
 
 - [ ] Liste et création de cours.
 - [ ] BlockNote et blocs personnalisés.
-- [ ] Arborescence modules/leçons.
-- [ ] Sélecteur et référence d'exercices.
+- [x] Arborescence modules/leçons.
+- [x] Sélecteur et référence d'exercices.
 - [ ] Upload d'images Vercel Blob et route média.
 - [ ] Aperçu apprenant et validation.
 - [ ] Brouillon, publication, version suivante et progression conservée.

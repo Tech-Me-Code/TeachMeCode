@@ -1,18 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { createCourseAction, type MetadataFormState } from "../actions";
+import { emptyMetadataValues } from "../metadata-values";
 import { MetadataFields } from "./metadata-fields";
 
 const initialState: MetadataFormState = { status: "idle" };
 
 export function NewCourseForm() {
   const t = useTranslations("studio");
+  const [values, setValues] = useState(emptyMetadataValues);
   const [state, formAction, pending] = useActionState(createCourseAction, initialState);
 
   return (
@@ -24,7 +26,7 @@ export function NewCourseForm() {
         </Alert>
       ) : null}
 
-      <MetadataFields fieldErrors={state.fieldErrors} defaults={{}} />
+      <MetadataFields values={values} onChange={setValues} fieldErrors={state.fieldErrors} />
 
       <div className="flex flex-wrap gap-2">
         <Button type="submit" disabled={pending} aria-busy={pending}>

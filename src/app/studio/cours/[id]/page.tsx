@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, BookOpen, PenSquare } from "lucide-react";
+import { ArrowLeft, PenSquare } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/layout/container";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { db } from "@/db/client";
-import { EditMetadataForm } from "@/features/studio/components/edit-metadata-form";
+import { CourseStudio } from "@/features/studio/components/course-studio";
 import { getOwnedDraft } from "@/features/studio/drafts";
 import { canPublishCourse } from "@/features/studio/metadata";
+import { listPublishedExercisesForStudio } from "@/features/studio/queries";
 import { requireUser } from "@/lib/session";
 
 type EditorPageProps = {
@@ -41,6 +41,7 @@ export default async function CourseEditorPage({ params }: EditorPageProps) {
   }
 
   const t = await getTranslations("studio");
+  const exercises = await listPublishedExercisesForStudio(db);
   const canPublish = canPublishCourse({
     role: session.user.role,
     creatorVerifiedAt: session.user.creatorVerifiedAt,
@@ -93,49 +94,13 @@ export default async function CourseEditorPage({ params }: EditorPageProps) {
         </AlertDescription>
       </Alert>
 
-      <div className="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("editor.metadataTitle")}</CardTitle>
-            <CardDescription>{t("form.slugHint")}</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <EditMetadataForm
-              courseId={owned.course.id}
-              revision={owned.draft.revision}
-              document={owned.draft.document}
-              slugReadOnly={isPublished}
-            />
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <BookOpen className="text-muted-foreground size-5" aria-hidden="true" />
-            <CardTitle>{t("editor.programTitle")}</CardTitle>
-            <CardDescription>{t("editor.programDescription")}</CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-4">
-            <ol className="flex flex-col gap-3">
-              {owned.draft.document.modules.map((courseModule, moduleIndex) => (
-                <li key={courseModule.id}>
-                  <p className="text-sm font-semibold">
-                    {t("editor.module", { index: moduleIndex + 1 })} · {courseModule.title}
-                  </p>
-                  <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm">
-                    {courseModule.lessons.map((lesson, lessonIndex) => (
-                      <li key={lesson.id}>
-                        {t("editor.lesson", { index: lessonIndex + 1 })} · {lesson.title}
-                      </li>
-                    ))}
-                  </ol>
-                </li>
-              ))}
-            </ol>
-            <p className="text-muted-foreground text-xs">{t("editor.notReady")}</p>
-          </CardContent>
-        </Card>
-      </div>
+      <CourseStudio
+        courseId={owned.course.id}
+        initialRevision={owned.draft.revision}
+        initialDocument={owned.draft.document}
+        exercises={exercises}
+        slugReadOnly={isPublished}
+      />
     </Container>
   );
 }

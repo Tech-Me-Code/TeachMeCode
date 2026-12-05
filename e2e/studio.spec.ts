@@ -1,4 +1,4 @@
-import AxeBuilder from "@axe-core/playwright";
+﻿import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { canCreateTestSession, createTestSession, deleteTestUser } from "./fixtures/auth";
 
@@ -20,23 +20,41 @@ describeAuthenticated("studio de création", () => {
       await expect(page.getByText("Ton compte peut publier immédiatement.")).toBeVisible();
 
       await page.getByRole("link", { name: "Nouveau cours" }).click();
-      await page.getByLabel("Titre").fill("Cours E2E Studio");
-      await page.getByLabel("Slug").fill("cours-e2e-studio");
-      await page.getByLabel("Description").fill("Description du cours E2E.");
-      await page.getByLabel("Objectifs").fill("Objectif un\nObjectif deux");
+      await page.getByLabel("Titre", { exact: true }).fill("Cours E2E Studio");
+      await page.getByLabel("Slug", { exact: true }).fill("cours-e2e-studio");
+      await page.getByLabel("Description", { exact: true }).fill("Description du cours E2E.");
+      await page.getByLabel("Objectifs", { exact: true }).fill("Objectif un\nObjectif deux");
       await page.getByRole("button", { name: "Créer le brouillon" }).click();
 
       await expect(page).toHaveURL(/\/studio\/cours\/[0-9a-f-]+$/, { timeout: 15_000 });
       await expect(page.getByRole("heading", { level: 1, name: "Cours E2E Studio" })).toBeVisible();
       await expect(page.getByText("Brouillon").first()).toBeVisible();
 
-      await page.getByLabel("Titre").fill("Cours E2E Studio modifié");
-      await page.getByRole("button", { name: "Enregistrer les métadonnées" }).click();
+      await page.getByLabel("Titre", { exact: true }).fill("Cours E2E Studio modifié");
+      await page.getByRole("button", { name: "Enregistrer le brouillon" }).click();
 
-      await expect(page.getByText("Métadonnées enregistrées.")).toBeVisible();
+      await expect(page.getByText("Brouillon enregistré.")).toBeVisible();
       await expect(
         page.getByRole("heading", { level: 1, name: "Cours E2E Studio modifié" }),
       ).toBeVisible();
+
+      await page.getByRole("button", { name: "Ajouter un module" }).click();
+      await page.getByLabel("Titre du module").nth(1).fill("Module E2E");
+      await page.getByRole("button", { name: "Ajouter une leçon" }).last().click();
+      await page.getByLabel("Titre de la leçon").last().fill("Leçon E2E");
+
+      const exerciseSelect = page.getByRole("combobox", { name: "Choisir un exercice" }).last();
+      await exerciseSelect.selectOption({ index: 1 });
+      await page.getByRole("button", { name: "Ajouter", exact: true }).last().click();
+      await expect(page.getByRole("button", { name: /Retirer l’exercice/ }).last()).toBeVisible();
+
+      await page.getByRole("button", { name: "Enregistrer le brouillon" }).click();
+      await expect(page.getByText("Brouillon enregistré.")).toBeVisible();
+
+      await page.reload();
+      await expect(page.getByLabel("Titre du module").nth(1)).toHaveValue("Module E2E");
+      await expect(page.getByLabel("Titre de la leçon").last()).toHaveValue("Leçon E2E");
+      await expect(page.getByRole("button", { name: /Retirer l’exercice/ }).last()).toBeVisible();
 
       await page.goto("/studio");
       await expect(
