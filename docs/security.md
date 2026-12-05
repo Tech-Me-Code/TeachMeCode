@@ -36,6 +36,7 @@
 - Blocs inconnus rejetés ou ignorés.
 - Liens limités à `http`, `https`, `mailto`.
 - Images via une route média contrôlée.
+- `/api/media/[id]` sert un média publié publiquement ; un média non publié reste réservé à son propriétaire, aux modérateurs et aux admins. Les autres cas renvoient 404.
 - CSP à nonce, `frame-ancestors 'none'`.
 
 ## Uploads
