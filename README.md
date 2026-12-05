@@ -24,6 +24,7 @@ Suivi : [milestones GitHub](https://github.com/Tech-Me-Code/TeachMeCode/mileston
 - Catalogue : <https://teachmecode.sunnathan.fr/cours>
 - Cours de démonstration : <https://teachmecode.sunnathan.fr/cours/decouvrir-java>
 - Première leçon : <https://teachmecode.sunnathan.fr/cours/decouvrir-java/lecons/m0-l1>
+- Tableau de bord : <https://teachmecode.sunnathan.fr/tableau-de-bord>
 
 ## Ce que la v1 fait — et ne fait pas
 
