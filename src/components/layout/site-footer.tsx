@@ -4,6 +4,7 @@ import { Container } from "@/components/layout/container";
 import { Separator } from "@/components/ui/separator";
 
 const links = [
+  { href: "/cours", key: "catalog", external: false },
   { href: "/#parcours", key: "parcours", external: false },
   { href: "/#roadmap", key: "roadmap", external: false },
   {

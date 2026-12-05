@@ -38,15 +38,13 @@ export default async function Home() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg">
-                <a href="https://github.com/Tech-Me-Code/TeachMeCode">
-                  {t("ctaRepo")}
+                <Link href="/cours">
+                  {t("ctaCatalog")}
                   <ArrowRight aria-hidden="true" />
-                </a>
+                </Link>
               </Button>
               <Button asChild variant="outline" size="lg">
-                <a href="https://github.com/Tech-Me-Code/TeachMeCode/blob/main/docs/architecture.md">
-                  {t("ctaArchitecture")}
-                </a>
+                <a href="https://github.com/Tech-Me-Code/TeachMeCode">{t("ctaRepo")}</a>
               </Button>
             </div>
           </div>

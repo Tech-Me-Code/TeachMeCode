@@ -27,6 +27,7 @@
     "openMenu": "Ouvrir le menu de navigation",
     "title": "Navigation",
     "description": "Parcourir TeachMeCode et rejoindre la communauté.",
+    "catalog": "Catalogue",
     "parcours": "Parcours",
     "roadmap": "Roadmap",
     "contribute": "Contribuer",
@@ -53,6 +54,7 @@
     "titleHighlight": "pratiquant vraiment",
     "description": "Des cours communautaires, des exercices variés et des feedbacks utiles. Pas de vidéos interminables, pas de QCM isolés : lire, prédire, réorganiser, compléter et corriger du code.",
     "ctaRepo": "Voir le dépôt",
+    "ctaCatalog": "Explorer les cours",
     "ctaArchitecture": "Lire l’architecture",
     "scope": {
       "title": "Périmètre v1",
@@ -138,6 +140,58 @@
       "title": "Envie de contribuer ?",
       "description": "Le projet est open source. Les issues, les milestones et la documentation sont publics.",
       "cta": "Se connecter"
+    }
+  },
+  "catalog": {
+    "metadata": {
+      "title": "Catalogue",
+      "description": "Parcourir les cours et challenges communautaires de TeachMeCode."
+    },
+    "badge": "Catalogue",
+    "title": "Cours et challenges",
+    "description": "Des parcours courts, des objectifs clairs et des exercices statiques. La v1 enseigne l’algorithmie Java 21.",
+    "filtersTitle": "Filtrer les cours",
+    "filtersDescription": "Recherche plein texte et filtres combinables.",
+    "searchLabel": "Rechercher",
+    "searchPlaceholder": "Boucles, variables, conditions…",
+    "languageLabel": "Langage",
+    "levelLabel": "Niveau",
+    "categoryLabel": "Catégorie",
+    "durationLabel": "Durée",
+    "all": "Tous",
+    "levels": {
+      "debutant": "Débutant",
+      "intermediaire": "Intermédiaire",
+      "avance": "Avancé"
+    },
+    "categories": {
+      "bases": "Bases",
+      "conditions": "Conditions",
+      "boucles": "Boucles",
+      "tableaux": "Tableaux",
+      "methodes": "Méthodes",
+      "algorithmes": "Algorithmes"
+    },
+    "durations": {
+      "court": "Moins de 30 min",
+      "moyen": "30 à 90 min",
+      "long": "Plus de 90 min"
+    },
+    "submit": "Rechercher",
+    "reset": "Réinitialiser",
+    "resultCount": "{count, plural, =0 {Aucun cours} one {# cours} other {# cours}}",
+    "emptyTitle": "Aucun cours trouvé",
+    "emptyDescription": "Essaie un autre mot-clé ou retire un filtre.",
+    "clearFilters": "Réinitialiser les filtres",
+    "minutes": "{minutes} min",
+    "by": "Par {author}",
+    "viewCourse": "Ouvrir le cours",
+    "capability": "Exercices statiques — exécution non disponible",
+    "pagination": {
+      "label": "Pagination du catalogue",
+      "previous": "Précédent",
+      "next": "Suivant",
+      "summary": "Page {page} sur {total}"
     }
   },
   "auth": {
