@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { collectExerciseKeys } from "@/domain/content/snapshot";
 import { loadContent } from "./content-files";
 
 describe("demo Java content", () => {
@@ -26,6 +27,15 @@ describe("demo Java content", () => {
       fill: 4,
       debug: 3,
     });
+  });
+
+  it("references every seeded exercise from a lesson", async () => {
+    const content = await loadContent();
+    const referenced = collectExerciseKeys(content.course);
+    const exerciseKeys = content.exercises.map((exercise) => exercise.key);
+
+    expect(referenced).toHaveLength(20);
+    expect(new Set(referenced)).toEqual(new Set(exerciseKeys));
   });
 
   it("keeps the course in French and free of object-oriented content", async () => {

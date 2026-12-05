@@ -38,8 +38,15 @@
             {
               "id": "m0-l1-b1",
               "type": "heading",
-              "props": { "level": 2 },
-              "content": [{ "type": "text", "text": "Un programme Java, de l’extérieur" }]
+              "props": {
+                "level": 2
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Un programme Java, de l’extérieur"
+                }
+              ]
             },
             {
               "id": "m0-l2-b1",
@@ -110,13 +117,33 @@
             {
               "id": "m0-l8-b1",
               "type": "callout",
-              "props": { "variant": "info" },
+              "props": {
+                "variant": "info"
+              },
               "content": [
                 {
                   "type": "text",
                   "text": "TeachMeCode n’exécute pas de code dans le navigateur. Les extraits complets sont vérifiés hors plateforme, en CI, avec Java 21."
                 }
               ]
+            },
+            {
+              "id": "m0-l1-exercice-1",
+              "type": "exerciseRef",
+              "props": {
+                "exerciseKey": "quiz-main",
+                "required": true,
+                "showHints": true
+              }
+            },
+            {
+              "id": "m0-l1-exercice-2",
+              "type": "exerciseRef",
+              "props": {
+                "exerciseKey": "predict-addition",
+                "required": true,
+                "showHints": true
+              }
             }
           ]
         },
@@ -131,8 +158,15 @@
             {
               "id": "m0-l2a-b1",
               "type": "heading",
-              "props": { "level": 2 },
-              "content": [{ "type": "text", "text": "Deux étapes, deux commandes" }]
+              "props": {
+                "level": 2
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Deux étapes, deux commandes"
+                }
+              ]
             },
             {
               "id": "m0-l2a-b2",
@@ -177,7 +211,9 @@
             {
               "id": "m0-l2a-b6",
               "type": "callout",
-              "props": { "variant": "warning" },
+              "props": {
+                "variant": "warning"
+              },
               "content": [
                 {
                   "type": "text",
@@ -194,6 +230,24 @@
                   "text": "Cette plateforme ne propose pas de bouton « Exécuter ». Tu peux lire et tracer les programmes, puis les essayer dans ton propre JDK 21."
                 }
               ]
+            },
+            {
+              "id": "m0-l2-exercice-1",
+              "type": "exerciseRef",
+              "props": {
+                "exerciseKey": "debug-casse",
+                "required": true,
+                "showHints": true
+              }
+            },
+            {
+              "id": "m0-l2-exercice-2",
+              "type": "exerciseRef",
+              "props": {
+                "exerciseKey": "debug-point-virgule",
+                "required": true,
+                "showHints": true
+              }
             }
           ]
         },
@@ -205,8 +259,15 @@
             {
               "id": "m0-l3a-b1",
               "type": "heading",
-              "props": { "level": 2 },
-              "content": [{ "type": "text", "text": "Afficher du texte et des valeurs" }]
+              "props": {
+                "level": 2
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Afficher du texte et des valeurs"
+                }
+              ]
             },
             {
               "id": "m0-l3a-b2",
@@ -257,13 +318,33 @@
             {
               "id": "m0-l3a-b6",
               "type": "callout",
-              "props": { "variant": "success" },
+              "props": {
+                "variant": "success"
+              },
               "content": [
                 {
                   "type": "text",
                   "text": "Le programme vérifié en CI affiche exactement : Ada a 21 ans."
                 }
               ]
+            },
+            {
+              "id": "m0-l3-exercice-1",
+              "type": "exerciseRef",
+              "props": {
+                "exerciseKey": "predict-concatenation",
+                "required": true,
+                "showHints": true
+              }
+            },
+            {
+              "id": "m0-l3-exercice-2",
+              "type": "exerciseRef",
+              "props": {
+                "exerciseKey": "fill-age",
+                "required": true,
+                "showHints": true
+              }
             }
           ]
         },
@@ -278,8 +359,15 @@
             {
               "id": "m0-l4a-b1",
               "type": "heading",
-              "props": { "level": 2 },
-              "content": [{ "type": "text", "text": "Lire les erreurs de compilation" }]
+              "props": {
+                "level": 2
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Lire les erreurs de compilation"
+                }
+              ]
             },
             {
               "id": "m0-l4a-b2",
@@ -338,13 +426,24 @@
             {
               "id": "m0-l4a-b7",
               "type": "callout",
-              "props": { "variant": "danger" },
+              "props": {
+                "variant": "danger"
+              },
               "content": [
                 {
                   "type": "text",
                   "text": "Corrige d’abord la première erreur : les suivantes sont souvent des conséquences en cascade."
                 }
               ]
+            },
+            {
+              "id": "m0-l4-exercice-1",
+              "type": "exerciseRef",
+              "props": {
+                "exerciseKey": "quiz-booleen",
+                "required": true,
+                "showHints": true
+              }
             }
           ]
         }
@@ -363,8 +462,15 @@
             {
               "id": "m1-l1-b1",
               "type": "heading",
-              "props": { "level": 2 },
-              "content": [{ "type": "text", "text": "Déclarer une variable" }]
+              "props": {
+                "level": 2
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Déclarer une variable"
+                }
+              ]
             },
             {
               "id": "m1-l1-b2",
@@ -415,13 +521,24 @@
             {
               "id": "m1-l1-b6",
               "type": "callout",
-              "props": { "variant": "info" },
+              "props": {
+                "variant": "info"
+              },
               "content": [
                 {
                   "type": "text",
                   "text": "Une variable doit être déclarée avant d’être lue. Utiliser un nom inconnu provoque une erreur de compilation."
                 }
               ]
+            },
+            {
+              "id": "m1-l1-exercice-1",
+              "type": "exerciseRef",
+              "props": {
+                "exerciseKey": "parsons-afficher-nom",
+                "required": true,
+                "showHints": true
+              }
             }
           ]
         },
@@ -433,8 +550,15 @@
             {
               "id": "m1-l2a-b1",
               "type": "heading",
-              "props": { "level": 2 },
-              "content": [{ "type": "text", "text": "Calculer avec des opérateurs" }]
+              "props": {
+                "level": 2
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Calculer avec des opérateurs"
+                }
+              ]
             },
             {
               "id": "m1-l2a-b2",
@@ -465,7 +589,9 @@
             {
               "id": "m1-l2a-b4",
               "type": "callout",
-              "props": { "variant": "warning" },
+              "props": {
+                "variant": "warning"
+              },
               "content": [
                 {
                   "type": "text",
@@ -482,6 +608,42 @@
                   "text": "L’expression 2 + 3 * 4 vaut 14, car 3 * 4 est calculé avant l’addition."
                 }
               ]
+            },
+            {
+              "id": "m1-l2-exercice-1",
+              "type": "exerciseRef",
+              "props": {
+                "exerciseKey": "quiz-division-entiere",
+                "required": true,
+                "showHints": true
+              }
+            },
+            {
+              "id": "m1-l2-exercice-2",
+              "type": "exerciseRef",
+              "props": {
+                "exerciseKey": "quiz-modulo",
+                "required": true,
+                "showHints": true
+              }
+            },
+            {
+              "id": "m1-l2-exercice-3",
+              "type": "exerciseRef",
+              "props": {
+                "exerciseKey": "predict-division",
+                "required": true,
+                "showHints": true
+              }
+            },
+            {
+              "id": "m1-l2-exercice-4",
+              "type": "exerciseRef",
+              "props": {
+                "exerciseKey": "predict-precedence",
+                "required": true,
+                "showHints": true
+              }
             }
           ]
         },
@@ -493,8 +655,15 @@
             {
               "id": "m1-l3a-b1",
               "type": "heading",
-              "props": { "level": 2 },
-              "content": [{ "type": "text", "text": "Convertir et concaténer" }]
+              "props": {
+                "level": 2
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Convertir et concaténer"
+                }
+              ]
             },
             {
               "id": "m1-l3a-b2",
@@ -545,7 +714,9 @@
             {
               "id": "m1-l3a-b6",
               "type": "callout",
-              "props": { "variant": "info" },
+              "props": {
+                "variant": "info"
+              },
               "content": [
                 {
                   "type": "text",
@@ -566,8 +737,15 @@
             {
               "id": "m1-l4a-b1",
               "type": "heading",
-              "props": { "level": 2 },
-              "content": [{ "type": "text", "text": "Prendre une décision avec if" }]
+              "props": {
+                "level": 2
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Prendre une décision avec if"
+                }
+              ]
             },
             {
               "id": "m1-l4a-b2",
@@ -618,7 +796,9 @@
             {
               "id": "m1-l4a-b6",
               "type": "callout",
-              "props": { "variant": "warning" },
+              "props": {
+                "variant": "warning"
+              },
               "content": [
                 {
                   "type": "text",
@@ -667,6 +847,78 @@
                   "text": "public class TableauNotes {\n    public static void main(String[] args) {\n        int[] notes = {12, 15, 9};\n        for (int i = 0; i < notes.length; i++) {\n            System.out.println(notes[i]);\n        }\n    }\n}\n"
                 }
               ]
+            },
+            {
+              "id": "m1-l4-exercice-1",
+              "type": "exerciseRef",
+              "props": {
+                "exerciseKey": "quiz-egalite-chaines",
+                "required": true,
+                "showHints": true
+              }
+            },
+            {
+              "id": "m1-l4-exercice-2",
+              "type": "exerciseRef",
+              "props": {
+                "exerciseKey": "parsons-condition",
+                "required": true,
+                "showHints": true
+              }
+            },
+            {
+              "id": "m1-l4-exercice-3",
+              "type": "exerciseRef",
+              "props": {
+                "exerciseKey": "parsons-somme-boucle",
+                "required": true,
+                "showHints": true
+              }
+            },
+            {
+              "id": "m1-l4-exercice-4",
+              "type": "exerciseRef",
+              "props": {
+                "exerciseKey": "parsons-tableau",
+                "required": true,
+                "showHints": true
+              }
+            },
+            {
+              "id": "m1-l4-exercice-5",
+              "type": "exerciseRef",
+              "props": {
+                "exerciseKey": "debug-borne-boucle",
+                "required": true,
+                "showHints": true
+              }
+            },
+            {
+              "id": "m1-l4-exercice-6",
+              "type": "exerciseRef",
+              "props": {
+                "exerciseKey": "fill-index",
+                "required": true,
+                "showHints": true
+              }
+            },
+            {
+              "id": "m1-l4-exercice-7",
+              "type": "exerciseRef",
+              "props": {
+                "exerciseKey": "fill-seuil",
+                "required": true,
+                "showHints": true
+              }
+            },
+            {
+              "id": "m1-l4-exercice-8",
+              "type": "exerciseRef",
+              "props": {
+                "exerciseKey": "fill-boucle",
+                "required": true,
+                "showHints": true
+              }
             }
           ]
         }
