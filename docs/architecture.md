@@ -91,6 +91,14 @@ Règles :
 4. Les caches publics sont invalidés.
 5. L'ancienne version reste consultable pour les inscriptions épinglées.
 
+### Lecture d'un média
+
+1. Route `GET /api/media/[id]`.
+2. Chargement du média et vérification de son statut.
+3. Un média publié est public ; un média non publié reste accessible à son propriétaire, aux modérateurs et aux admins.
+4. Le contenu est servi par l'adaptateur R2 en production, ou par le stockage local en développement.
+5. Les réponses non autorisées renvoient 404 pour ne pas révéler l'existence du média.
+
 ## Versionnement
 
 - `courses` et `exercises` sont des identités stables.

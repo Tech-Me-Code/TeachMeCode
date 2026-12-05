@@ -194,6 +194,44 @@
       "summary": "Page {page} sur {total}"
     }
   },
+  "course": {
+    "backToCatalog": "Retour au catalogue",
+    "badge": "Cours",
+    "objectives": "Objectifs",
+    "prerequisites": "Prérequis",
+    "noPrerequisites": "Aucun prérequis.",
+    "program": "Programme",
+    "lessonsCount": "{count, plural, one {# leçon} other {# leçons}}",
+    "start": "Commencer le cours",
+    "license": "Licence {license}",
+    "by": "Par {author}",
+    "readOnlyTitle": "Lecture seule",
+    "readOnlyDescription": "La v1 n’exécute pas de code. Les extraits complets sont vérifiés hors plateforme, en CI, avec Java 21.",
+    "module": "Module {index}",
+    "lesson": "Leçon {index}",
+    "notFound": "Cours introuvable",
+    "breadcrumb": "Fil d’Ariane"
+  },
+  "lesson": {
+    "backToCourse": "Retour au cours",
+    "previous": "Leçon précédente",
+    "next": "Leçon suivante",
+    "verified": "Extrait vérifié en CI",
+    "code": "Code Java",
+    "callout": {
+      "info": "Information",
+      "warning": "Attention",
+      "success": "Point clé",
+      "danger": "Erreur fréquente"
+    },
+    "notFound": "Leçon introuvable"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "description": "La page demandée n’existe pas ou n’est plus publiée.",
+    "backHome": "Retour à l’accueil",
+    "catalog": "Voir le catalogue"
+  },
   "auth": {
     "metadata": {
       "title": "Connexion",

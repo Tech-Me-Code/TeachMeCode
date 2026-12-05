@@ -23,6 +23,9 @@
 # production
 /build
 
+# données locales (médias de développement)
+/.data/
+
 # misc
 .DS_Store
 *.pem

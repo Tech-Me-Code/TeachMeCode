@@ -170,6 +170,14 @@ type ExerciseDefinition = {
 }
 ```
 
+## Rendu
+
+- Les blocs JSON sont rendus par des composants React, jamais par du HTML brut.
+- Les liens sont revérifiés avant rendu et limités à `http`, `https` et `mailto`.
+- Le code Java est coloré côté serveur par un tokenizer du domaine.
+- Les images passent par `/api/media/[id]` ; un média non publié n'est pas public.
+- Les exercices référencés seront rendus par le player en M2 ; aucun rendu factice n'est affiché en M1.
+
 ## Versionnement
 
 | Élément  | Identité           | Version                           |
