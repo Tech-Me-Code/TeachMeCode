@@ -97,6 +97,59 @@ describeAuthenticated("studio de création", () => {
     }
   });
 
+  test("prévisualise et publie des versions immuables", async ({ page, context }) => {
+    test.setTimeout(120_000);
+    const session = await createTestSession({ verified: true });
+    await context.addCookies([session.cookie]);
+    const slug = `cours-publie-e2e-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+
+    try {
+      await page.goto("/studio/cours/nouveau");
+      await page.getByLabel("Titre", { exact: true }).fill("Cours E2E publication");
+      await page.getByLabel("Slug", { exact: true }).fill(slug);
+      await page.getByLabel("Description", { exact: true }).fill("Description publication.");
+      await page.getByLabel("Objectifs", { exact: true }).fill("Objectif publication.");
+      await page.getByRole("button", { name: "Créer le brouillon" }).click();
+
+      await expect(page).toHaveURL(/\/studio\/cours\/[0-9a-f-]+$/, { timeout: 15_000 });
+      const courseUrl = page.url();
+
+      await page.getByRole("link", { name: "Aperçu apprenant" }).click();
+      await expect(
+        page.getByRole("heading", { level: 1, name: "Cours E2E publication" }),
+      ).toBeVisible();
+      await expect(page.getByText("Aperçu du brouillon.")).toBeVisible();
+      await page.getByRole("link", { name: "Retour à l’éditeur" }).click();
+
+      await page.getByRole("button", { name: "Publier", exact: true }).click();
+      await expect(page.getByText("Cours publié en version 1.")).toBeVisible({
+        timeout: 20_000,
+      });
+      await expect(page.getByText("Version publiée : 1")).toBeVisible();
+
+      await page.goto(`/cours/${slug}`);
+      await expect(
+        page.getByRole("heading", { level: 1, name: "Cours E2E publication" }),
+      ).toBeVisible();
+
+      await page.goto(courseUrl);
+      await page.getByLabel("Titre", { exact: true }).fill("Cours E2E publication v2");
+      await page.getByRole("button", { name: "Enregistrer le brouillon" }).click();
+      await expect(page.getByText("Brouillon enregistré.")).toBeVisible();
+      await page.getByRole("button", { name: "Publier une nouvelle version" }).click();
+      await expect(page.getByText("Cours publié en version 2.")).toBeVisible({
+        timeout: 20_000,
+      });
+
+      await page.goto(`/cours/${slug}`);
+      await expect(
+        page.getByRole("heading", { level: 1, name: "Cours E2E publication v2" }),
+      ).toBeVisible();
+    } finally {
+      await deleteTestUser(session.userId);
+    }
+  });
+
   test("ne présente pas de violation d'accessibilité détectable", async ({ page, context }) => {
     const session = await createTestSession({ verified: true });
     await context.addCookies([session.cookie]);
@@ -110,10 +163,7 @@ describeAuthenticated("studio de création", () => {
     }
   });
 
-  test("ne présente pas de violation d'accessibilité dans l'éditeur", async ({
-    page,
-    context,
-  }) => {
+  test("ne présente pas de violation d'accessibilité dans l'éditeur", async ({ page, context }) => {
     const session = await createTestSession({ verified: true });
     await context.addCookies([session.cookie]);
 

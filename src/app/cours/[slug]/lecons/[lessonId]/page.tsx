@@ -105,7 +105,6 @@ export default async function LessonPage({ params }: LessonPageProps) {
       getLessonAttemptState({
         database: db,
         userId: session.user.id,
-        courseVersionId: published.version.id,
         lessonId,
         exerciseVersionIds,
       }),

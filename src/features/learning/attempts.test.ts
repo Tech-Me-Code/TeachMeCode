@@ -180,6 +180,64 @@ describeDb("learning persistence", () => {
     await pool.end();
   });
 
+  it("applies a new published version to stale submissions", async () => {
+    const fixture = await insertFixture(pool);
+    const nextVersionId = randomUUID();
+    const versionRow = await pool.query<{ modules: unknown }>(
+      "select modules from course_versions where id = $1",
+      [fixture.courseVersionId],
+    );
+
+    await pool.query(
+      `insert into course_versions
+         (id, course_id, version, title, slug, description, language_id, level,
+          category_ids, technology_ids, objectives, prerequisites, estimated_minutes,
+          license, attribution, modules, content_hash)
+       values ($1, $2, 2, $3, $4, $5, 'java', 'debutant',
+          $6, $7, $8, $9, 60, 'CC-BY-SA-4.0', $10, $11, $12)`,
+      [
+        nextVersionId,
+        fixture.courseId,
+        "Cours de persistance v2",
+        fixture.courseSlug,
+        "Nouvelle version du cours de test.",
+        ["bases"],
+        ["java"],
+        ["Objectif"],
+        [],
+        JSON.stringify({ authorName: "Tech-Me-Code" }),
+        JSON.stringify(versionRow.rows[0]!.modules),
+        `hash-${nextVersionId}`,
+      ],
+    );
+
+    await pool.query("update courses set current_published_version_id = $1 where id = $2", [
+      nextVersionId,
+      fixture.courseId,
+    ]);
+
+    const result = await recordExerciseAttempt({
+      database,
+      userId: fixture.userId,
+      input: {
+        exerciseVersionId: fixture.exerciseVersionId,
+        courseVersionId: fixture.courseVersionId,
+        lessonId: fixture.lessonId,
+        answer: { type: "quiz", selectedOptionIds: ["a"] },
+      },
+    });
+
+    expect(result.ok).toBe(true);
+    if (!result.ok) throw new Error("attempt failed");
+
+    expect(result.feedback.correct).toBe(true);
+    const attempt = await pool.query<{ course_version_id: string }>(
+      "select course_version_id from exercise_attempts where user_id = $1",
+      [fixture.userId],
+    );
+    expect(attempt.rows[0]?.course_version_id).toBe(nextVersionId);
+  });
+
   it("records a first correct attempt, awards xp, stores hints and completes the lesson", async () => {
     const fixture = await insertFixture(pool);
 
@@ -379,7 +437,6 @@ describeDb("learning persistence", () => {
     const state = await getLessonAttemptState({
       database,
       userId: fixture.userId,
-      courseVersionId: fixture.courseVersionId,
       lessonId: fixture.lessonId,
       exerciseVersionIds: [fixture.exerciseVersionId],
     });

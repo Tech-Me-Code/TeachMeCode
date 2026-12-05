@@ -234,7 +234,10 @@
       "success": "Point clé",
       "danger": "Erreur fréquente"
     },
-    "notFound": "Leçon introuvable"
+    "notFound": "Leçon introuvable",
+    "exercisePreview": "Exercice (aperçu)",
+    "exercisePreviewUnavailable": "Exercice indisponible",
+    "exercisePreviewNote": "Aperçu non jouable. Les exercices seront disponibles après publication."
   },
   "notFound": {
     "title": "Page introuvable",
@@ -374,6 +377,24 @@
     "publicationReadyDescription": "Tu peux créer, modifier et publier tes cours.",
     "publicationLocked": "Ton compte doit être vérifié pour publier. La revue du premier contenu arrive avec M5.",
     "publicationLockedDescription": "Tu peux préparer un brouillon dès maintenant.",
+    "publish": {
+      "label": "Publier",
+      "publishing": "Publication…",
+      "savedFirst": "Enregistre le brouillon avant de publier.",
+      "currentVersion": "Version publiée : {version}",
+      "newVersion": "Publier une nouvelle version",
+      "published": "Cours publié en version {version}.",
+      "noChanges": "Aucune modification à publier.",
+      "error": "Publication impossible",
+      "preview": "Aperçu apprenant"
+    },
+    "preview": {
+      "title": "Aperçu apprenant",
+      "back": "Retour à l’éditeur",
+      "notice": "Aperçu du brouillon. Ce contenu n’est pas encore publié.",
+      "module": "Module {index}",
+      "lesson": "Leçon {index}"
+    },
     "new": {
       "title": "Créer un cours",
       "description": "Renseigne les métadonnées. Tu pourras composer les leçons dans l’éditeur.",

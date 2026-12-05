@@ -11,11 +11,7 @@ import { BlockNoteView } from "@blocknote/shadcn";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import type { LessonBlock } from "@/domain/content/blocks";
-import {
-  CALLOUT_VARIANTS,
-  sanitizeEditorBlocks,
-  type RawEditorBlock,
-} from "../lesson-blocks";
+import { CALLOUT_VARIANTS, sanitizeEditorBlocks, type RawEditorBlock } from "../lesson-blocks";
 
 const calloutConfig = {
   type: "callout",

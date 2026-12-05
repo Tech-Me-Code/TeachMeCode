@@ -12,8 +12,9 @@ Les cours et challenges communautaires évoluent. Les apprenants ont des tentati
 - `courses` et `exercises` sont des identités stables.
 - Les brouillons sont séparés : `course_drafts`, `exercise_drafts`.
 - Publier crée une version immuable : `course_versions`, `exercise_versions`.
-- Une inscription épingle une version de cours.
+- Une inscription suit la version publiée courante ; publier une nouvelle version met à jour les inscriptions.
 - Une tentative référence une version d'exercice.
+- Les complétions de leçon sont conservées par `lessonId` stable lors du passage à une nouvelle version.
 - Un cours référence des versions d'exercice précises.
 - Les challenges sont réutilisables entre cours avec attribution.
 

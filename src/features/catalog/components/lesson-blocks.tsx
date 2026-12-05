@@ -20,6 +20,9 @@ import { JavaCodeBlock } from "./java-code-block";
 type LessonLabels = {
   verified: string;
   code: string;
+  exercisePreview: string;
+  exercisePreviewUnavailable: string;
+  exercisePreviewNote: string;
   callout: {
     info: string;
     warning: string;
@@ -43,6 +46,7 @@ type RenderContext = {
   labels: LessonLabels;
   exerciseLabels: ExerciseLabels;
   exerciseSlots?: ReadonlyMap<string, LessonExerciseSlot>;
+  exercisePreviewTitles?: ReadonlyMap<string, string>;
   playerContext?: ExercisePlayerContext;
   isAuthenticated: boolean;
   loginRedirect: string;
@@ -228,6 +232,27 @@ function renderBlock(block: LessonBlock, context: RenderContext, keyPrefix: stri
         return null;
       }
 
+      if (context.exercisePreviewTitles) {
+        const title =
+          context.exercisePreviewTitles.get(exerciseVersionId) ??
+          context.labels.exercisePreviewUnavailable;
+
+        return (
+          <aside
+            key={block.id}
+            aria-label={context.labels.exercisePreview}
+            className="border-border/70 bg-muted/20 my-4 rounded-lg border p-4"
+          >
+            <p className="text-sm font-semibold">
+              {context.labels.exercisePreview} · {title}
+            </p>
+            <p className="text-muted-foreground mt-1 text-xs">
+              {context.labels.exercisePreviewNote}
+            </p>
+          </aside>
+        );
+      }
+
       if (!context.isAuthenticated) {
         return (
           <ExerciseLoginGate
@@ -322,12 +347,14 @@ function renderBlockList(blocks: readonly LessonBlock[], context: RenderContext)
 export async function LessonBlocks({
   blocks,
   exerciseSlots,
+  exercisePreviewTitles,
   playerContext,
   isAuthenticated = false,
   loginRedirect = "/connexion",
 }: {
   blocks: readonly LessonBlock[];
   exerciseSlots?: ReadonlyMap<string, LessonExerciseSlot>;
+  exercisePreviewTitles?: ReadonlyMap<string, string>;
   playerContext?: ExercisePlayerContext;
   isAuthenticated?: boolean;
   loginRedirect?: string;
@@ -339,6 +366,9 @@ export async function LessonBlocks({
     labels: {
       verified: t("verified"),
       code: t("code"),
+      exercisePreview: t("exercisePreview"),
+      exercisePreviewUnavailable: t("exercisePreviewUnavailable"),
+      exercisePreviewNote: t("exercisePreviewNote"),
       callout: {
         info: t("callout.info"),
         warning: t("callout.warning"),
@@ -352,6 +382,7 @@ export async function LessonBlocks({
       loginCta: exerciseT("loginCta"),
     },
     exerciseSlots,
+    exercisePreviewTitles,
     playerContext,
     isAuthenticated,
     loginRedirect,

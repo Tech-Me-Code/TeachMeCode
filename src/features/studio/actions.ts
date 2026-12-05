@@ -6,7 +6,8 @@ import { z } from "zod";
 import { db } from "@/db/client";
 import { requireUser } from "@/lib/session";
 import { createCourseDraft, saveCourseDraft } from "./drafts";
-import { courseMetadataSchema, metadataFromFormData } from "./metadata";
+import { canPublishCourse, courseMetadataSchema, metadataFromFormData } from "./metadata";
+import { publishCourseDraft } from "./publish";
 
 export type MetadataFormState = {
   status: "idle" | "error" | "success";
@@ -67,6 +68,44 @@ export async function saveDraftDocumentAction(input: unknown) {
 
   if (result.ok) {
     revalidatePath(`/studio/cours/${parsed.data.courseId}`);
+  }
+
+  return result;
+}
+
+const publishCourseSchema = z.strictObject({
+  courseId: z.uuid(),
+  expectedRevision: z.number().int().min(0),
+});
+
+export async function publishCourseAction(input: unknown) {
+  const session = await requireUser();
+  const parsed = publishCourseSchema.safeParse(input);
+
+  if (!parsed.success) {
+    return {
+      ok: false as const,
+      error: "invalid_input" as const,
+      message: "La demande de publication est invalide.",
+    };
+  }
+
+  const result = await publishCourseDraft(db, {
+    userId: session.user.id,
+    courseId: parsed.data.courseId,
+    expectedRevision: parsed.data.expectedRevision,
+    canPublish: canPublishCourse({
+      role: session.user.role,
+      creatorVerifiedAt: session.user.creatorVerifiedAt,
+    }),
+  });
+
+  if (result.ok) {
+    revalidatePath("/studio");
+    revalidatePath(`/studio/cours/${parsed.data.courseId}`);
+    revalidatePath(`/studio/cours/${parsed.data.courseId}/apercu`);
+    revalidatePath("/cours");
+    revalidatePath("/cours/[slug]", "layout");
   }
 
   return result;
