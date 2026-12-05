@@ -353,9 +353,62 @@
     },
     "badge": "Studio",
     "title": "Studio de création",
-    "connectedAs": "Connecté en tant que {name}.",
-    "cardTitle": "Créer un cours",
-    "cardDescription": "L’éditeur BlockNote et le builder de cours arrivent avec M3.",
-    "body": "Cette page est protégée côté serveur par <code>requireUser()</code>. Le premier contenu passera en revue avant publication."
+    "description": "Compose tes cours, prévisualise-les et publie des versions immuables.",
+    "newCourse": "Nouveau cours",
+    "createFirst": "Créer mon premier cours",
+    "coursesTitle": "Mes cours",
+    "emptyTitle": "Aucun cours pour le moment",
+    "emptyDescription": "Crée un brouillon, ajoute tes modules et publie ton premier cours.",
+    "untitled": "Cours sans titre",
+    "status": {
+      "draft": "Brouillon",
+      "published": "Publié",
+      "hidden": "Masqué",
+      "archived": "Archivé"
+    },
+    "lastModified": "Dernière modification : {date}",
+    "revision": "Révision {revision}",
+    "edit": "Modifier",
+    "view": "Voir le cours",
+    "publicationReady": "Ton compte peut publier immédiatement.",
+    "publicationReadyDescription": "Tu peux créer, modifier et publier tes cours.",
+    "publicationLocked": "Ton compte doit être vérifié pour publier. La revue du premier contenu arrive avec M5.",
+    "publicationLockedDescription": "Tu peux préparer un brouillon dès maintenant.",
+    "new": {
+      "title": "Créer un cours",
+      "description": "Renseigne les métadonnées. Tu pourras composer les leçons dans l’éditeur.",
+      "submit": "Créer le brouillon",
+      "creating": "Création…",
+      "cancel": "Annuler"
+    },
+    "form": {
+      "title": "Titre",
+      "slug": "Slug",
+      "slugHint": "Utilisé dans l’URL après publication. Il ne pourra plus changer.",
+      "description": "Description",
+      "level": "Niveau",
+      "categories": "Catégories",
+      "objectives": "Objectifs",
+      "objectivesHint": "Une ligne par objectif.",
+      "prerequisites": "Prérequis",
+      "prerequisitesHint": "Une ligne par prérequis. Laisse vide si aucun.",
+      "estimatedMinutes": "Durée estimée (minutes)",
+      "error": "Certains champs sont invalides.",
+      "save": "Enregistrer les métadonnées",
+      "saving": "Enregistrement…",
+      "saved": "Métadonnées enregistrées."
+    },
+    "editor": {
+      "title": "Éditeur de cours",
+      "metadataTitle": "Métadonnées",
+      "programTitle": "Programme",
+      "programDescription": "Les modules et leçons seront éditables à l’étape suivante.",
+      "draftInfo": "Brouillon · révision {revision}",
+      "publishedInfo": "Cours publié · version courante",
+      "backToList": "Retour au studio",
+      "notReady": "L’éditeur de leçons BlockNote arrive à l’étape suivante.",
+      "module": "Module {index}",
+      "lesson": "Leçon {index}"
+    }
   }
 }
