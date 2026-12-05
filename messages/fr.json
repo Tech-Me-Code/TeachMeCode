@@ -1,0 +1,201 @@
+{
+  "common": {
+    "brand": "TeachMeCode",
+    "tagline": "Learn. Code. Build. Share.",
+    "skipToContent": "Aller au contenu",
+    "backHome": "Retour à l’accueil",
+    "dashboard": "Tableau de bord",
+    "signIn": "Se connecter",
+    "signOut": "Se déconnecter",
+    "loading": "Chargement…"
+  },
+  "metadata": {
+    "title": {
+      "default": "TeachMeCode — Apprendre le développement en pratiquant",
+      "template": "%s — TeachMeCode"
+    },
+    "description": "Plateforme communautaire, gratuite et open source pour apprendre le développement en pratiquant. v1 : algorithmie Java, exercices statiques.",
+    "applicationName": "TeachMeCode",
+    "openGraph": {
+      "title": "TeachMeCode",
+      "description": "Apprendre le développement en pratiquant. Cours, exercices et challenges communautaires."
+    }
+  },
+  "nav": {
+    "main": "Navigation principale",
+    "mobile": "Navigation mobile",
+    "openMenu": "Ouvrir le menu de navigation",
+    "title": "Navigation",
+    "description": "Parcourir TeachMeCode et rejoindre la communauté.",
+    "parcours": "Parcours",
+    "roadmap": "Roadmap",
+    "contribute": "Contribuer",
+    "architecture": "Architecture"
+  },
+  "footer": {
+    "ariaLabel": "Navigation de pied de page",
+    "project": "TeachMeCode — projet open source de l’organisation <link>Tech-Me-Code</link>.",
+    "copyright": "© Tech-Me-Code contributors. Aucune télémétrie.",
+    "codeLicense": "Code : AGPL-3.0",
+    "contentLicense": "Contenus : CC BY-SA 4.0"
+  },
+  "userMenu": {
+    "open": "Ouvrir le menu utilisateur",
+    "dashboard": "Tableau de bord",
+    "studio": "Studio",
+    "admin": "Administration",
+    "signOut": "Se déconnecter",
+    "signIn": "Se connecter"
+  },
+  "home": {
+    "badge": "Première version : algorithmie Java",
+    "titleStart": "Apprendre le développement en",
+    "titleHighlight": "pratiquant vraiment",
+    "description": "Des cours communautaires, des exercices variés et des feedbacks utiles. Pas de vidéos interminables, pas de QCM isolés : lire, prédire, réorganiser, compléter et corriger du code.",
+    "ctaRepo": "Voir le dépôt",
+    "ctaArchitecture": "Lire l’architecture",
+    "scope": {
+      "title": "Périmètre v1",
+      "description": "Ce qui sera réellement disponible au lancement.",
+      "java": "Java 21, algorithmie sans POO",
+      "exercises": "5 types d’exercices statiques",
+      "progress": "Progression, XP et reprise",
+      "creation": "Création et publication de contenus",
+      "execution": "Exécution de code : phase 2",
+      "note": "La v1 ne compile ni n’exécute de Java. Les extraits complets sont vérifiés hors plateforme, en CI, avec Temurin 21."
+    },
+    "features": {
+      "title": "Ce que nous construisons",
+      "description": "Une base simple, sûre et extensible. Les fonctionnalités avancées viendront après validation du cœur pédagogique.",
+      "essential": {
+        "title": "Des parcours qui vont à l’essentiel",
+        "description": "Des leçons courtes, des objectifs clairs et une progression lisible, pensés pour les débutants."
+      },
+      "practice": {
+        "title": "Cinq façons de pratiquer",
+        "description": "Quiz, prédiction, Parsons, texte à trous et debug : lire, tracer, réorganiser, compléter, corriger."
+      },
+      "honest": {
+        "title": "Honnête sur ses capacités",
+        "description": "La v1 n’exécute pas de Java. L’interface l’affiche clairement, sans bouton « Exécuter » factice."
+      },
+      "community": {
+        "title": "Créé par la communauté",
+        "description": "Chaque membre peut composer des cours et des challenges, les versionner et les partager."
+      },
+      "noAi": {
+        "title": "Sans IA et sans analytics",
+        "description": "Aucune dépendance à un modèle génératif, aucun cookie publicitaire, aucune télémétrie."
+      }
+    },
+    "roadmap": {
+      "title": "Feuille de route",
+      "description": "Huit milestones, un backlog d’issues et des critères de sortie explicites.",
+      "milestones": {
+        "m0": {
+          "label": "M0",
+          "title": "Socle technique",
+          "detail": "Auth, base, CI, sécurité"
+        },
+        "m1": {
+          "label": "M1",
+          "title": "Contenu & catalogue",
+          "detail": "Cours Java, leçons, registre"
+        },
+        "m2": {
+          "label": "M2",
+          "title": "Apprentissage",
+          "detail": "5 types, feedback, XP"
+        },
+        "m3": {
+          "label": "M3",
+          "title": "Studio cours",
+          "detail": "BlockNote, aperçu, publication"
+        },
+        "m4": {
+          "label": "M4",
+          "title": "Studio exercices",
+          "detail": "Builders des 5 types"
+        },
+        "m5": {
+          "label": "M5",
+          "title": "Modération",
+          "detail": "Signalements, rôles, audit"
+        },
+        "m6": {
+          "label": "M6",
+          "title": "Qualité",
+          "detail": "RGPD, WCAG, E2E, public"
+        },
+        "m7": {
+          "label": "M7",
+          "title": "Extensions",
+          "detail": "Contrat runner, guides"
+        }
+      }
+    },
+    "contribute": {
+      "title": "Envie de contribuer ?",
+      "description": "Le projet est open source. Les issues, les milestones et la documentation sont publics.",
+      "cta": "Se connecter"
+    }
+  },
+  "auth": {
+    "metadata": {
+      "title": "Connexion",
+      "description": "Connexion à TeachMeCode via un fournisseur OAuth."
+    },
+    "badge": "Authentification",
+    "title": "Connexion",
+    "description": "Utilise un fournisseur d’identité. Aucun mot de passe n’est stocké par TeachMeCode.",
+    "cardTitle": "Se connecter",
+    "cardDescription": "Choisis ton fournisseur d’identité.",
+    "errorTitle": "Connexion interrompue",
+    "errorDescription": "La connexion n’a pas abouti. Réessaie ou utilise un autre fournisseur.",
+    "noProviderTitle": "Configuration OAuth requise",
+    "noProviderDescription": "Aucun fournisseur n’est configuré. Renseigne <code>GITHUB_CLIENT_ID</code> et <code>GITHUB_CLIENT_SECRET</code>, ou les variables Google, dans <code>.env.local</code>.",
+    "legal": "En continuant, tu acceptes les conditions d’utilisation et la politique de confidentialité du projet. Aucune télémétrie n’est collectée.",
+    "github": "Continuer avec GitHub",
+    "google": "Continuer avec Google",
+    "signInError": "La connexion a échoué. Réessaie dans quelques instants."
+  },
+  "dashboard": {
+    "metadata": {
+      "title": "Tableau de bord",
+      "description": "Reprendre son parcours et suivre sa progression sur TeachMeCode."
+    },
+    "badge": "Tableau de bord",
+    "greeting": "Bonjour, {name}.",
+    "nextCourseTitle": "Prochain parcours",
+    "nextCourseDescription": "Le catalogue Java et les premiers exercices arrivent avec M1 et M2.",
+    "nextCourseBody": "Ta progression, ton XP et tes tentatives seront affichés ici dès que le moteur d’exercices sera en place.",
+    "accountTitle": "Ton compte",
+    "accountDescription": "Connexion OAuth active.",
+    "accountBody": "Les préférences de profil, l’export et la suppression de compte arriveront avec M6.",
+    "accountNote": "Aucun mot de passe n’est stocké. La session est gérée par Better Auth."
+  },
+  "admin": {
+    "metadata": {
+      "title": "Administration",
+      "description": "Espace d’administration de TeachMeCode."
+    },
+    "badge": "Administration",
+    "title": "Administration",
+    "connectedAs": "Connecté en tant que {name} ({role}).",
+    "cardTitle": "Modération et gestion",
+    "cardDescription": "La file de revue, les signalements et la gestion des utilisateurs arrivent avec M5.",
+    "body": "Cette page est protégée côté serveur par <code>requireAdmin()</code>. Un utilisateur authentifié sans le rôle <code>admin</code> est redirigé."
+  },
+  "studio": {
+    "metadata": {
+      "title": "Studio",
+      "description": "Créer des cours et des exercices sur TeachMeCode."
+    },
+    "badge": "Studio",
+    "title": "Studio de création",
+    "connectedAs": "Connecté en tant que {name}.",
+    "cardTitle": "Créer un cours",
+    "cardDescription": "L’éditeur BlockNote et le builder de cours arrivent avec M3.",
+    "body": "Cette page est protégée côté serveur par <code>requireUser()</code>. Le premier contenu passera en revue avant publication."
+  }
+}

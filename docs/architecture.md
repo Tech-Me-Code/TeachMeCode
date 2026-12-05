@@ -131,6 +131,13 @@ Le contrat d'exécution est un stub versionné. Aucun adaptateur serveur ou loca
 - Migrations générées avec `drizzle-kit generate`, relues puis appliquées explicitement avec `drizzle-kit migrate`.
 - Aucune migration automatique au démarrage de l'application.
 
+## Internationalisation
+
+- `next-intl` centralise les chaînes dans `messages/fr.json`.
+- La v1 est uniquement en français, sans préfixe de locale dans les URLs.
+- La locale est fixée par `src/i18n/request.ts` ; l'ajout d'autres locales ne nécessite pas de réécrire les composants.
+- Aucune chaîne d'interface ne doit être codée en dur dans les composants.
+
 ## Authentification
 
 - Better Auth, OAuth GitHub/Google, aucun mot de passe stocké.

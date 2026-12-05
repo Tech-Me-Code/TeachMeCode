@@ -7,13 +7,13 @@ Le suivi opérationnel vit dans les **milestones et issues GitHub** :
 
 **Objectif** : application déployable, authentifiée, connectée à PostgreSQL, avec CI et socle de sécurité.
 
-- [ ] Dépôt, Next.js, TypeScript strict, Tailwind, shadcn.
-- [ ] PostgreSQL/Neon, Drizzle, migrations.
-- [ ] Better Auth, OAuth GitHub/Google, liaison de comptes.
-- [ ] Rôles, plugin admin, bootstrap admin.
-- [ ] Design system, layout, navigation.
-- [ ] CSP, en-têtes de sécurité.
-- [ ] CI, Dependabot, documentation, licences.
+- [x] Dépôt, Next.js, TypeScript strict, Tailwind, shadcn.
+- [x] PostgreSQL/Neon, Drizzle, migrations.
+- [x] Better Auth, OAuth GitHub/Google, liaison de comptes.
+- [x] Rôles, plugin admin, bootstrap admin.
+- [x] Design system, layout, navigation.
+- [x] CSP, en-têtes de sécurité.
+- [x] CI, Dependabot, documentation, licences.
 
 **Sortie** : connexion fonctionnelle, rôles, migrations, CI verte.
 
@@ -29,6 +29,7 @@ Le suivi opérationnel vit dans les **milestones et issues GitHub** :
 - [ ] Page cours et rendu des leçons BlockNote.
 - [ ] Upload R2 et route média protégée.
 - [ ] Vérification Java en CI.
+- [x] Fondation i18n `next-intl` et textes de l’interface migrés.
 
 **Sortie** : un visiteur parcourt un cours et lit une leçon ; Java est affiché comme non exécutable.
 

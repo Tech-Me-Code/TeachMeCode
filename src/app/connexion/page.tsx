@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, LockKeyhole } from "lucide-react";
+import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/layout/container";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -9,10 +10,14 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Separator } from "@/components/ui/separator";
 import { SignInButtons } from "@/features/auth/components/sign-in-buttons";
 
-export const metadata: Metadata = {
-  title: "Connexion",
-  description: "Connexion à TeachMeCode via GitHub ou Google.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("auth.metadata");
+
+  return {
+    title: t("title"),
+    description: t("description"),
+  };
+}
 
 // Page authentifiée : lecture de searchParams et rendu dynamique.
 export const instant = false;
@@ -35,6 +40,8 @@ export default async function ConnexionPage({
   const github = Boolean(process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET);
   const google = Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
   const hasProvider = github || google;
+  const t = await getTranslations("auth");
+  const common = await getTranslations("common");
 
   return (
     <Container className="flex min-h-[70vh] items-center justify-center py-16">
@@ -42,26 +49,22 @@ export default async function ConnexionPage({
         <div className="mb-5 flex items-center gap-2">
           <Badge variant="outline" className="gap-2">
             <LockKeyhole className="size-3.5" aria-hidden="true" />
-            Authentification
+            {t("badge")}
           </Badge>
         </div>
-        <h1 className="text-3xl font-bold tracking-tight">Connexion</h1>
-        <p className="text-muted-foreground mt-2 text-sm">
-          Utilise GitHub ou Google. Aucun mot de passe n&apos;est stocké par TeachMeCode.
-        </p>
+        <h1 className="text-3xl font-bold tracking-tight">{t("title")}</h1>
+        <p className="text-muted-foreground mt-2 text-sm">{t("description")}</p>
 
         <Card className="mt-6">
           <CardHeader>
-            <CardTitle>Se connecter</CardTitle>
-            <CardDescription>Choisis ton fournisseur d&apos;identité.</CardDescription>
+            <CardTitle>{t("cardTitle")}</CardTitle>
+            <CardDescription>{t("cardDescription")}</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
             {params.error ? (
               <Alert variant="destructive" role="alert">
-                <AlertTitle>Connexion interrompue</AlertTitle>
-                <AlertDescription>
-                  La connexion n&apos;a pas abouti. Réessaie ou utilise un autre fournisseur.
-                </AlertDescription>
+                <AlertTitle>{t("errorTitle")}</AlertTitle>
+                <AlertDescription>{t("errorDescription")}</AlertDescription>
               </Alert>
             ) : null}
 
@@ -69,25 +72,23 @@ export default async function ConnexionPage({
               <SignInButtons github={github} google={google} redirectTo={redirectTo} />
             ) : (
               <Alert>
-                <AlertTitle>Configuration OAuth requise</AlertTitle>
+                <AlertTitle>{t("noProviderTitle")}</AlertTitle>
                 <AlertDescription>
-                  Aucun fournisseur n&apos;est configuré. Renseigne{" "}
-                  <code className="bg-muted rounded px-1 py-0.5 text-xs">GITHUB_CLIENT_ID</code> /{" "}
-                  <code className="bg-muted rounded px-1 py-0.5 text-xs">GITHUB_CLIENT_SECRET</code>{" "}
-                  ou les variables Google dans <code className="text-xs">.env.local</code>.
+                  {t.rich("noProviderDescription", {
+                    code: (chunks) => (
+                      <code className="bg-muted rounded px-1 py-0.5 text-xs">{chunks}</code>
+                    ),
+                  })}
                 </AlertDescription>
               </Alert>
             )}
 
             <Separator />
-            <p className="text-muted-foreground text-xs leading-relaxed">
-              En continuant, tu acceptes les conditions d&apos;utilisation et la politique de
-              confidentialité du projet. Aucune télémétrie n&apos;est collectée.
-            </p>
+            <p className="text-muted-foreground text-xs leading-relaxed">{t("legal")}</p>
             <Button asChild variant="ghost" className="justify-start">
               <Link href="/">
                 <ArrowLeft aria-hidden="true" />
-                Retour à l&apos;accueil
+                {common("backHome")}
               </Link>
             </Button>
           </CardContent>

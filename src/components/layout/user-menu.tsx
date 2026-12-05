@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { LayoutDashboard, LogOut, PenSquare, ShieldCheck } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { authClient } from "@/lib/auth-client";
 import { isModeratorOrAdmin } from "@/domain/auth/roles";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -28,6 +29,7 @@ function initials(name: string): string {
 
 export function UserMenu() {
   const router = useRouter();
+  const t = useTranslations("userMenu");
   const { data: session, isPending } = authClient.useSession();
 
   if (isPending) {
@@ -37,7 +39,7 @@ export function UserMenu() {
   if (!session) {
     return (
       <Button asChild variant="outline" size="sm">
-        <Link href="/connexion">Se connecter</Link>
+        <Link href="/connexion">{t("signIn")}</Link>
       </Button>
     );
   }
@@ -54,12 +56,7 @@ export function UserMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="rounded-full"
-          aria-label="Ouvrir le menu utilisateur"
-        >
+        <Button variant="ghost" size="icon" className="rounded-full" aria-label={t("open")}>
           <Avatar className="size-8">
             <AvatarImage src={user.image ?? undefined} alt="" />
             <AvatarFallback>{initials(user.name)}</AvatarFallback>
@@ -77,27 +74,27 @@ export function UserMenu() {
         <DropdownMenuItem asChild>
           <Link href="/tableau-de-bord">
             <LayoutDashboard aria-hidden="true" />
-            Tableau de bord
+            {t("dashboard")}
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
           <Link href="/studio">
             <PenSquare aria-hidden="true" />
-            Studio
+            {t("studio")}
           </Link>
         </DropdownMenuItem>
         {isStaff ? (
           <DropdownMenuItem asChild>
             <Link href="/admin">
               <ShieldCheck aria-hidden="true" />
-              Administration
+              {t("admin")}
             </Link>
           </DropdownMenuItem>
         ) : null}
         <DropdownMenuSeparator />
         <DropdownMenuItem variant="destructive" onSelect={() => void signOut()}>
           <LogOut aria-hidden="true" />
-          Se déconnecter
+          {t("signOut")}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
