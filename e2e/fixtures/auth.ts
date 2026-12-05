@@ -79,8 +79,27 @@ export async function deleteTestUser(userId: string): Promise<void> {
   await client.connect();
 
   try {
+    await client.query(
+      "delete from enrollments where course_id in (select id from courses where author_id = $1)",
+      [userId],
+    );
+    await client.query("begin");
+    await client.query(
+      "alter table course_versions disable trigger course_versions_no_update_delete",
+    );
+    await client.query(
+      "delete from course_versions where course_id in (select id from courses where author_id = $1)",
+      [userId],
+    );
+    await client.query(
+      "alter table course_versions enable trigger course_versions_no_update_delete",
+    );
+    await client.query("commit");
     await client.query("delete from courses where author_id = $1", [userId]);
     await client.query('delete from "user" where id = $1', [userId]);
+  } catch (error) {
+    await client.query("rollback").catch(() => undefined);
+    throw error;
   } finally {
     await client.end();
   }

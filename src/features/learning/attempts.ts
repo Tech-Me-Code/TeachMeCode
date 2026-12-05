@@ -58,7 +58,6 @@ export type RecordAttemptResult =
         | "exercise_not_published"
         | "course_not_found"
         | "course_not_published"
-        | "course_version_not_current"
         | "invalid_content"
         | "exercise_not_in_lesson"
         | "invalid_definition";
@@ -161,6 +160,17 @@ export async function recordExerciseAttempt(options: {
     };
   }
 
+  const versionRows = await database
+    .select({ courseId: courseVersions.courseId })
+    .from(courseVersions)
+    .where(eq(courseVersions.id, input.courseVersionId))
+    .limit(1);
+
+  const versionRow = versionRows[0];
+  if (!versionRow) {
+    return { ok: false, error: "course_not_found", message: "Cours introuvable." };
+  }
+
   const courseRows = await database
     .select({
       courseId: courses.id,
@@ -168,9 +178,9 @@ export async function recordExerciseAttempt(options: {
       currentVersionId: courses.currentPublishedVersionId,
       modules: courseVersions.modules,
     })
-    .from(courseVersions)
-    .innerJoin(courses, eq(courseVersions.courseId, courses.id))
-    .where(eq(courseVersions.id, input.courseVersionId))
+    .from(courses)
+    .innerJoin(courseVersions, eq(courses.currentPublishedVersionId, courseVersions.id))
+    .where(eq(courses.id, versionRow.courseId))
     .limit(1);
 
   const courseRow = courseRows[0];
@@ -186,12 +196,9 @@ export async function recordExerciseAttempt(options: {
     };
   }
 
-  if (courseRow.currentVersionId !== input.courseVersionId) {
-    return {
-      ok: false,
-      error: "course_version_not_current",
-      message: "Cette version du cours n'est plus la version courante.",
-    };
+  const effectiveVersionId = courseRow.currentVersionId;
+  if (!effectiveVersionId) {
+    return { ok: false, error: "course_not_found", message: "Cours introuvable." };
   }
 
   const modules = parseModules(courseRow.modules);
@@ -284,14 +291,17 @@ export async function recordExerciseAttempt(options: {
       .values({
         userId,
         courseId: courseRow.courseId,
-        courseVersionId: input.courseVersionId,
+        courseVersionId: effectiveVersionId,
       })
-      .onConflictDoNothing({ target: [enrollments.userId, enrollments.courseId] });
+      .onConflictDoUpdate({
+        target: [enrollments.userId, enrollments.courseId],
+        set: { courseVersionId: effectiveVersionId },
+      });
 
     const attemptValues = {
       userId,
       exerciseVersionId: input.exerciseVersionId,
-      courseVersionId: input.courseVersionId,
+      courseVersionId: effectiveVersionId,
       lessonId: input.lessonId,
       answer: input.answer as ExerciseAnswer,
       isCorrect: evaluation.correct,
@@ -330,7 +340,6 @@ export async function recordExerciseAttempt(options: {
         .where(
           and(
             eq(exerciseAttempts.userId, userId),
-            eq(exerciseAttempts.courseVersionId, input.courseVersionId),
             eq(exerciseAttempts.lessonId, input.lessonId),
             eq(exerciseAttempts.isCorrect, true),
           ),
@@ -343,7 +352,7 @@ export async function recordExerciseAttempt(options: {
           .insert(lessonCompletions)
           .values({
             userId,
-            courseVersionId: input.courseVersionId,
+            courseVersionId: effectiveVersionId,
             lessonId: input.lessonId,
           })
           .onConflictDoNothing({
@@ -377,7 +386,6 @@ export type CompleteLessonResult =
       error:
         | "course_not_found"
         | "course_not_published"
-        | "course_version_not_current"
         | "invalid_content"
         | "lesson_not_found"
         | "lesson_requires_exercises";
@@ -392,6 +400,17 @@ export async function completeLesson(options: {
 }): Promise<CompleteLessonResult> {
   const { database, userId, courseVersionId, lessonId } = options;
 
+  const versionRows = await database
+    .select({ courseId: courseVersions.courseId })
+    .from(courseVersions)
+    .where(eq(courseVersions.id, courseVersionId))
+    .limit(1);
+
+  const versionRow = versionRows[0];
+  if (!versionRow) {
+    return { ok: false, error: "course_not_found", message: "Cours introuvable." };
+  }
+
   const courseRows = await database
     .select({
       courseId: courses.id,
@@ -399,9 +418,9 @@ export async function completeLesson(options: {
       currentVersionId: courses.currentPublishedVersionId,
       modules: courseVersions.modules,
     })
-    .from(courseVersions)
-    .innerJoin(courses, eq(courseVersions.courseId, courses.id))
-    .where(eq(courseVersions.id, courseVersionId))
+    .from(courses)
+    .innerJoin(courseVersions, eq(courses.currentPublishedVersionId, courseVersions.id))
+    .where(eq(courses.id, versionRow.courseId))
     .limit(1);
 
   const courseRow = courseRows[0];
@@ -413,12 +432,9 @@ export async function completeLesson(options: {
     return { ok: false, error: "course_not_published", message: "Ce cours n'est pas publié." };
   }
 
-  if (courseRow.currentVersionId !== courseVersionId) {
-    return {
-      ok: false,
-      error: "course_version_not_current",
-      message: "Cette version du cours n'est plus la version courante.",
-    };
+  const effectiveVersionId = courseRow.currentVersionId;
+  if (!effectiveVersionId) {
+    return { ok: false, error: "course_not_found", message: "Cours introuvable." };
   }
 
   const modules = parseModules(courseRow.modules);
@@ -442,12 +458,15 @@ export async function completeLesson(options: {
   await database.transaction(async (tx) => {
     await tx
       .insert(enrollments)
-      .values({ userId, courseId: courseRow.courseId, courseVersionId })
-      .onConflictDoNothing({ target: [enrollments.userId, enrollments.courseId] });
+      .values({ userId, courseId: courseRow.courseId, courseVersionId: effectiveVersionId })
+      .onConflictDoUpdate({
+        target: [enrollments.userId, enrollments.courseId],
+        set: { courseVersionId: effectiveVersionId },
+      });
 
     await tx
       .insert(lessonCompletions)
-      .values({ userId, courseVersionId, lessonId })
+      .values({ userId, courseVersionId: effectiveVersionId, lessonId })
       .onConflictDoNothing({
         target: [
           lessonCompletions.userId,
@@ -505,7 +524,10 @@ export async function enrollInCourse(options: {
   await database
     .insert(enrollments)
     .values({ userId, courseId, courseVersionId: course.currentVersionId })
-    .onConflictDoNothing({ target: [enrollments.userId, enrollments.courseId] });
+    .onConflictDoUpdate({
+      target: [enrollments.userId, enrollments.courseId],
+      set: { courseVersionId: course.currentVersionId },
+    });
 
   return { ok: true, courseId, courseVersionId: course.currentVersionId };
 }
@@ -521,11 +543,10 @@ export type LessonExerciseState = {
 export async function getLessonAttemptState(options: {
   database: LearningDatabase;
   userId: string;
-  courseVersionId: string;
   lessonId: string;
   exerciseVersionIds: readonly string[];
 }): Promise<Map<string, LessonExerciseState>> {
-  const { database, userId, courseVersionId, lessonId, exerciseVersionIds } = options;
+  const { database, userId, lessonId, exerciseVersionIds } = options;
   const state = new Map<string, LessonExerciseState>();
 
   for (const id of exerciseVersionIds) {
@@ -550,13 +571,7 @@ export async function getLessonAttemptState(options: {
       attemptedAt: exerciseAttempts.attemptedAt,
     })
     .from(exerciseAttempts)
-    .where(
-      and(
-        eq(exerciseAttempts.userId, userId),
-        eq(exerciseAttempts.courseVersionId, courseVersionId),
-        eq(exerciseAttempts.lessonId, lessonId),
-      ),
-    )
+    .where(and(eq(exerciseAttempts.userId, userId), eq(exerciseAttempts.lessonId, lessonId)))
     .orderBy(desc(exerciseAttempts.attemptedAt));
 
   for (const row of rows) {

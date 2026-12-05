@@ -39,7 +39,8 @@ describe("studio lesson blocks", () => {
       props: { language: "java" },
     });
     expect(code?.props).not.toHaveProperty("runnable");
-    expect(code?.props).not.toHaveProperty("snippetId");    expect(blockSchema.safeParse(code).success).toBe(true);
+    expect(code?.props).not.toHaveProperty("snippetId");
+    expect(blockSchema.safeParse(code).success).toBe(true);
   });
 
   it("falls back to the info variant for unknown callouts", () => {

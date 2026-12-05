@@ -56,9 +56,9 @@ Le suivi opérationnel vit dans les **milestones et issues GitHub** :
 - [x] Arborescence modules/leçons.
 - [x] Sélecteur et référence d'exercices.
 - [ ] Upload d'images Vercel Blob et route média.
-- [ ] Aperçu apprenant et validation.
-- [ ] Brouillon, publication, version suivante et progression conservée.
-- [ ] E2E de création.
+- [x] Aperçu apprenant et validation.
+- [x] Brouillon, publication, version suivante et progression conservée.
+- [x] E2E de création.
 
 **Sortie** : un créateur vérifié compose, prévisualise et publie un cours ; les autres créent des brouillons.
 

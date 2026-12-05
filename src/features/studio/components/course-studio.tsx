@@ -11,7 +11,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { CourseDraft } from "@/domain/content/course";
-import { saveDraftDocumentAction } from "../actions";
+import { saveDraftDocumentAction, publishCourseAction } from "../actions";
 import { applyMetadataValues, metadataValuesFromDocument } from "../metadata-values";
 import {
   addExerciseReference,
@@ -83,12 +83,16 @@ export function CourseStudio({
   initialDocument,
   exercises,
   slugReadOnly,
+  canPublish,
+  publishedVersion,
 }: {
   courseId: string;
   initialRevision: number;
   initialDocument: CourseDraft;
   exercises: StudioExercise[];
   slugReadOnly: boolean;
+  canPublish: boolean;
+  publishedVersion: number | null;
 }) {
   const t = useTranslations("studio");
   const program = useTranslations("studio.program");
@@ -101,6 +105,7 @@ export function CourseStudio({
   const [message, setMessage] = useState<string | null>(null);
   const [issues, setIssues] = useState<string[]>([]);
   const [pending, startTransition] = useTransition();
+  const [publishing, setPublishing] = useState(false);
   const firstModule = initialDocument.modules[0];
   const [selection, setSelection] = useState<{ moduleId: string; lessonId: string } | null>(
     firstModule?.lessons[0]
@@ -146,6 +151,47 @@ export function CourseStudio({
     });
   }
 
+  function publish() {
+    if (dirty) {
+      setStatus("error");
+      setMessage(t("publish.savedFirst"));
+      return;
+    }
+
+    startTransition(async () => {
+      setPublishing(true);
+      setStatus("idle");
+      setMessage(null);
+      setIssues([]);
+
+      const result = await publishCourseAction({
+        courseId,
+        expectedRevision: revision,
+      });
+
+      setPublishing(false);
+
+      if (!result.ok) {
+        if (result.error === "no_changes") {
+          setStatus("saved");
+          setMessage(t("publish.noChanges"));
+          return;
+        }
+
+        setStatus("error");
+        setMessage(result.message);
+        setIssues("issues" in result && result.issues ? result.issues : []);
+        return;
+      }
+
+      setRevision(result.revision);
+      setDirty(false);
+      setStatus("saved");
+      setMessage(t("publish.published", { version: result.version }));
+      router.refresh();
+    });
+  }
+
   const values = metadataValuesFromDocument(document);
   const exerciseById = new Map(exercises.map((exercise) => [exercise.id, exercise]));
 
@@ -153,12 +199,39 @@ export function CourseStudio({
     <div className="flex flex-col gap-6">
       <div className="border-border/70 flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4">
         <p className="text-muted-foreground text-sm" aria-live="polite">
-          {dirty ? program("dirty") : status === "saved" ? program("saved") : null}
+          {dirty
+            ? program("dirty")
+            : status === "saved"
+              ? (message ?? program("saved"))
+              : pending
+                ? publishing
+                  ? t("publish.publishing")
+                  : program("saving")
+                : null}
         </p>
-        <Button type="button" onClick={save} disabled={pending || !dirty} aria-busy={pending}>
-          {pending ? <Loader2 className="animate-spin" aria-hidden="true" /> : null}
-          {pending ? program("saving") : program("save")}
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button type="button" variant="outline" onClick={save} disabled={pending || !dirty}>
+            {pending && !publishing ? (
+              <Loader2 className="animate-spin" aria-hidden="true" />
+            ) : null}
+            {pending && !publishing ? program("saving") : program("save")}
+          </Button>
+          {canPublish ? (
+            <Button
+              type="button"
+              onClick={publish}
+              disabled={pending}
+              title={dirty ? t("publish.savedFirst") : undefined}
+            >
+              {publishing ? <Loader2 className="animate-spin" aria-hidden="true" /> : null}
+              {publishing
+                ? t("publish.publishing")
+                : publishedVersion
+                  ? t("publish.newVersion")
+                  : t("publish.label")}
+            </Button>
+          ) : null}
+        </div>
       </div>
 
       {status === "error" ? (
@@ -432,14 +505,7 @@ export function CourseStudio({
         <LessonContentEditor
           lesson={selectedLesson}
           onChange={(blocks) =>
-            update(
-              updateLessonBlocks(
-                document,
-                selection.moduleId,
-                selection.lessonId,
-                blocks,
-              ),
-            )
+            update(updateLessonBlocks(document, selection.moduleId, selection.lessonId, blocks))
           }
         />
       ) : null}

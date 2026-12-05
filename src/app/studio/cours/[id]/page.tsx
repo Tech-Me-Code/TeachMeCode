@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, PenSquare } from "lucide-react";
+import { ArrowLeft, Eye, PenSquare } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/layout/container";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -11,6 +11,7 @@ import { db } from "@/db/client";
 import { CourseStudio } from "@/features/studio/components/course-studio";
 import { getOwnedDraft } from "@/features/studio/drafts";
 import { canPublishCourse } from "@/features/studio/metadata";
+import { getCoursePublicationState } from "@/features/studio/publish";
 import { listPublishedExercisesForStudio } from "@/features/studio/queries";
 import { requireUser } from "@/lib/session";
 
@@ -42,6 +43,7 @@ export default async function CourseEditorPage({ params }: EditorPageProps) {
 
   const t = await getTranslations("studio");
   const exercises = await listPublishedExercisesForStudio(db);
+  const publication = await getCoursePublicationState(db, owned.course.id);
   const canPublish = canPublishCourse({
     role: session.user.role,
     creatorVerifiedAt: session.user.creatorVerifiedAt,
@@ -68,8 +70,8 @@ export default async function CourseEditorPage({ params }: EditorPageProps) {
               {t(`status.${owned.course.status}`)}
             </Badge>
             <span className="text-muted-foreground text-xs">
-              {isPublished
-                ? t("editor.publishedInfo")
+              {publication
+                ? t("publish.currentVersion", { version: publication.version })
                 : t("editor.draftInfo", { revision: owned.draft.revision })}
             </span>
           </div>
@@ -77,13 +79,19 @@ export default async function CourseEditorPage({ params }: EditorPageProps) {
           <p className="text-muted-foreground max-w-2xl text-sm">
             {owned.draft.document.description}
           </p>
-          {isPublished ? (
-            <div>
+          <div className="flex flex-wrap gap-2">
+            <Button asChild variant="outline" size="sm">
+              <Link href={`/studio/cours/${owned.course.id}/apercu`}>
+                <Eye aria-hidden="true" />
+                {t("publish.preview")}
+              </Link>
+            </Button>
+            {isPublished ? (
               <Button asChild variant="outline" size="sm">
                 <Link href={`/cours/${owned.course.slug}`}>{t("view")}</Link>
               </Button>
-            </div>
-          ) : null}
+            ) : null}
+          </div>
         </div>
       </div>
 
@@ -100,6 +108,8 @@ export default async function CourseEditorPage({ params }: EditorPageProps) {
         initialDocument={owned.draft.document}
         exercises={exercises}
         slugReadOnly={isPublished}
+        canPublish={canPublish}
+        publishedVersion={publication?.version ?? null}
       />
     </Container>
   );

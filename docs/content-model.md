@@ -204,9 +204,10 @@ Règles :
 1. Publier un cours crée une `course_version` avec la structure complète.
 2. Publier un exercice crée une `exercise_version`.
 3. Une version publiée n'est jamais modifiée.
-4. Une inscription épingle une `course_version`.
-5. Une tentative épingle une `exercise_version`.
-6. Un cours peut référencer un challenge d'un autre auteur, avec attribution.
+4. Une inscription suit la version publiée courante ; publier met à jour les inscriptions.
+5. Les complétions de leçon sont conservées par `lesson.id` stable lors d'une nouvelle version.
+6. Une tentative épingle une `exercise_version` ; les exercices inchangés conservent leurs tentatives.
+7. Un cours peut référencer un challenge d'un autre auteur, avec attribution.
 
 ## Validation
 
