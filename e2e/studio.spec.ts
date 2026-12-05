@@ -5,6 +5,8 @@ import { canCreateTestSession, createTestSession, deleteTestUser } from "./fixtu
 const describeAuthenticated = canCreateTestSession() ? test.describe : test.describe.skip;
 
 describeAuthenticated("studio de création", () => {
+  test.describe.configure({ timeout: 90_000 });
+
   test("crée un brouillon, modifie ses métadonnées et le retrouve dans la liste", async ({
     page,
     context,
@@ -37,6 +39,20 @@ describeAuthenticated("studio de création", () => {
       await expect(
         page.getByRole("heading", { level: 1, name: "Cours E2E Studio modifié" }),
       ).toBeVisible();
+
+      await expect(page.locator(".bn-editor")).toBeVisible();
+      await page.locator(".bn-editor").click({ position: { x: 10, y: 10 } });
+      await page.keyboard.press("Control+End");
+      await page.keyboard.type(" Ajout BlockNote");
+      await page.getByRole("button", { name: "Insérer un encadré" }).click();
+      await expect(page.getByText("Encadré").first()).toBeVisible();
+
+      await page.getByRole("button", { name: "Enregistrer le brouillon" }).click();
+      await expect(page.getByText("Brouillon enregistré.")).toBeVisible();
+
+      await page.reload();
+      await expect(page.getByText("Ajout BlockNote")).toBeVisible();
+      await expect(page.getByText("Encadré").first()).toBeVisible();
 
       await page.getByRole("button", { name: "Ajouter un module" }).click();
       await page.getByLabel("Titre du module").nth(1).fill("Module E2E");
@@ -87,6 +103,31 @@ describeAuthenticated("studio de création", () => {
 
     try {
       await page.goto("/studio");
+      const results = await new AxeBuilder({ page }).analyze();
+      expect(results.violations).toEqual([]);
+    } finally {
+      await deleteTestUser(session.userId);
+    }
+  });
+
+  test("ne présente pas de violation d'accessibilité dans l'éditeur", async ({
+    page,
+    context,
+  }) => {
+    const session = await createTestSession({ verified: true });
+    await context.addCookies([session.cookie]);
+
+    try {
+      await page.goto("/studio/cours/nouveau");
+      await page.getByLabel("Titre", { exact: true }).fill("Cours axe éditeur");
+      await page
+        .getByLabel("Slug", { exact: true })
+        .fill(`cours-axe-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`);
+      await page.getByLabel("Description", { exact: true }).fill("Description.");
+      await page.getByLabel("Objectifs", { exact: true }).fill("Objectif.");
+      await page.getByRole("button", { name: "Créer le brouillon" }).click();
+
+      await expect(page.locator(".bn-editor")).toBeVisible({ timeout: 20_000 });
       const results = await new AxeBuilder({ page }).analyze();
       expect(results.violations).toEqual([]);
     } finally {

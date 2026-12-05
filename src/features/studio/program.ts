@@ -111,6 +111,22 @@ export function updateLessonTitle(
   );
 }
 
+export function updateLessonBlocks(
+  document: CourseDraft,
+  moduleId: string,
+  lessonId: string,
+  blocks: LessonDraft["blocks"],
+): CourseDraft {
+  return withModules(
+    document,
+    document.modules.map((courseModule) =>
+      courseModule.id === moduleId
+        ? withLesson(courseModule, lessonId, (lesson) => ({ ...lesson, blocks }))
+        : courseModule,
+    ),
+  );
+}
+
 export function addLesson(document: CourseDraft, moduleId: string, title: string): CourseDraft {
   const courseModule = findModule(document, moduleId);
   if (!courseModule) return document;

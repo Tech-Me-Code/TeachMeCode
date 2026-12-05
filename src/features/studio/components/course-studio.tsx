@@ -23,10 +23,12 @@ import {
   removeExerciseReference,
   removeLesson,
   removeModule,
+  updateLessonBlocks,
   updateLessonTitle,
   updateModuleTitle,
 } from "../program";
 import type { StudioExercise } from "../queries";
+import { LessonContentEditor } from "./lesson-content-editor";
 import { MetadataFields } from "./metadata-fields";
 
 function ExercisePicker({
@@ -99,6 +101,18 @@ export function CourseStudio({
   const [message, setMessage] = useState<string | null>(null);
   const [issues, setIssues] = useState<string[]>([]);
   const [pending, startTransition] = useTransition();
+  const firstModule = initialDocument.modules[0];
+  const [selection, setSelection] = useState<{ moduleId: string; lessonId: string } | null>(
+    firstModule?.lessons[0]
+      ? { moduleId: firstModule.id, lessonId: firstModule.lessons[0].id }
+      : null,
+  );
+
+  const selectedLesson = selection
+    ? document.modules
+        .find((courseModule) => courseModule.id === selection.moduleId)
+        ?.lessons.find((lesson) => lesson.id === selection.lessonId)
+    : undefined;
 
   function update(next: CourseDraft) {
     setDocument(next);
@@ -314,6 +328,19 @@ export function CourseStudio({
                           </div>
                         </div>
 
+                        <div className="mt-3 flex flex-wrap items-center gap-2">
+                          <Button
+                            type="button"
+                            variant={selection?.lessonId === lesson.id ? "default" : "outline"}
+                            size="sm"
+                            onClick={() =>
+                              setSelection({ moduleId: courseModule.id, lessonId: lesson.id })
+                            }
+                          >
+                            {program("editContent")}
+                          </Button>
+                        </div>
+
                         <div className="mt-3 flex flex-col gap-2">
                           <p className="text-xs font-semibold">{program("exercises")}</p>
                           {exerciseRefBlocks(lesson).map((block) => {
@@ -400,6 +427,22 @@ export function CourseStudio({
           </CardContent>
         </Card>
       </div>
+
+      {selection && selectedLesson ? (
+        <LessonContentEditor
+          lesson={selectedLesson}
+          onChange={(blocks) =>
+            update(
+              updateLessonBlocks(
+                document,
+                selection.moduleId,
+                selection.lessonId,
+                blocks,
+              ),
+            )
+          }
+        />
+      ) : null}
     </div>
   );
 }
