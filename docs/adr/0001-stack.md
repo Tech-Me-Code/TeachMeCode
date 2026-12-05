@@ -14,7 +14,7 @@ Le projet doit être gratuit, open source, maintenable par une petite équipe, s
 - PostgreSQL (Neon) + Drizzle ORM.
 - Better Auth avec OAuth GitHub/Google.
 - Vercel pour l'hébergement.
-- Cloudflare R2 pour les médias.
+- Vercel Blob pour les médias.
 - Vitest, Playwright, axe-core, GitHub Actions.
 
 ## Alternatives

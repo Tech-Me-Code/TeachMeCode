@@ -8,7 +8,7 @@
 - Tentatives, progression et XP.
 - Images et médias.
 - Rôles, signalements et journal d'audit.
-- Secrets d'infrastructure (Neon, R2, OAuth).
+- Secrets d'infrastructure (Neon, Vercel Blob, OAuth).
 
 ## Acteurs
 
@@ -24,7 +24,7 @@
 
 1. Navigateur → Next.js : toute entrée est non fiable.
 2. Next.js → PostgreSQL : requêtes paramétrées, autorisation avant accès.
-3. Next.js → R2 : médias privés, contrôle de statut avant service.
+3. Next.js → Vercel Blob : médias privés, contrôle de statut avant service.
 4. GitHub/Google → Better Auth : identité déléguée, email vérifié.
 5. Contenu communautaire → rendu : JSON validé, jamais HTML brut.
 

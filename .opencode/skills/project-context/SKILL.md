@@ -32,7 +32,7 @@ La v1 **n'exécute aucun code**. Elle ne doit jamais afficher de bouton « Exéc
 - PostgreSQL/Neon, Drizzle ORM.
 - Better Auth, plugin admin.
 - Zod, CodeMirror 6, Shiki.
-- Cloudflare R2, `sharp`.
+- Vercel Blob, `sharp`.
 - Vitest, Playwright, axe-core.
 
 ## Carte des responsabilités
@@ -43,7 +43,7 @@ La v1 **n'exécute aucun code**. Elle ne doit jamais afficher de bouton « Exéc
 | `src/features/` | Orchestration par domaine            |
 | `src/domain/`   | Règles pures, sans React/DB          |
 | `src/db/`       | Schéma, client, requêtes             |
-| `src/lib/`      | Auth, R2, i18n, sécurité             |
+| `src/lib/`      | Auth, Vercel Blob, i18n, sécurité    |
 | `content/`      | Contenus seedés                      |
 | `docs/`         | Architecture, modèle, sécurité, ADRs |
 

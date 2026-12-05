@@ -25,7 +25,7 @@ Navigateur
        └─ Domaine TypeScript pur
             ├─ Drizzle → PostgreSQL (Neon)
             ├─ Better Auth → GitHub / Google
-            └─ R2 → images servies via route protégée
+            └─ Vercel Blob → images servies via route protégée
 ```
 
 ## Modules fonctionnels
@@ -49,7 +49,7 @@ src/
   features/     Orchestration par module
   domain/       Règles pures, sans React/DB/Next
   db/           Schéma Drizzle, client, requêtes
-  lib/          Auth, R2, i18n, rate limiting, sécurité
+  lib/          Auth, Vercel Blob, i18n, rate limiting, sécurité
   components/   UI partagée
 content/        Contenus seedés et manifestes Java
 scripts/        Seed, validation, vérification, GitHub
@@ -101,7 +101,7 @@ Voir [`docs/adr/0006-learning-progress.md`](adr/0006-learning-progress.md).
 1. Route `GET /api/media/[id]`.
 2. Chargement du média et vérification de son statut.
 3. Un média publié est public ; un média non publié reste accessible à son propriétaire, aux modérateurs et aux admins.
-4. Le contenu est servi par l'adaptateur R2 en production, ou par le stockage local en développement.
+4. Le contenu est servi par Vercel Blob en production, ou par le stockage local en développement.
 5. Les réponses non autorisées renvoient 404 pour ne pas révéler l'existence du média.
 
 ### Tableau de bord
@@ -179,7 +179,7 @@ Le contrat d'exécution est un stub versionné. Aucun adaptateur serveur ou loca
 
 - Vercel pour Next.js.
 - Neon pour PostgreSQL.
-- Cloudflare R2 pour les médias.
+- Vercel Blob pour les médias.
 - GitHub Actions pour la CI.
 - Migrations exécutées explicitement, jamais au démarrage de l'application.
 

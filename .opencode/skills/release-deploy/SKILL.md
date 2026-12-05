@@ -1,9 +1,9 @@
 ---
 name: Release and Deploy
-description: Préparer et exécuter un déploiement TeachMeCode sur Vercel, Neon et Cloudflare R2. À utiliser pour les variables d'environnement, les migrations, les smoke tests, le rollback ou le passage en public.
+description: Préparer et exécuter un déploiement TeachMeCode sur Vercel, Neon et Vercel Blob. À utiliser pour les variables d'environnement, les migrations, les smoke tests, le rollback ou le passage en public.
 ---
 
-# Release and Deploy — Vercel / Neon / R2
+# Release and Deploy — Vercel / Neon / Blob
 
 ## Quand utiliser ce skill
 
@@ -29,11 +29,7 @@ GITHUB_CLIENT_ID
 GITHUB_CLIENT_SECRET
 GOOGLE_CLIENT_ID
 GOOGLE_CLIENT_SECRET
-R2_ACCOUNT_ID
-R2_ACCESS_KEY_ID
-R2_SECRET_ACCESS_KEY
-R2_BUCKET
-R2_PUBLIC_BASE_URL
+BLOB_READ_WRITE_TOKEN
 ADMIN_EMAILS
 ```
 
@@ -97,7 +93,7 @@ Règles :
 
 - Vercel Hobby : gratuit, non commercial.
 - Neon Free : gratuit, limites de stockage et de calcul.
-- R2 : free tier, pas de frais de sortie.
+- Vercel Blob : inclus dans le plan Hobby avec 1 Go de stockage et des quotas mensuels.
 - Surveiller les quotas et prévoir le passage à Vercel Pro / Neon Launch.
 
 ## Erreurs fréquentes
