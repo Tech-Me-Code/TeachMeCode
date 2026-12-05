@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "snippets": [
+    {
+      "id": "invalid-output",
+      "file": "InvalidOutput.java",
+      "className": "InvalidOutput",
+      "expectedStdout": "attendu\n",
+      "timeoutMs": 5000
+    }
+  ]
+}

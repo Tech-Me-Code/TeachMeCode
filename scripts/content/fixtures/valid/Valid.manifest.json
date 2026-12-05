@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "snippets": [
+    {
+      "id": "valid",
+      "file": "Valid.java",
+      "className": "Valid",
+      "expectedStdout": "valide\n",
+      "timeoutMs": 5000
+    }
+  ]
+}

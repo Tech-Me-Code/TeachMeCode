@@ -28,7 +28,7 @@ Le suivi opérationnel vit dans les **milestones et issues GitHub** :
 - [x] Catalogue, recherche, filtres.
 - [x] Page cours et rendu des leçons BlockNote.
 - [x] Route média protégée ; upload R2 prévu avec le studio (M3).
-- [ ] Vérification Java en CI.
+- [x] Vérification Java en CI.
 - [x] Fondation i18n `next-intl` et textes de l’interface migrés.
 
 **Sortie** : un visiteur parcourt un cours et lit une leçon ; Java est affiché comme non exécutable.
