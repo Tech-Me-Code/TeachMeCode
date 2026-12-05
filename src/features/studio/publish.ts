@@ -10,10 +10,12 @@ import {
   exerciseVersions,
   exercises,
   lessonCompletions,
+  media,
 } from "@/db/schema";
 import { courseDraftSchema, courseLessonIds, type CourseDraft } from "@/domain/content/course";
 import {
   collectCourseExerciseReferences,
+  collectCourseMediaIds,
   courseContentHash,
   validateCourseForPublish,
 } from "./publication";
@@ -104,6 +106,47 @@ async function validateExerciseReferences(
   return issues;
 }
 
+async function validateMediaReferences(
+  database: PublishDatabase,
+  course: CourseDraft,
+  userId: string,
+): Promise<{ issues: string[]; publishableIds: string[] }> {
+  const ids = collectCourseMediaIds(course);
+
+  if (ids.length === 0) {
+    return { issues: [], publishableIds: [] };
+  }
+
+  const rows = await database
+    .select({ id: media.id, ownerId: media.ownerId, status: media.status })
+    .from(media)
+    .where(inArray(media.id, ids));
+
+  const byId = new Map(rows.map((row) => [row.id, row]));
+  const issues: string[] = [];
+  const publishableIds: string[] = [];
+
+  for (const id of ids) {
+    const item = byId.get(id);
+
+    if (!item || item.status === "hidden") {
+      issues.push("Une image référencée n’est plus disponible.");
+      continue;
+    }
+
+    if (item.status === "pending" && item.ownerId !== userId) {
+      issues.push("Une image en attente appartient à un autre compte.");
+      continue;
+    }
+
+    if (item.status === "pending") {
+      publishableIds.push(id);
+    }
+  }
+
+  return { issues, publishableIds };
+}
+
 /**
  * Publie le brouillon courant comme nouvelle version immuable.
  *
@@ -185,9 +228,15 @@ export async function publishCourseDraft(
     }
 
     const course = parsed.data;
+    const mediaValidation = await validateMediaReferences(
+      tx as PublishDatabase,
+      course,
+      options.userId,
+    );
     const issues = [
       ...validateCourseForPublish(course),
       ...(await validateExerciseReferences(tx as PublishDatabase, course)),
+      ...mediaValidation.issues,
     ];
 
     if (issues.length > 0) {
@@ -285,6 +334,15 @@ export async function publishCourseDraft(
           on conflict do nothing
         `);
       }
+    }
+
+    if (mediaValidation.publishableIds.length > 0) {
+      await tx
+        .update(media)
+        .set({ status: "published", publishedAt: new Date() })
+        .where(
+          and(inArray(media.id, mediaValidation.publishableIds), eq(media.ownerId, options.userId)),
+        );
     }
 
     await tx

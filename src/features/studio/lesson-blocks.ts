@@ -1,4 +1,4 @@
-import type { LessonBlock } from "@/domain/content/blocks";
+import { blockSchema, type LessonBlock } from "@/domain/content/blocks";
 
 export const CALLOUT_VARIANTS = ["info", "warning", "success", "danger"] as const;
 
@@ -11,6 +11,7 @@ export const EDITOR_BLOCK_TYPES = [
   "quote",
   "divider",
   "callout",
+  "image",
 ] as const;
 
 const EDITOR_BLOCK_TYPE_SET = new Set<string>(EDITOR_BLOCK_TYPES);
@@ -38,6 +39,16 @@ function sanitizeProps(type: string, rawProps: Record<string, unknown> | undefin
     props.variant = "info";
   }
 
+  if (type === "image") {
+    return {
+      mediaId: typeof props.mediaId === "string" ? props.mediaId : "",
+      alt: typeof props.alt === "string" ? props.alt : "",
+      ...(typeof props.caption === "string" && props.caption.trim()
+        ? { caption: props.caption }
+        : {}),
+    };
+  }
+
   return props;
 }
 
@@ -53,13 +64,26 @@ export function sanitizeEditorBlocks(blocks: readonly RawEditorBlock[]): LessonB
       continue;
     }
 
-    result.push({
+    const candidate = {
       id: block.id,
       type: block.type,
       props: sanitizeProps(block.type, block.props),
       content: block.content ?? [],
       children: block.children ? sanitizeEditorBlocks(block.children) : [],
-    } as LessonBlock);
+    };
+
+    if (block.type === "image") {
+      if (typeof candidate.props.mediaId === "string" && candidate.props.mediaId) {
+        result.push(candidate as unknown as LessonBlock);
+      }
+      continue;
+    }
+
+    const parsed = blockSchema.safeParse(candidate);
+
+    if (parsed.success) {
+      result.push(parsed.data);
+    }
   }
 
   return result;

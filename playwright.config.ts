@@ -35,6 +35,8 @@ export default defineConfig({
       GITHUB_CLIENT_SECRET: "",
       GOOGLE_CLIENT_ID: "",
       GOOGLE_CLIENT_SECRET: "",
+      // Les uploads E2E utilisent le stockage local, pas le Blob de production.
+      BLOB_READ_WRITE_TOKEN: "",
     },
   },
 });

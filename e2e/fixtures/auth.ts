@@ -96,6 +96,7 @@ export async function deleteTestUser(userId: string): Promise<void> {
     );
     await client.query("commit");
     await client.query("delete from courses where author_id = $1", [userId]);
+    await client.query("delete from media where owner_id = $1", [userId]);
     await client.query('delete from "user" where id = $1', [userId]);
   } catch (error) {
     await client.query("rollback").catch(() => undefined);
