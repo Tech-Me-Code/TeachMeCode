@@ -74,14 +74,17 @@ Règles :
 
 ### Soumission d'une tentative
 
-1. Server Action reçoit `exerciseVersionId` et la réponse.
-2. Validation Zod.
-3. Vérification de l'inscription et de la version.
-4. Réévaluation serveur avec l'évaluateur du domaine.
-5. Enregistrement de la tentative.
-6. Crédit XP si première réussite.
-7. Mise à jour de la progression.
-8. Retour du feedback.
+1. Server Action exige une session authentifiée.
+2. Validation Zod des identifiants, de la réponse, des indices et de la consultation de solution.
+3. Chargement de la version d'exercice et de la version de cours.
+4. Vérification que l'exercice est bien référencé dans la leçon de cette version.
+5. Réévaluation serveur avec l'évaluateur pur du domaine.
+6. Enregistrement de la tentative, des indices utilisés et de la consultation de solution.
+7. Crédit XP uniquement à la première réussite, garanti par un index unique partiel.
+8. Recalcul de la complétion de la leçon à partir des exercices obligatoires.
+9. Retour du feedback filtré selon la politique de solution.
+
+En M2, les lectures utilisent la version courante du cours. L'inscription stocke la version au moment du démarrage ; la lecture versionnée complète arrive en M3.
 
 ### Publication d'un cours
 

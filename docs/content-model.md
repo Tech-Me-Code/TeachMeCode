@@ -76,9 +76,12 @@ type ExerciseDefinition = {
     incorrect: string;
     byOption?: Record<string, string>;
   };
+  solutionPolicy?: "after_attempt" | "after_correct" | "always";
   xp: number;
 };
 ```
+
+`solutionPolicy` vaut `after_attempt` par défaut. La solution et l'explication ne sont renvoyées à l'apprenant que lorsque la politique l'autorise.
 
 ### `quiz`
 

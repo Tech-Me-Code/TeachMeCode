@@ -252,14 +252,28 @@ export const exerciseAttempts = pgTable(
     courseVersionId: uuid("course_version_id").references(() => courseVersions.id, {
       onDelete: "set null",
     }),
+    lessonId: text("lesson_id"),
     answer: jsonb("answer").$type<unknown>().notNull(),
     isCorrect: boolean("is_correct").notNull(),
     xpAwarded: integer("xp_awarded").notNull().default(0),
+    hintsUsed: integer("hints_used")
+      .array()
+      .notNull()
+      .default(sql`'{}'::integer[]`),
+    solutionViewed: boolean("solution_viewed").notNull().default(false),
     attemptedAt: timestamp("attempted_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [
     index("exercise_attempts_user_version_idx").on(table.userId, table.exerciseVersionId),
     index("exercise_attempts_user_date_idx").on(table.userId, table.attemptedAt),
+    index("exercise_attempts_user_course_lesson_idx").on(
+      table.userId,
+      table.courseVersionId,
+      table.lessonId,
+    ),
+    uniqueIndex("exercise_attempts_first_success_unique")
+      .on(table.userId, table.exerciseVersionId)
+      .where(sql`${table.xpAwarded} > 0`),
     check("exercise_attempts_xp_check", sql`${table.xpAwarded} >= 0`),
   ],
 );

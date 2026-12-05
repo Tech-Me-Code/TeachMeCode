@@ -14,6 +14,8 @@ export const exerciseTypeSchema = z.enum(EXERCISE_TYPES);
 
 export type ExerciseType = z.infer<typeof exerciseTypeSchema>;
 
+export type SolutionPolicy = "after_attempt" | "after_correct" | "always";
+
 const hintSchema = z.strictObject({
   order: z.number().int().min(1).max(CONTENT_LIMITS.hintsMax),
   text: z.string().min(1).max(CONTENT_LIMITS.hintTextMaxLength),
@@ -102,6 +104,7 @@ const baseShape = {
     .default([]),
   hints: hintsSchema,
   feedback: exerciseFeedbackSchema,
+  solutionPolicy: z.enum(["after_attempt", "after_correct", "always"]).optional(),
   xp: z.number().int().min(CONTENT_LIMITS.xpMin).max(CONTENT_LIMITS.xpMax),
   license: licenseSchema,
   attribution: attributionSchema,
