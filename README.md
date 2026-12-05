@@ -8,8 +8,8 @@ TeachMeCode est en cours de construction. La v1 est une **tranche verticale Java
 
 ## État de la v1
 
-- [ ] Socle technique (auth, base, CI, sécurité)
-- [ ] Catalogue et contenu Java seedé
+- [x] Socle technique (auth, base, CI, sécurité)
+- [x] Catalogue et contenu Java seedé
 - [ ] Cinq types d'exercices et progression
 - [ ] Studio de création de cours
 - [ ] Studio de création d'exercices
@@ -18,6 +18,12 @@ TeachMeCode est en cours de construction. La v1 est une **tranche verticale Java
 - [ ] Contrats d'extension
 
 Suivi : [milestones GitHub](https://github.com/Tech-Me-Code/TeachMeCode/milestones).
+
+## Démo
+
+- Catalogue : <https://teachmecode.sunnathan.fr/cours>
+- Cours de démonstration : <https://teachmecode.sunnathan.fr/cours/decouvrir-java>
+- Première leçon : <https://teachmecode.sunnathan.fr/cours/decouvrir-java/lecons/m0-l1>
 
 ## Ce que la v1 fait — et ne fait pas
 

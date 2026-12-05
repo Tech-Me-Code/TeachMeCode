@@ -99,6 +99,8 @@ Règles :
 4. Le contenu est servi par l'adaptateur R2 en production, ou par le stockage local en développement.
 5. Les réponses non autorisées renvoient 404 pour ne pas révéler l'existence du média.
 
+Voir [`docs/adr/0005-media-storage.md`](adr/0005-media-storage.md).
+
 ## Versionnement
 
 - `courses` et `exercises` sont des identités stables.
