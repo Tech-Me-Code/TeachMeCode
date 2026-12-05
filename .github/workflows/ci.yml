@@ -88,6 +88,8 @@ jobs:
 
       - name: Unit tests
         run: pnpm test
+        env:
+          TEST_DATABASE_URL: postgresql://teachmecode:teachmecode@localhost:5432/teachmecode
 
       - name: Build
         run: pnpm build

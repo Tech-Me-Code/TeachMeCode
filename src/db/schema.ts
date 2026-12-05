@@ -1,6 +1,7 @@
 import { pgTable, text, timestamp } from "drizzle-orm/pg-core";
 
 export * from "./auth-schema";
+export * from "./content-schema";
 
 /**
  * Table de métadonnées applicatives.
