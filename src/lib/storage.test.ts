@@ -1,4 +1,4 @@
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -44,14 +44,16 @@ describe("resolveLocalMediaPath", () => {
 });
 
 describe("LocalStorage", () => {
-  it("reads a stored object and returns null when missing", async () => {
+  it("reads, writes and deletes an object", async () => {
     const directory = await mkdtemp(path.join(tmpdir(), "tmc-media-"));
     temporaryDirectories.push(directory);
-    await writeFile(path.join(directory, "image.webp"), new Uint8Array([1, 2, 3]));
 
     const storage = new LocalStorage(directory);
 
-    expect(Array.from((await storage.get("image.webp")) ?? [])).toEqual([1, 2, 3]);
-    expect(await storage.get("missing.webp")).toBeNull();
+    await storage.put("images/image.webp", new Uint8Array([1, 2, 3]));
+    expect(Array.from((await storage.get("images/image.webp")) ?? [])).toEqual([1, 2, 3]);
+
+    await storage.delete("images/image.webp");
+    expect(await storage.get("images/image.webp")).toBeNull();
   });
 });

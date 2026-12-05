@@ -27,7 +27,7 @@ Le suivi opérationnel vit dans les **milestones et issues GitHub** :
 - [x] Registre des langages et capacités.
 - [x] Catalogue, recherche, filtres.
 - [x] Page cours et rendu des leçons BlockNote.
-- [x] Route média protégée ; upload R2 prévu avec le studio (M3).
+- [x] Route média protégée ; upload Vercel Blob prévu avec le studio (M3).
 - [x] Vérification Java en CI.
 - [x] Fondation i18n `next-intl` et textes de l’interface migrés.
 
@@ -55,12 +55,12 @@ Le suivi opérationnel vit dans les **milestones et issues GitHub** :
 - [ ] BlockNote et blocs personnalisés.
 - [ ] Arborescence modules/leçons.
 - [ ] Sélecteur et référence d'exercices.
+- [ ] Upload d'images Vercel Blob et route média.
 - [ ] Aperçu apprenant et validation.
-- [ ] Brouillon, publication, snapshot immuable.
-- [ ] File de revue du premier contenu.
+- [ ] Brouillon, publication, version suivante et progression conservée.
 - [ ] E2E de création.
 
-**Sortie** : un créateur compose, prévisualise, soumet et publie un cours.
+**Sortie** : un créateur vérifié compose, prévisualise et publie un cours ; les autres créent des brouillons.
 
 ## M4 — Studio exercices
 
@@ -83,6 +83,7 @@ Le suivi opérationnel vit dans les **milestones et issues GitHub** :
 - [ ] Signalements contenu/utilisateur/image.
 - [ ] Masquage, dépublication, suspension.
 - [ ] Gestion utilisateurs, rôles, créateurs vérifiés.
+- [ ] File de revue du premier contenu et vérification du créateur.
 - [ ] Journal d'audit.
 - [ ] Quotas et rate limits.
 - [ ] E2E de modération.

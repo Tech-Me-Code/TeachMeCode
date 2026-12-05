@@ -40,7 +40,7 @@ L'interface affiche toujours les capacités réelles. Aucun bouton « Exécuter 
 - Tailwind CSS 4, shadcn/ui, BlockNote
 - PostgreSQL (Neon), Drizzle ORM
 - Better Auth, OAuth GitHub/Google
-- Cloudflare R2, `sharp`
+- Vercel Blob, `sharp`
 - Vitest, Playwright, axe-core
 - Vercel, GitHub Actions
 
@@ -125,7 +125,7 @@ src/
   features/     Modules fonctionnels
   domain/       Règles pures
   db/           Drizzle
-  lib/          Auth, R2, i18n, sécurité
+  lib/          Auth, Vercel Blob, i18n, sécurité
 content/        Contenus seedés et manifestes Java
 docs/           Architecture, contenu, sécurité, ADRs
 .opencode/      Skills projet pour les agents

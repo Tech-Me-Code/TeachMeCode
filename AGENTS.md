@@ -42,11 +42,11 @@ Le brief produit complet se trouve dans [`docs/brief-produit.md`](docs/brief-pro
 | Base de données  | PostgreSQL (Neon) + Drizzle ORM                          |
 | Authentification | Better Auth, OAuth GitHub/Google, plugin admin           |
 | Validation       | Zod                                                      |
-| Stockage média   | Cloudflare R2, SDK S3                                    |
+| Stockage média   | Vercel Blob privé, `sharp`                               |
 | Images           | `sharp` pour ré-encoder et supprimer les métadonnées     |
 | i18n             | `next-intl`, locale `fr`                                 |
 | Tests            | Vitest, Playwright, axe-core                             |
-| CI/CD            | GitHub Actions, Vercel, Neon, R2                         |
+| CI/CD            | GitHub Actions, Vercel, Neon, Vercel Blob                |
 
 ## Carte du dépôt
 
@@ -57,7 +57,7 @@ src/
   features/            Catalogue, apprentissage, studio, modération, compte
   domain/              TypeScript pur : exercices, contenu, XP, contrat runner
   db/                  Schéma Drizzle, client, requêtes
-  lib/                 Auth, R2, rate limiting, i18n, sécurité, utilitaires
+  lib/                 Auth, Vercel Blob, rate limiting, i18n, sécurité, utilitaires
 content/               Contenus seedés et manifestes de vérification Java
 docs/                  Brief, architecture, modèle de contenu, sécurité, ADRs
 scripts/               Seed, validation de contenu, vérification Java

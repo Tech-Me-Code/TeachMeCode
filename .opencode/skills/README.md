@@ -13,7 +13,7 @@ Chaque dossier contient un `SKILL.md` avec un `description` utilisé pour la dé
 | `ui-blocknote`        | Construire l'UI, les blocs BlockNote, l'accessibilité  |
 | `testing`             | Écrire des tests Vitest, Playwright, axe               |
 | `github-workflow`     | Issues, branches, PR, milestones, Definition of Done   |
-| `release-deploy`      | Déploiement Vercel/Neon/R2, migrations, rollback       |
+| `release-deploy`      | Déploiement Vercel/Neon/Blob, migrations, rollback     |
 | `java-content-verify` | Vérifier les extraits Java 21 en CI                    |
 
 ## Règles

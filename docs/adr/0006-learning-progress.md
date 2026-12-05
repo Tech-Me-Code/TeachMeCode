@@ -18,7 +18,7 @@ La v1 rend les cinq types d'exercices jouables. Une tentative doit produire un f
 - Une leçon est complétée quand tous ses exercices obligatoires sont réussis.
 - Une leçon sans exercice obligatoire peut être complétée manuellement.
 - La solution et l'explication sont filtrées selon `solutionPolicy`.
-- Les pages lisent la version courante en M2 ; l'inscription stocke la version au démarrage et la lecture versionnée complète est prévue en M3.
+- Les pages lisent la version courante en M2. En M3, une nouvelle version publiée est appliquée aux inscriptions ; les complétions sont conservées par `lessonId` et les tentatives des exercices inchangés suivent `exerciseVersionId`.
 
 ## Alternatives
 
@@ -36,4 +36,4 @@ La v1 rend les cinq types d'exercices jouables. Une tentative doit produire un f
 - Les tentatives sont la source de vérité pour l'XP et l'historique.
 - Le dashboard agrège les tentatives et les complétions sans télémétrie.
 - Le rate limiting des tentatives reste à ajouter en M5.
-- La lecture des versions épinglées et la migration de progression seront traitées en M3.
+- La lecture des versions épinglées reste hors périmètre : les étudiants suivent la version courante et la progression est conservée par IDs stables lors des publications.

@@ -1,9 +1,11 @@
-import { readFile } from "node:fs/promises";
+import { mkdir, readFile, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { GetObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import { del, get, put } from "@vercel/blob";
 
 export type StorageAdapter = {
   get(key: string): Promise<Uint8Array | null>;
+  put(key: string, data: Uint8Array, contentType: string): Promise<void>;
+  delete(key: string): Promise<void>;
 };
 
 /**
@@ -50,75 +52,76 @@ export class LocalStorage implements StorageAdapter {
       throw error;
     }
   }
+
+  async put(key: string, data: Uint8Array): Promise<void> {
+    const file = resolveLocalMediaPath(this.root, key);
+    await mkdir(path.dirname(file), { recursive: true });
+    await writeFile(file, data);
+  }
+
+  async delete(key: string): Promise<void> {
+    const file = resolveLocalMediaPath(this.root, key);
+
+    try {
+      await unlink(file);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT") {
+        throw error;
+      }
+    }
+  }
 }
 
-export class R2Storage implements StorageAdapter {
-  private readonly client: S3Client;
+export class VercelBlobStorage implements StorageAdapter {
+  async get(key: string): Promise<Uint8Array | null> {
+    const result = await get(key, { access: "private", useCache: false });
 
-  constructor(
-    private readonly bucket: string,
-    accountId: string,
-    accessKeyId: string,
-    secretAccessKey: string,
-  ) {
-    this.client = new S3Client({
-      region: "auto",
-      endpoint: `https://${accountId}.r2.cloudflarestorage.com`,
-      credentials: { accessKeyId, secretAccessKey },
+    if (!result || result.statusCode !== 200 || !result.stream) {
+      return null;
+    }
+
+    const buffer = await new Response(result.stream).arrayBuffer();
+    return new Uint8Array(buffer);
+  }
+
+  async put(key: string, data: Uint8Array, contentType: string): Promise<void> {
+    await put(key, Buffer.from(data), {
+      access: "private",
+      addRandomSuffix: false,
+      allowOverwrite: false,
+      contentType,
     });
   }
 
-  async get(key: string): Promise<Uint8Array | null> {
-    try {
-      const result = await this.client.send(
-        new GetObjectCommand({
-          Bucket: this.bucket,
-          Key: key,
-        }),
-      );
-
-      if (!result.Body) {
-        return null;
-      }
-
-      return await result.Body.transformToByteArray();
-    } catch (error) {
-      const status = (error as { $metadata?: { httpStatusCode?: number } }).$metadata
-        ?.httpStatusCode;
-      const name = (error as { name?: string }).name;
-
-      if (status === 404 || name === "NoSuchKey" || name === "NotFound") {
-        return null;
-      }
-
-      throw error;
-    }
+  async delete(key: string): Promise<void> {
+    await del(key);
   }
+}
+
+/**
+ * Indique si un stockage durable est configuré. En production, l'absence de
+ * Blob doit désactiver les uploads plutôt que d'écrire sur un disque éphémère.
+ */
+export function isDurableStorageConfigured(): boolean {
+  return Boolean(process.env.BLOB_READ_WRITE_TOKEN);
 }
 
 let storage: StorageAdapter | undefined;
 
 /**
- * Choisit R2 si les quatre variables sont présentes, sinon un stockage local.
- * Le stockage local sert au développement et aux tests ; il n'est pas destiné
- * à la production.
+ * Choisit Vercel Blob si le token est présent, sinon un stockage local pour
+ * le développement et les tests.
  */
 export function getStorage(): StorageAdapter {
   if (storage) {
     return storage;
   }
 
-  const accountId = process.env.R2_ACCOUNT_ID;
-  const accessKeyId = process.env.R2_ACCESS_KEY_ID;
-  const secretAccessKey = process.env.R2_SECRET_ACCESS_KEY;
-  const bucket = process.env.R2_BUCKET;
-
-  if (accountId && accessKeyId && secretAccessKey && bucket) {
-    storage = new R2Storage(bucket, accountId, accessKeyId, secretAccessKey);
+  if (isDurableStorageConfigured()) {
+    storage = new VercelBlobStorage();
     return storage;
   }
 
-  const localRoot = localMediaRoot(process.env.MEDIA_LOCAL_DIR);
-  storage = new LocalStorage(localRoot);
+  storage = new LocalStorage(localMediaRoot(process.env.MEDIA_LOCAL_DIR));
   return storage;
 }

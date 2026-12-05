@@ -10,7 +10,7 @@ description: Revoir une fonctionnalité, une PR ou une architecture de TeachMeCo
 - Nouvelle Server Action, Route Handler ou requête privée.
 - Modification de l'authentification, des sessions, des rôles ou du bannissement.
 - Rendu de contenu utilisateur (BlockNote, Markdown, liens, images).
-- Upload de fichier, URL signée, bucket R2.
+- Upload de fichier, URL signée, store Blob privé.
 - Publication, modération, signalement, export ou suppression de compte.
 - Avant une mise en public ou une revue de sécurité.
 

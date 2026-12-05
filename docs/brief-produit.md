@@ -919,7 +919,7 @@ L’agent de développement est chargé de comparer les options et de choisir la
 | Langage de développement | TypeScript ou autre | À choisir |
 | Backend/serverless | Cloudflare Workers ou autre | À comparer |
 | Base de données | Cloudflare D1, PostgreSQL, SQLite ou autre | À comparer |
-| Stockage objet | Cloudflare R2 ou équivalent | Facultatif / à évaluer |
+| Stockage objet | Vercel Blob (retenu) | Intégré à Vercel, privé, inclus Hobby |
 | Éditeur | CodeMirror, Monaco ou autre | À comparer |
 | Authentification | Better Auth ou solution équivalente | À comparer |
 | ORM / accès données | Drizzle, Prisma ou SQL direct | À choisir |

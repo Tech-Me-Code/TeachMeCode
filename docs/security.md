@@ -104,7 +104,7 @@ Pas d'analytics, pas de cookie non essentiel, pas de publicité.
 ## Sauvegardes
 
 - Neon PITR.
-- Versioning R2 ou copie périodique.
+- Sauvegarde/versioning Blob ou copie périodique.
 - Test de restauration avant le lancement public.
 - Documentation de la procédure de rollback.
 
