@@ -25,7 +25,7 @@ Le suivi opérationnel vit dans les **milestones et issues GitHub** :
 - [x] Tables de contenu versionné.
 - [x] Seed des 2 modules de démonstration.
 - [x] Registre des langages et capacités.
-- [ ] Catalogue, recherche, filtres.
+- [x] Catalogue, recherche, filtres.
 - [ ] Page cours et rendu des leçons BlockNote.
 - [ ] Upload R2 et route média protégée.
 - [ ] Vérification Java en CI.

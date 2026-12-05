@@ -7,6 +7,7 @@ import { MobileNav } from "@/components/layout/mobile-nav";
 import { UserMenu } from "@/components/layout/user-menu";
 
 const links = [
+  { href: "/cours", key: "catalog", external: false },
   { href: "/#parcours", key: "parcours", external: false },
   { href: "/#roadmap", key: "roadmap", external: false },
   {
