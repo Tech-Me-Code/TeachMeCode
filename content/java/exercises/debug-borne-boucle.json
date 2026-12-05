@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "key": "debug-borne-boucle",
+  "type": "debug",
+  "languageId": "java",
+  "title": "La borne de trop",
+  "prompt": "Ce programme compile mais plante à l’exécution. Quelle ligne provoque l’erreur ?",
+  "difficulty": 2,
+  "tags": ["boucles", "tableaux", "erreurs"],
+  "payload": {
+    "code": "int[] notes = {12, 15, 9};\nfor (int i = 0; i <= notes.length; i++) {\n    System.out.println(notes[i]);\n}",
+    "question": "Quelle ligne provoque l’erreur d’exécution ?",
+    "options": [
+      { "id": "l1", "text": "Ligne 1" },
+      { "id": "l2", "text": "Ligne 2" },
+      { "id": "l3", "text": "Ligne 3" }
+    ]
+  },
+  "solution": {
+    "correctOptionId": "l2",
+    "explanation": "La condition i <= notes.length laisse passer i = 3, alors que les indices valides vont de 0 à 2."
+  },
+  "hints": [
+    { "order": 1, "text": "Les indices d’un tableau de trois cases vont de 0 à 2." },
+    { "order": 2, "text": "Regarde la condition de la boucle." }
+  ],
+  "feedback": {
+    "correct": "Oui, i <= notes.length dépasse la dernière case.",
+    "incorrect": "La condition doit être i < notes.length pour s’arrêter à l’indice 2.",
+    "byOption": {
+      "l1": "La déclaration du tableau est correcte.",
+      "l3": "L’affichage est correct si l’indice reste valide."
+    }
+  },
+  "xp": 20,
+  "license": "CC-BY-SA-4.0",
+  "attribution": { "authorName": "Tech-Me-Code" }
+}

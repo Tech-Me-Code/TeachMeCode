@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "key": "quiz-booleen",
+  "type": "quiz",
+  "languageId": "java",
+  "title": "Stocker vrai ou faux",
+  "prompt": "Quel type Java stocke les valeurs true et false ?",
+  "difficulty": 1,
+  "tags": ["types"],
+  "payload": {
+    "options": [
+      { "id": "a", "text": "boolean" },
+      { "id": "b", "text": "int" },
+      { "id": "c", "text": "String" },
+      { "id": "d", "text": "double" }
+    ],
+    "multiple": false
+  },
+  "solution": { "correctOptionIds": ["a"] },
+  "hints": [{ "order": 1, "text": "Ce type ne contient que deux valeurs possibles." }],
+  "feedback": {
+    "correct": "Oui : boolean contient true ou false.",
+    "incorrect": "Le type booléen de Java est boolean.",
+    "byOption": {
+      "b": "int stocke des entiers.",
+      "c": "String stocke du texte.",
+      "d": "double stocke des décimaux."
+    }
+  },
+  "xp": 10,
+  "license": "CC-BY-SA-4.0",
+  "attribution": { "authorName": "Tech-Me-Code" }
+}

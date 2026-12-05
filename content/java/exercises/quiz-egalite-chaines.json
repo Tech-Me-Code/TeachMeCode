@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "key": "quiz-egalite-chaines",
+  "type": "quiz",
+  "languageId": "java",
+  "title": "Comparer deux chaînes",
+  "prompt": "Quelle expression compare le contenu de deux String en Java ?",
+  "difficulty": 2,
+  "tags": ["chaines", "conditions"],
+  "payload": {
+    "options": [
+      { "id": "a", "text": "premier.equals(second)" },
+      { "id": "b", "text": "premier == second" },
+      { "id": "c", "text": "premier != second" },
+      { "id": "d", "text": "premier.compare(second)" }
+    ],
+    "multiple": false
+  },
+  "solution": { "correctOptionIds": ["a"] },
+  "hints": [
+    { "order": 1, "text": "== compare les références, pas le texte contenu." },
+    { "order": 2, "text": "La méthode equals est fournie par les objets String." }
+  ],
+  "feedback": {
+    "correct": "Exact : equals compare le contenu des chaînes.",
+    "incorrect": "Pour comparer le contenu de deux String, on utilise equals.",
+    "byOption": {
+      "b": "== compare les références, pas le contenu.",
+      "c": "!= teste une différence de références.",
+      "d": "La méthode compare n’existe pas sur String."
+    }
+  },
+  "xp": 15,
+  "license": "CC-BY-SA-4.0",
+  "attribution": { "authorName": "Tech-Me-Code" }
+}

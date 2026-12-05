@@ -21,10 +21,10 @@ Le suivi opérationnel vit dans les **milestones et issues GitHub** :
 
 **Objectif** : catalogue public et cours Java seedé.
 
-- [ ] Schémas Zod du cours et des exercices.
-- [ ] Tables de contenu versionné.
-- [ ] Seed des 2 modules de démonstration.
-- [ ] Registre des langages et capacités.
+- [x] Schémas Zod du cours et des exercices.
+- [x] Tables de contenu versionné.
+- [x] Seed des 2 modules de démonstration.
+- [x] Registre des langages et capacités.
 - [ ] Catalogue, recherche, filtres.
 - [ ] Page cours et rendu des leçons BlockNote.
 - [ ] Upload R2 et route média protégée.
@@ -117,7 +117,7 @@ Le suivi opérationnel vit dans les **milestones et issues GitHub** :
 
 ## Contenu Java v1
 
-- Module 0 — Découvrir un programme Java (3 leçons).
+- Module 0 — Découvrir un programme Java (4 leçons).
 - Module 1 — Variables et expressions (4 leçons).
 - Boss challenge de synthèse.
 - 20 exercices : 5 quiz, 4 predict, 4 Parsons, 4 fill, 3 debug.

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "key": "parsons-condition",
+  "type": "parsons",
+  "languageId": "java",
+  "title": "Condition d’admission",
+  "prompt": "Remets les lignes dans l’ordre pour afficher « Admis » si la note est au moins 10, sinon « Refusé ».",
+  "difficulty": 2,
+  "tags": ["conditions"],
+  "payload": {
+    "lines": [
+      { "id": "l1", "text": "int note = 12;" },
+      { "id": "l2", "text": "if (note >= 10) {" },
+      { "id": "l3", "text": "    System.out.println(\"Admis\");" },
+      { "id": "l4", "text": "} else {" },
+      { "id": "l5", "text": "    System.out.println(\"Refusé\");" },
+      { "id": "l6", "text": "}" }
+    ],
+    "distractors": [{ "id": "d1", "text": "if (note = 10) {" }]
+  },
+  "solution": { "order": ["l1", "l2", "l3", "l4", "l5", "l6"] },
+  "hints": [
+    { "order": 1, "text": "La comparaison utilise >=, pas =." },
+    { "order": 2, "text": "Le bloc else vient après l’accolade fermante du if." }
+  ],
+  "feedback": {
+    "correct": "Oui : la condition est correcte et les deux blocs sont ordonnés.",
+    "incorrect": "Utilise >= pour comparer et place le else après le premier bloc.",
+    "byOption": {
+      "d1": "= est une affectation, pas une comparaison."
+    }
+  },
+  "xp": 20,
+  "license": "CC-BY-SA-4.0",
+  "attribution": { "authorName": "Tech-Me-Code" }
+}

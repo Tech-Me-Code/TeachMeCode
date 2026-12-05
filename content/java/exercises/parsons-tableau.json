@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "key": "parsons-tableau",
+  "type": "parsons",
+  "languageId": "java",
+  "title": "Parcourir un tableau",
+  "prompt": "Remets les lignes dans l’ordre pour afficher chaque note du tableau.",
+  "difficulty": 3,
+  "tags": ["tableaux", "boucles"],
+  "payload": {
+    "lines": [
+      { "id": "l1", "text": "int[] notes = {12, 15, 9};" },
+      { "id": "l2", "text": "for (int i = 0; i < notes.length; i++) {" },
+      { "id": "l3", "text": "    System.out.println(notes[i]);" },
+      { "id": "l4", "text": "}" }
+    ],
+    "distractors": [{ "id": "d1", "text": "for (int i = 0; i <= notes.length; i++) {" }]
+  },
+  "solution": { "order": ["l1", "l2", "l3", "l4"] },
+  "hints": [
+    { "order": 1, "text": "Les indices valides vont de 0 à notes.length - 1." },
+    { "order": 2, "text": "La condition doit utiliser <, pas <=." }
+  ],
+  "feedback": {
+    "correct": "Oui : la boucle parcourt les indices 0, 1 et 2.",
+    "incorrect": "Utilise i < notes.length pour éviter l’indice hors limites.",
+    "byOption": {
+      "d1": "<= ferait accéder à notes[3], qui n’existe pas."
+    }
+  },
+  "xp": 25,
+  "license": "CC-BY-SA-4.0",
+  "attribution": { "authorName": "Tech-Me-Code" }
+}

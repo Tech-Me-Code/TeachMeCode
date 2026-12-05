@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "key": "parsons-somme-boucle",
+  "type": "parsons",
+  "languageId": "java",
+  "title": "Somme d’une boucle",
+  "prompt": "Remets les lignes dans l’ordre pour calculer la somme de 1 à 3 et l’afficher.",
+  "difficulty": 2,
+  "tags": ["boucles", "variables"],
+  "payload": {
+    "lines": [
+      { "id": "l1", "text": "int total = 0;" },
+      { "id": "l2", "text": "for (int i = 1; i <= 3; i++) {" },
+      { "id": "l3", "text": "    total += i;" },
+      { "id": "l4", "text": "}" },
+      { "id": "l5", "text": "System.out.println(total);" }
+    ],
+    "distractors": [{ "id": "d1", "text": "    total -= i;" }]
+  },
+  "solution": { "order": ["l1", "l2", "l3", "l4", "l5"] },
+  "hints": [
+    { "order": 1, "text": "Initialise total avant la boucle." },
+    { "order": 2, "text": "L’accolade fermante vient après l’instruction répétée." }
+  ],
+  "feedback": {
+    "correct": "Oui : total vaut 1 + 2 + 3 = 6.",
+    "incorrect": "Le total doit être initialisé à 0, puis augmenté de i dans la boucle.",
+    "byOption": {
+      "d1": "total -= i soustrairait au lieu d’additionner."
+    }
+  },
+  "xp": 20,
+  "license": "CC-BY-SA-4.0",
+  "attribution": { "authorName": "Tech-Me-Code" }
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "key": "quiz-division-entiere",
+  "type": "quiz",
+  "languageId": "java",
+  "title": "Division de deux entiers",
+  "prompt": "Que vaut l’expression 7 / 2 en Java lorsque les deux opérandes sont des int ?",
+  "difficulty": 1,
+  "tags": ["operateurs"],
+  "payload": {
+    "options": [
+      { "id": "a", "text": "3" },
+      { "id": "b", "text": "3.5" },
+      { "id": "c", "text": "4" },
+      { "id": "d", "text": "Une erreur de compilation" }
+    ],
+    "multiple": false
+  },
+  "solution": { "correctOptionIds": ["a"] },
+  "hints": [{ "order": 1, "text": "La division de deux int ne produit pas de partie décimale." }],
+  "feedback": {
+    "correct": "Oui : la division entière tronque la partie décimale, donc 7 / 2 vaut 3.",
+    "incorrect": "Avec deux int, Java effectue une division entière : 7 / 2 vaut 3.",
+    "byOption": {
+      "b": "3.5 serait obtenu avec au moins un double, par exemple 7.0 / 2.",
+      "c": "La division ne fait pas d’arrondi au supérieur.",
+      "d": "L’expression est valide."
+    }
+  },
+  "xp": 10,
+  "license": "CC-BY-SA-4.0",
+  "attribution": { "authorName": "Tech-Me-Code" }
+}

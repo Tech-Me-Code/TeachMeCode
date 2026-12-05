@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "key": "fill-seuil",
+  "type": "fill",
+  "languageId": "java",
+  "title": "Seuil d’admission",
+  "prompt": "Complète la comparaison pour qu’une note de 10 soit admise.",
+  "difficulty": 1,
+  "tags": ["conditions"],
+  "payload": {
+    "template": "int note = 10;\nif (note >= {{seuil}}) {\n    System.out.println(\"Admis\");\n}",
+    "blanks": [{ "id": "seuil", "caseSensitive": false, "trim": true }]
+  },
+  "solution": { "answers": { "seuil": ["10"] } },
+  "hints": [{ "order": 1, "text": "L’opérateur >= inclut la valeur de comparaison." }],
+  "feedback": {
+    "correct": "Oui, note >= 10 est vrai pour 10.",
+    "incorrect": "Le seuil est 10 : note >= 10 inclut la note 10."
+  },
+  "xp": 10,
+  "license": "CC-BY-SA-4.0",
+  "attribution": { "authorName": "Tech-Me-Code" }
+}

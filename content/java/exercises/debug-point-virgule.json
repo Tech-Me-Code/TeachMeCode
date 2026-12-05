@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "key": "debug-point-virgule",
+  "type": "debug",
+  "languageId": "java",
+  "title": "Le point-virgule oublié",
+  "prompt": "Ce programme ne compile pas. Quelle ligne est responsable ?",
+  "difficulty": 1,
+  "tags": ["erreurs"],
+  "payload": {
+    "code": "int age = 21\nSystem.out.println(age);",
+    "question": "Quelle ligne empêche la compilation ?",
+    "options": [
+      { "id": "l1", "text": "Ligne 1" },
+      { "id": "l2", "text": "Ligne 2" }
+    ]
+  },
+  "solution": {
+    "correctOptionId": "l1",
+    "explanation": "La déclaration de age ne se termine pas par un point-virgule."
+  },
+  "hints": [{ "order": 1, "text": "Chaque instruction Java se termine par ;." }],
+  "feedback": {
+    "correct": "Oui, il manque un point-virgule à la fin de la ligne 1.",
+    "incorrect": "La ligne 1 déclare age sans point-virgule final.",
+    "byOption": {
+      "l2": "La ligne 2 est correcte : l’instruction se termine par ;."
+    }
+  },
+  "xp": 10,
+  "license": "CC-BY-SA-4.0",
+  "attribution": { "authorName": "Tech-Me-Code" }
+}

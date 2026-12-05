@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "key": "debug-casse",
+  "type": "debug",
+  "languageId": "java",
+  "title": "La casse compte",
+  "prompt": "Ce programme ne compile pas. Quelle ligne est responsable ?",
+  "difficulty": 1,
+  "tags": ["erreurs"],
+  "payload": {
+    "code": "system.out.println(\"Bonjour\");",
+    "question": "Quelle ligne empêche la compilation ?",
+    "options": [
+      { "id": "l1", "text": "Ligne 1" },
+      { "id": "l2", "text": "Aucune erreur" }
+    ]
+  },
+  "solution": {
+    "correctOptionId": "l1",
+    "explanation": "Java est sensible à la casse : la classe s’écrit System avec une majuscule."
+  },
+  "hints": [{ "order": 1, "text": "Java distingue les majuscules et les minuscules." }],
+  "feedback": {
+    "correct": "Oui, system doit s’écrire System.",
+    "incorrect": "Le nom de la classe System commence par une majuscule.",
+    "byOption": {
+      "l2": "Le programme ne compile pas : system n’existe pas."
+    }
+  },
+  "xp": 10,
+  "license": "CC-BY-SA-4.0",
+  "attribution": { "authorName": "Tech-Me-Code" }
+}
