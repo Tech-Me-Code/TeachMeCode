@@ -8,6 +8,13 @@ import {
   type InlineContent,
   type LessonBlock,
 } from "@/domain/content/blocks";
+import type { LessonExerciseState } from "@/features/learning/attempts";
+import { ExerciseLoginGate } from "@/features/learning/components/exercise-login-gate";
+import {
+  ExercisePlayer,
+  type ExercisePlayerContext,
+} from "@/features/learning/components/exercise-player";
+import type { PlayerExercise } from "@/features/learning/queries";
 import { JavaCodeBlock } from "./java-code-block";
 
 type LessonLabels = {
@@ -19,6 +26,26 @@ type LessonLabels = {
     success: string;
     danger: string;
   };
+};
+
+export type LessonExerciseSlot = {
+  exercise: PlayerExercise;
+  state: LessonExerciseState;
+};
+
+type ExerciseLabels = {
+  loginTitle: string;
+  loginDescription: string;
+  loginCta: string;
+};
+
+type RenderContext = {
+  labels: LessonLabels;
+  exerciseLabels: ExerciseLabels;
+  exerciseSlots?: ReadonlyMap<string, LessonExerciseSlot>;
+  playerContext?: ExercisePlayerContext;
+  isAuthenticated: boolean;
+  loginRedirect: string;
 };
 
 const CALLOUT_ICONS = {
@@ -83,15 +110,21 @@ function renderInline(content: readonly InlineContent[], keyPrefix: string): Rea
   });
 }
 
-function renderChildren(blocks: readonly LessonBlock[], labels: LessonLabels, keyPrefix: string) {
+function renderChildren(
+  blocks: readonly LessonBlock[],
+  context: RenderContext,
+  keyPrefix: string,
+): ReactNode {
   return (
     <div className="mt-2 space-y-2">
-      {blocks.map((block, index) => renderBlock(block, labels, `${keyPrefix}-child-${index}`))}
+      {blocks.map((block, index) => renderBlock(block, context, `${keyPrefix}-child-${index}`))}
     </div>
   );
 }
 
-function renderBlock(block: LessonBlock, labels: LessonLabels, keyPrefix: string): ReactNode {
+function renderBlock(block: LessonBlock, context: RenderContext, keyPrefix: string): ReactNode {
+  const { labels } = context;
+
   switch (block.type) {
     case "paragraph":
       return (
@@ -99,7 +132,7 @@ function renderBlock(block: LessonBlock, labels: LessonLabels, keyPrefix: string
           {block.content.length > 0 ? (
             <p className="leading-relaxed">{renderInline(block.content, keyPrefix)}</p>
           ) : null}
-          {block.children ? renderChildren(block.children, labels, keyPrefix) : null}
+          {block.children ? renderChildren(block.children, context, keyPrefix) : null}
         </div>
       );
 
@@ -138,7 +171,7 @@ function renderBlock(block: LessonBlock, labels: LessonLabels, keyPrefix: string
           className="border-primary/40 text-muted-foreground my-4 border-l-4 pl-4 italic"
         >
           {renderInline(block.content, keyPrefix)}
-          {block.children ? renderChildren(block.children, labels, keyPrefix) : null}
+          {block.children ? renderChildren(block.children, context, keyPrefix) : null}
         </blockquote>
       );
 
@@ -158,7 +191,7 @@ function renderBlock(block: LessonBlock, labels: LessonLabels, keyPrefix: string
           </p>
           <div className="mt-2 text-sm leading-relaxed">
             {renderInline(block.content, keyPrefix)}
-            {block.children ? renderChildren(block.children, labels, keyPrefix) : null}
+            {block.children ? renderChildren(block.children, context, keyPrefix) : null}
           </div>
         </aside>
       );
@@ -188,9 +221,41 @@ function renderBlock(block: LessonBlock, labels: LessonLabels, keyPrefix: string
     case "divider":
       return <hr key={block.id} className="border-border/70 my-8" />;
 
-    case "exerciseRef":
-      // Le player d'exercices arrive avec M2. Aucun rendu factice en M1.
-      return null;
+    case "exerciseRef": {
+      const exerciseVersionId = block.props.exerciseVersionId;
+
+      if (!exerciseVersionId) {
+        return null;
+      }
+
+      if (!context.isAuthenticated) {
+        return (
+          <ExerciseLoginGate
+            key={block.id}
+            redirectTo={context.loginRedirect}
+            title={context.exerciseLabels.loginTitle}
+            description={context.exerciseLabels.loginDescription}
+            cta={context.exerciseLabels.loginCta}
+          />
+        );
+      }
+
+      const slot = context.exerciseSlots?.get(exerciseVersionId);
+
+      if (!slot || !context.playerContext) {
+        return null;
+      }
+
+      return (
+        <ExercisePlayer
+          key={block.id}
+          exercise={slot.exercise}
+          initialState={slot.state}
+          context={context.playerContext}
+          showHints={block.props.showHints}
+        />
+      );
+    }
 
     default:
       return null;
@@ -203,7 +268,7 @@ function isListBlock(block: LessonBlock): block is ListItemBlock {
   return block.type === "bulletListItem" || block.type === "numberedListItem";
 }
 
-function renderBlockList(blocks: readonly LessonBlock[], labels: LessonLabels): ReactNode[] {
+function renderBlockList(blocks: readonly LessonBlock[], context: RenderContext): ReactNode[] {
   const nodes: ReactNode[] = [];
   let index = 0;
 
@@ -238,7 +303,7 @@ function renderBlockList(blocks: readonly LessonBlock[], labels: LessonLabels): 
             <li key={item.id}>
               {renderInline(item.content, `${listType}-${itemIndex}`)}
               {item.children
-                ? renderChildren(item.children, labels, `${listType}-${itemIndex}`)
+                ? renderChildren(item.children, context, `${listType}-${itemIndex}`)
                 : null}
             </li>
           ))}
@@ -247,26 +312,50 @@ function renderBlockList(blocks: readonly LessonBlock[], labels: LessonLabels): 
       continue;
     }
 
-    nodes.push(renderBlock(block, labels, `block-${index}`));
+    nodes.push(renderBlock(block, context, `block-${index}`));
     index += 1;
   }
 
   return nodes;
 }
 
-export async function LessonBlocks({ blocks }: { blocks: readonly LessonBlock[] }) {
+export async function LessonBlocks({
+  blocks,
+  exerciseSlots,
+  playerContext,
+  isAuthenticated = false,
+  loginRedirect = "/connexion",
+}: {
+  blocks: readonly LessonBlock[];
+  exerciseSlots?: ReadonlyMap<string, LessonExerciseSlot>;
+  playerContext?: ExercisePlayerContext;
+  isAuthenticated?: boolean;
+  loginRedirect?: string;
+}) {
   const t = await getTranslations("lesson");
+  const exerciseT = await getTranslations("exercise");
 
-  const labels: LessonLabels = {
-    verified: t("verified"),
-    code: t("code"),
-    callout: {
-      info: t("callout.info"),
-      warning: t("callout.warning"),
-      success: t("callout.success"),
-      danger: t("callout.danger"),
+  const context: RenderContext = {
+    labels: {
+      verified: t("verified"),
+      code: t("code"),
+      callout: {
+        info: t("callout.info"),
+        warning: t("callout.warning"),
+        success: t("callout.success"),
+        danger: t("callout.danger"),
+      },
     },
+    exerciseLabels: {
+      loginTitle: exerciseT("loginTitle"),
+      loginDescription: exerciseT("loginDescription"),
+      loginCta: exerciseT("loginCta"),
+    },
+    exerciseSlots,
+    playerContext,
+    isAuthenticated,
+    loginRedirect,
   };
 
-  return <div className="flex flex-col gap-2">{renderBlockList(blocks, labels)}</div>;
+  return <div className="flex flex-col gap-2">{renderBlockList(blocks, context)}</div>;
 }

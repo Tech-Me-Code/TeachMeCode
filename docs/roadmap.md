@@ -37,13 +37,13 @@ Le suivi opérationnel vit dans les **milestones et issues GitHub** :
 
 **Objectif** : parcours complet jouable.
 
-- [ ] Contrat du moteur d'exercices.
-- [ ] Quiz, predict, Parsons, fill, debug.
-- [ ] Tentatives, feedback, indices, solution.
+- [x] Contrat du moteur d'exercices.
+- [x] Quiz, predict, Parsons, fill, debug.
+- [x] Tentatives, feedback, indices, solution.
 - [ ] Inscription, progression, reprise.
-- [ ] XP, niveaux, anti-farming.
+- [x] XP, niveaux, anti-farming.
 - [ ] Dashboard apprenant.
-- [ ] Tests des évaluateurs et réévaluation serveur.
+- [x] Tests des évaluateurs et réévaluation serveur.
 
 **Sortie** : un apprenant termine une leçon, reçoit du feedback, gagne de l'XP et retrouve sa progression.
 

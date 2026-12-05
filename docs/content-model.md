@@ -179,7 +179,7 @@ type ExerciseDefinition = {
 - Les liens sont revérifiés avant rendu et limités à `http`, `https` et `mailto`.
 - Le code Java est coloré côté serveur par un tokenizer du domaine.
 - Les images passent par `/api/media/[id]` ; un média non publié n'est pas public.
-- Les exercices référencés seront rendus par le player en M2 ; aucun rendu factice n'est affiché en M1.
+- Les exercices référencés sont rendus par le player ; la soumission et l'enregistrement de l'XP exigent une session authentifiée.
 
 ## Moteur d'évaluation
 

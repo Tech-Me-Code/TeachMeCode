@@ -1,0 +1,85 @@
+import { createHmac, randomUUID } from "node:crypto";
+import { Client } from "pg";
+
+export type TestSession = {
+  userId: string;
+  cookie: {
+    name: string;
+    value: string;
+    domain: string;
+    path: string;
+    httpOnly: boolean;
+    secure: boolean;
+    sameSite: "Lax";
+  };
+};
+
+const COOKIE_NAME = "better-auth.session_token";
+
+export function canCreateTestSession(): boolean {
+  return Boolean(process.env.DATABASE_URL && process.env.BETTER_AUTH_SECRET);
+}
+
+export async function createTestSession(): Promise<TestSession> {
+  const databaseUrl = process.env.DATABASE_URL;
+  const secret = process.env.BETTER_AUTH_SECRET;
+
+  if (!databaseUrl || !secret) {
+    throw new Error("DATABASE_URL et BETTER_AUTH_SECRET sont requis pour les tests authentifiés.");
+  }
+
+  const userId = randomUUID();
+  const sessionId = randomUUID();
+  const token = `${randomUUID()}${randomUUID()}`.replaceAll("-", "");
+  const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000);
+  const client = new Client({ connectionString: databaseUrl });
+
+  await client.connect();
+
+  try {
+    await client.query('insert into "user" (id, name, email) values ($1, $2, $3)', [
+      userId,
+      "E2E Learner",
+      `e2e-${userId}@example.org`,
+    ]);
+    await client.query(
+      "insert into session (id, expires_at, token, user_id) values ($1, $2, $3, $4)",
+      [sessionId, expiresAt, token, userId],
+    );
+  } finally {
+    await client.end();
+  }
+
+  const signature = createHmac("sha256", secret).update(token).digest("base64");
+  const value = encodeURIComponent(`${token}.${signature}`);
+
+  return {
+    userId,
+    cookie: {
+      name: COOKIE_NAME,
+      value,
+      domain: "127.0.0.1",
+      path: "/",
+      httpOnly: true,
+      secure: false,
+      sameSite: "Lax",
+    },
+  };
+}
+
+export async function deleteTestUser(userId: string): Promise<void> {
+  const databaseUrl = process.env.DATABASE_URL;
+
+  if (!databaseUrl) {
+    return;
+  }
+
+  const client = new Client({ connectionString: databaseUrl });
+  await client.connect();
+
+  try {
+    await client.query('delete from "user" where id = $1', [userId]);
+  } finally {
+    await client.end();
+  }
+}
