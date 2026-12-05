@@ -33,6 +33,7 @@ pnpm content:verify
 - `content:validate` vérifie les schémas, les identifiants, les références d'exercices et la correspondance entre les blocs `runnable` et le manifeste.
 - `content:verify` compile et exécute les extraits avec Java 21, hors plateforme.
 - Un JDK 21 est requis pour `content:verify` ; la CI utilise Temurin 21.
+- Les fixtures du vérificateur (sortie valide, sortie erronée, dossier vide) sont dans `scripts/content/fixtures/` et sont testées par le workflow.
 
 ## Règles
 

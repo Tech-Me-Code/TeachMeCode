@@ -49,3 +49,16 @@ jobs:
 
       - name: Compile and run Java snippets
         run: pnpm content:verify
+
+      - name: Verify a valid fixture
+        run: node scripts/content/verify-java.mjs scripts/content/fixtures/valid
+
+      - name: Reject an incorrect expected output
+        run: |
+          if node scripts/content/verify-java.mjs scripts/content/fixtures/invalid-output; then
+            echo "::error::Le script aurait dû rejeter une sortie incorrecte."
+            exit 1
+          fi
+
+      - name: Accept an empty content directory
+        run: node scripts/content/verify-java.mjs scripts/content/fixtures/empty

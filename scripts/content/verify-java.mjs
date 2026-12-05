@@ -5,7 +5,7 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from "node:f
 import { tmpdir } from "node:os";
 import path from "node:path";
 
-const CONTENT_DIR = path.resolve(process.cwd(), "content", "java");
+const CONTENT_DIR = path.resolve(process.cwd(), process.argv[2] ?? path.join("content", "java"));
 
 function walk(directory) {
   let entries;
