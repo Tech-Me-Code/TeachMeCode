@@ -7,6 +7,16 @@ export type StorageAdapter = {
 };
 
 /**
+ * Résout la racine du stockage local. Une variable vide ou composée d'espaces
+ * retombe sur le répertoire par défaut pour éviter de lire la racine du dépôt.
+ */
+export function localMediaRoot(configured: string | undefined): string {
+  const trimmed = configured?.trim();
+
+  return trimmed ? trimmed : path.resolve(process.cwd(), ".data", "media");
+}
+
+/**
  * Résout une clé de média locale en empêchant toute sortie du répertoire racine.
  */
 export function resolveLocalMediaPath(root: string, key: string): string {
@@ -108,7 +118,7 @@ export function getStorage(): StorageAdapter {
     return storage;
   }
 
-  const localRoot = process.env.MEDIA_LOCAL_DIR ?? path.resolve(process.cwd(), ".data", "media");
+  const localRoot = localMediaRoot(process.env.MEDIA_LOCAL_DIR);
   storage = new LocalStorage(localRoot);
   return storage;
 }

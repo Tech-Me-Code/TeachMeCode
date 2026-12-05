@@ -2,7 +2,7 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { LocalStorage, resolveLocalMediaPath } from "./storage";
+import { LocalStorage, localMediaRoot, resolveLocalMediaPath } from "./storage";
 
 const temporaryDirectories: string[] = [];
 
@@ -12,6 +12,20 @@ afterEach(async () => {
       .splice(0)
       .map((directory) => rm(directory, { recursive: true, force: true })),
   );
+});
+
+describe("localMediaRoot", () => {
+  it("falls back to the default directory for empty settings", () => {
+    const expected = path.resolve(process.cwd(), ".data", "media");
+
+    expect(localMediaRoot(undefined)).toBe(expected);
+    expect(localMediaRoot("")).toBe(expected);
+    expect(localMediaRoot("   ")).toBe(expected);
+  });
+
+  it("keeps a configured directory", () => {
+    expect(localMediaRoot("custom/media")).toBe("custom/media");
+  });
 });
 
 describe("resolveLocalMediaPath", () => {
