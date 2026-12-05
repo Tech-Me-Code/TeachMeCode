@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Code2, Globe, Loader2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { authClient } from "@/lib/auth-client";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -17,6 +18,7 @@ export function SignInButtons({
   google: boolean;
   redirectTo: string;
 }) {
+  const t = useTranslations("auth");
   const [pending, setPending] = useState<Provider | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -31,7 +33,7 @@ export function SignInButtons({
         errorCallbackURL: "/connexion",
       });
     } catch {
-      setError("La connexion a échoué. Réessaie dans quelques instants.");
+      setError(t("signInError"));
       setPending(null);
     }
   }
@@ -58,7 +60,7 @@ export function SignInButtons({
           ) : (
             <Code2 aria-hidden="true" />
           )}
-          Continuer avec GitHub
+          {t("github")}
         </Button>
       ) : null}
 
@@ -77,7 +79,7 @@ export function SignInButtons({
           ) : (
             <Globe aria-hidden="true" />
           )}
-          Continuer avec Google
+          {t("google")}
         </Button>
       ) : null}
     </div>

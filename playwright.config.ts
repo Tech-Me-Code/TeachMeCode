@@ -25,5 +25,13 @@ export default defineConfig({
     url: "http://127.0.0.1:3000",
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
+    env: {
+      // Les tests E2E ne dépendent pas de secrets OAuth locaux : ils vérifient
+      // l'état sans provider configuré, comme sur une installation neuve.
+      GITHUB_CLIENT_ID: "",
+      GITHUB_CLIENT_SECRET: "",
+      GOOGLE_CLIENT_ID: "",
+      GOOGLE_CLIENT_SECRET: "",
+    },
   },
 });
