@@ -20,7 +20,7 @@ describe("studio lesson blocks", () => {
       block({ id: "q1", type: "quote", content: [{ type: "text", text: "Citation" }] }),
     ]);
 
-    expect(sanitized.map((item) => item.type)).toEqual(["paragraph", "quote"]);
+    expect(sanitized.map((item) => item.type)).toEqual(["paragraph", "image", "quote"]);
     expect(isEditorBlock(sanitized[0]!)).toBe(true);
   });
 
@@ -50,6 +50,27 @@ describe("studio lesson blocks", () => {
 
     expect(callout).toMatchObject({ type: "callout", props: { variant: "info" } });
     expect(blockSchema.safeParse(callout).success).toBe(true);
+  });
+
+  it("keeps uploaded images and drops empty placeholders", () => {
+    const sanitized = sanitizeEditorBlocks([
+      block({
+        id: "img-1",
+        type: "image",
+        props: {
+          mediaId: "11111111-1111-4111-8111-111111111111",
+          alt: "Schéma",
+          caption: "Légende",
+        },
+      }),
+      block({ id: "img-2", type: "image", props: { mediaId: "", alt: "Vide" } }),
+    ]);
+
+    expect(sanitized).toHaveLength(1);
+    expect(sanitized[0]).toMatchObject({
+      type: "image",
+      props: { alt: "Schéma", caption: "Légende" },
+    });
   });
 
   it("sanitizes nested children recursively", () => {

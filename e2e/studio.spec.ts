@@ -1,5 +1,6 @@
 ﻿import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import sharp from "sharp";
 import { canCreateTestSession, createTestSession, deleteTestUser } from "./fixtures/auth";
 
 const describeAuthenticated = canCreateTestSession() ? test.describe : test.describe.skip;
@@ -145,6 +146,59 @@ describeAuthenticated("studio de création", () => {
       await expect(
         page.getByRole("heading", { level: 1, name: "Cours E2E publication v2" }),
       ).toBeVisible();
+    } finally {
+      await deleteTestUser(session.userId);
+    }
+  });
+
+  test("importe une image et la publie avec la leçon", async ({ page, context }) => {
+    test.setTimeout(120_000);
+    const session = await createTestSession({ verified: true });
+    await context.addCookies([session.cookie]);
+    const slug = `cours-image-e2e-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    const image = await sharp({
+      create: {
+        width: 8,
+        height: 8,
+        channels: 4,
+        background: { r: 20, g: 120, b: 200, alpha: 1 },
+      },
+    })
+      .png()
+      .toBuffer();
+
+    try {
+      await page.goto("/studio/cours/nouveau");
+      await page.getByLabel("Titre", { exact: true }).fill("Cours E2E image");
+      await page.getByLabel("Slug", { exact: true }).fill(slug);
+      await page.getByLabel("Description", { exact: true }).fill("Description image.");
+      await page.getByLabel("Objectifs", { exact: true }).fill("Objectif image.");
+      await page.getByRole("button", { name: "Créer le brouillon" }).click();
+
+      await expect(page).toHaveURL(/\/studio\/cours\/[0-9a-f-]+$/, { timeout: 15_000 });
+      await page.getByRole("button", { name: "Insérer une image" }).click();
+      await page.getByLabel("Texte alternatif").fill("Schéma de test");
+      await page
+        .getByLabel("Choisir une image")
+        .setInputFiles({ name: "schema.png", mimeType: "image/png", buffer: image });
+
+      await expect(page.getByRole("img", { name: "Schéma de test" })).toBeVisible({
+        timeout: 20_000,
+      });
+
+      await page.getByRole("button", { name: "Enregistrer le brouillon" }).click();
+      await expect(page.getByText("Brouillon enregistré.")).toBeVisible();
+      await page.getByRole("button", { name: "Publier", exact: true }).click();
+      await expect(page.getByText("Cours publié en version 1.")).toBeVisible({
+        timeout: 20_000,
+      });
+
+      await page.goto(`/cours/${slug}`);
+      await page
+        .getByRole("link", { name: /Leçon 1/ })
+        .first()
+        .click();
+      await expect(page.getByRole("img", { name: "Schéma de test" })).toBeVisible();
     } finally {
       await deleteTestUser(session.userId);
     }

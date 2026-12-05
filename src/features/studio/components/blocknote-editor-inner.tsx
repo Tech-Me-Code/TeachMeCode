@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
+import Image from "next/image";
 import { BlockNoteSchema, defaultBlockSpecs, type PartialBlock } from "@blocknote/core";
 import {
   createReactBlockSpec,
@@ -11,6 +12,7 @@ import { BlockNoteView } from "@blocknote/shadcn";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import type { LessonBlock } from "@/domain/content/blocks";
+import { uploadMediaAction } from "@/features/media/actions";
 import { CALLOUT_VARIANTS, sanitizeEditorBlocks, type RawEditorBlock } from "../lesson-blocks";
 
 const calloutConfig = {
@@ -61,6 +63,119 @@ const calloutBlock = createReactBlockSpec(calloutConfig, {
   render: CalloutRender,
 });
 
+const imageConfig = {
+  type: "image",
+  propSchema: {
+    mediaId: { default: "" },
+    alt: { default: "" },
+    caption: { default: "" },
+  },
+  content: "none",
+} as const;
+
+function ImageRender({ block, editor }: ReactCustomBlockRenderProps<typeof imageConfig>) {
+  const t = useTranslations("studio.editor");
+  const [alt, setAlt] = useState(block.props.alt);
+  const [caption, setCaption] = useState(block.props.caption);
+  const [error, setError] = useState<string | null>(null);
+  const [pending, startTransition] = useTransition();
+
+  function updateAlt(value: string) {
+    setAlt(value);
+    editor.updateBlock(block, { props: { alt: value } });
+  }
+
+  function updateCaption(value: string) {
+    setCaption(value);
+    editor.updateBlock(block, { props: { caption: value } });
+  }
+
+  function handleFile(file: File | undefined) {
+    if (!file) {
+      return;
+    }
+
+    startTransition(async () => {
+      setError(null);
+      const formData = new FormData();
+      formData.set("file", file);
+      formData.set("alt", alt);
+      const result = await uploadMediaAction(formData);
+
+      if (!result.ok) {
+        setError(result.message);
+        return;
+      }
+
+      editor.updateBlock(block, {
+        props: { mediaId: result.id, alt, caption },
+      });
+    });
+  }
+
+  return (
+    <figure className="border-border/70 bg-muted/20 my-2 flex w-full flex-col gap-3 rounded-lg border p-3">
+      {block.props.mediaId ? (
+        <div className="bg-muted relative aspect-video w-full overflow-hidden rounded border">
+          <Image
+            src={`/api/media/${block.props.mediaId}`}
+            alt={block.props.alt || t("imagePreview")}
+            fill
+            sizes="(min-width: 1024px) 640px, 100vw"
+            className="object-contain"
+            unoptimized
+          />
+        </div>
+      ) : (
+        <p className="text-muted-foreground text-xs">{t("imageChoose")}</p>
+      )}
+
+      <label className="grid gap-1 text-xs">
+        {t("imageAlt")}
+        <input
+          value={alt}
+          onChange={(event) => updateAlt(event.target.value)}
+          maxLength={300}
+          className="border-input bg-background h-8 rounded border px-2 text-sm"
+        />
+        <span className="text-muted-foreground">{t("imageAltHint")}</span>
+      </label>
+
+      <label className="grid gap-1 text-xs">
+        {t("imageCaption")}
+        <input
+          value={caption}
+          onChange={(event) => updateCaption(event.target.value)}
+          maxLength={500}
+          className="border-input bg-background h-8 rounded border px-2 text-sm"
+        />
+      </label>
+
+      <div className="flex flex-wrap items-center gap-2">
+        <input
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          aria-label={block.props.mediaId ? t("imageReplace") : t("imageChoose")}
+          disabled={pending}
+          onChange={(event) => handleFile(event.target.files?.[0])}
+          className="text-muted-foreground max-w-full text-xs"
+        />
+        {pending ? <span className="text-xs">{t("imageUploading")}</span> : null}
+      </div>
+
+      {error ? (
+        <p role="alert" className="text-destructive text-xs">
+          {error || t("imageUploadError")}
+        </p>
+      ) : null}
+    </figure>
+  );
+}
+
+const imageBlock = createReactBlockSpec(imageConfig, {
+  render: ImageRender,
+});
+
 const schema = BlockNoteSchema.create({
   blockSpecs: {
     paragraph: defaultBlockSpecs.paragraph,
@@ -71,8 +186,15 @@ const schema = BlockNoteSchema.create({
     quote: defaultBlockSpecs.quote,
     divider: defaultBlockSpecs.divider,
     callout: calloutBlock(),
+    image: imageBlock(),
   },
 });
+
+type EditorPartialBlock = PartialBlock<
+  typeof schema.blockSchema,
+  typeof schema.inlineContentSchema,
+  typeof schema.styleSchema
+>;
 
 function toPartialBlocks(blocks: readonly LessonBlock[]): PartialBlock[] {
   const converted = sanitizeEditorBlocks(blocks as unknown as RawEditorBlock[]);
@@ -123,28 +245,31 @@ export default function BlockNoteEditorInner({
     onChange(next);
   }
 
-  function insertCallout() {
+  function insertAfterCursor(block: EditorPartialBlock) {
     try {
       const current = editor.getTextCursorPosition().block;
-      editor.insertBlocks(
-        [{ type: "callout", props: { variant: "info" }, content: [] }],
-        current,
-        "after",
-      );
+      editor.insertBlocks([block], current, "after");
     } catch {
-      editor.insertBlocks(
-        [{ type: "callout", props: { variant: "info" }, content: [] }],
-        editor.document[0]!,
-        "after",
-      );
+      editor.insertBlocks([block], editor.document[0]!, "after");
     }
+  }
+
+  function insertCallout() {
+    insertAfterCursor({ type: "callout", props: { variant: "info" }, content: [] });
+  }
+
+  function insertImage() {
+    insertAfterCursor({ type: "image", props: { mediaId: "", alt: "", caption: "" } });
   }
 
   return (
     <div className="flex flex-col gap-3">
-      <div>
+      <div className="flex flex-wrap gap-2">
         <Button type="button" variant="outline" size="sm" onClick={insertCallout}>
           {t("insertCallout")}
+        </Button>
+        <Button type="button" variant="outline" size="sm" onClick={insertImage}>
+          {t("insertImage")}
         </Button>
       </div>
       <div className="border-border/70 rounded-lg border p-2">

@@ -54,6 +54,20 @@ export function collectCourseExerciseReferences(course: CourseDraft): CourseExer
   return references;
 }
 
+export function collectCourseMediaIds(course: CourseDraft): string[] {
+  const ids = new Set<string>();
+
+  walkLessons(course, (lesson) => {
+    walkBlocks(lesson.blocks, (block) => {
+      if (block.type === "image" && block.props.mediaId) {
+        ids.add(block.props.mediaId);
+      }
+    });
+  });
+
+  return [...ids];
+}
+
 export function courseContentHash(course: CourseDraft): string {
   return createHash("sha256").update(stableStringify(course)).digest("hex");
 }
