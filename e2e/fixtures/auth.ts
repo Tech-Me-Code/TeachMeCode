@@ -83,19 +83,31 @@ export async function deleteTestUser(userId: string): Promise<void> {
       "delete from enrollments where course_id in (select id from courses where author_id = $1)",
       [userId],
     );
+    await client.query("delete from exercise_attempts where user_id = $1", [userId]);
     await client.query("begin");
     await client.query(
       "alter table course_versions disable trigger course_versions_no_update_delete",
+    );
+    await client.query(
+      "alter table exercise_versions disable trigger exercise_versions_no_update_delete",
     );
     await client.query(
       "delete from course_versions where course_id in (select id from courses where author_id = $1)",
       [userId],
     );
     await client.query(
+      "delete from exercise_versions where exercise_id in (select id from exercises where author_id = $1)",
+      [userId],
+    );
+    await client.query(
       "alter table course_versions enable trigger course_versions_no_update_delete",
+    );
+    await client.query(
+      "alter table exercise_versions enable trigger exercise_versions_no_update_delete",
     );
     await client.query("commit");
     await client.query("delete from courses where author_id = $1", [userId]);
+    await client.query("delete from exercises where author_id = $1", [userId]);
     await client.query("delete from media where owner_id = $1", [userId]);
     await client.query('delete from "user" where id = $1', [userId]);
   } catch (error) {

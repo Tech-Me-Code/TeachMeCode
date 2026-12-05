@@ -66,7 +66,7 @@ Le suivi opérationnel vit dans les **milestones et issues GitHub** :
 
 **Objectif** : créer les cinq types d'exercices.
 
-- [ ] Shell de builder et validation commune.
+- [x] Shell de builder et validation commune.
 - [ ] Quiz + predict.
 - [ ] Parsons + fill.
 - [ ] Debug.

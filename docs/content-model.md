@@ -173,6 +173,19 @@ type ExerciseDefinition = {
 }
 ```
 
+### Brouillon d’exercice
+
+Le studio stocke un brouillon partiel dans `exercise_drafts.document` :
+
+- champs communs et champs spécifiques au type ;
+- valeurs vides autorisées pour permettre une sauvegarde progressive ;
+- type verrouillé après la création ;
+- clé stable générée par le serveur (`exo-<uuid>`) ;
+- transformation en définition complète par `buildExerciseDefinition` ;
+- validation finale par `exerciseDefinitionSchema` avant l’aperçu et la publication.
+
+Le brouillon ne contient ni attribution éditable ni licence modifiable : l’auteur vient de la session et la licence est fixée à CC BY-SA 4.0.
+
 ## Rendu
 
 - Les blocs JSON sont rendus par des composants React, jamais par du HTML brut.

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BookOpen, PenSquare, Plus } from "lucide-react";
+import { BookOpen, Dumbbell, PenSquare, Plus } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/layout/container";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -48,12 +48,20 @@ export default async function StudioPage() {
           <h1 className="text-3xl font-bold tracking-tight">{t("title")}</h1>
           <p className="text-muted-foreground mt-2 max-w-2xl text-sm">{t("description")}</p>
         </div>
-        <Button asChild>
-          <Link href="/studio/cours/nouveau">
-            <Plus aria-hidden="true" />
-            {t("newCourse")}
-          </Link>
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button asChild variant="outline">
+            <Link href="/studio/exercices">
+              <Dumbbell aria-hidden="true" />
+              {t("exercisesLink")}
+            </Link>
+          </Button>
+          <Button asChild>
+            <Link href="/studio/cours/nouveau">
+              <Plus aria-hidden="true" />
+              {t("newCourse")}
+            </Link>
+          </Button>
+        </div>
       </header>
 
       <Alert>
