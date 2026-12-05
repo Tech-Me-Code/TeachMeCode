@@ -86,6 +86,8 @@ Règles :
 
 En M2, les lectures utilisent la version courante du cours. L'inscription stocke la version au moment du démarrage ; la lecture versionnée complète arrive en M3.
 
+Voir [`docs/adr/0006-learning-progress.md`](adr/0006-learning-progress.md).
+
 ### Publication d'un cours
 
 1. Le brouillon est validé (schéma, références, blocs, exercices).
