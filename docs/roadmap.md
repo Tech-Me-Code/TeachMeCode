@@ -51,8 +51,8 @@ Le suivi opérationnel vit dans les **milestones et issues GitHub** :
 
 **Objectif** : créer un cours depuis l'interface.
 
-- [ ] Liste et création de cours.
-- [ ] BlockNote et blocs personnalisés.
+- [x] Liste et création de cours.
+- [x] BlockNote et blocs personnalisés.
 - [x] Arborescence modules/leçons.
 - [x] Sélecteur et référence d'exercices.
 - [ ] Upload d'images Vercel Blob et route média.

@@ -406,7 +406,18 @@
       "draftInfo": "Brouillon · révision {revision}",
       "publishedInfo": "Cours publié · version courante",
       "backToList": "Retour au studio",
-      "notReady": "L’éditeur de leçons BlockNote arrive à l’étape suivante.",
+      "contentTitle": "Contenu de la leçon",
+      "contentDescription": "Écris le texte, le code et les encadrés. Les exercices restent gérés dans le programme.",
+      "insertCallout": "Insérer un encadré",
+      "calloutLabel": "Encadré",
+      "calloutVariant": "Type d’encadré",
+      "calloutVariants": {
+        "info": "Information",
+        "warning": "Attention",
+        "success": "Point clé",
+        "danger": "Erreur fréquente"
+      },
+      "preservedContent": "Les exercices et images existants sont conservés et ne sont pas modifiés dans cet éditeur.",
       "module": "Module {index}",
       "lesson": "Leçon {index}"
     },
@@ -419,6 +430,7 @@
       "moduleTitle": "Titre du module",
       "lessonTitle": "Titre de la leçon",
       "addLesson": "Ajouter une leçon",
+      "editContent": "Éditer le contenu",
       "moveUp": "Monter",
       "moveDown": "Descendre",
       "deleteModule": "Supprimer le module {title}",
