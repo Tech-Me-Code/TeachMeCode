@@ -178,6 +178,15 @@ type ExerciseDefinition = {
 - Les images passent par `/api/media/[id]` ; un média non publié n'est pas public.
 - Les exercices référencés seront rendus par le player en M2 ; aucun rendu factice n'est affiché en M1.
 
+## Moteur d'évaluation
+
+- `evaluateExercise(definition, answer)` est pur, déterministe et sans dépendance UI, DB ou réseau.
+- Chaque type possède un schéma de réponse et un évaluateur enregistré dans `EXERCISE_EVALUATORS`.
+- Les statuts possibles sont `correct`, `incorrect`, `invalid_answer` et `invalid_definition`.
+- Une réponse vide ou malformée produit un feedback, jamais une exception.
+- Une définition invalide est rejetée avant évaluation.
+- La solution structurée est retournée par l'évaluateur ; le serveur décide ensuite de l'exposer à l'apprenant selon la politique de contenu.
+
 ## Versionnement
 
 | Élément  | Identité           | Version                           |
