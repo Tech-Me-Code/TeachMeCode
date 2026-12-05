@@ -201,6 +201,21 @@ Règles :
 - licence et attribution ;
 - cohérence des indices et feedbacks.
 
+### Limites
+
+Les limites sont centralisées dans `src/domain/content/limits.ts` : 160 caractères pour un titre, 64 Kio pour le document d'une leçon, 20 000 caractères pour un extrait de code, 12 options par exercice, 8 indices, 40 lignes Parsons.
+
+### Identifiants
+
+- Les cours, modules, leçons et exercices utilisent des slugs stables (`decouvrir-java`, `module-0`, `lecon-1`).
+- Les identités en base sont dérivées en UUID v5 déterministes (`contentId`) pour rester stables entre redéploiements.
+- Les blocs ont un identifiant unique dans leur leçon ; les doublons sont rejetés.
+- Les références d'exercice utilisent `exerciseKey` dans les sources et `exerciseVersionId` dans les snapshots publiés.
+
+### Liens
+
+Les liens des blocs acceptent uniquement `http`, `https` et `mailto`. Les autres schémas sont rejetés à la validation.
+
 `pnpm content:verify` compile et exécute les extraits `runnable` avec Java 21.
 
 ## Publication
