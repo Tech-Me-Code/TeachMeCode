@@ -20,7 +20,9 @@ export function canCreateTestSession(): boolean {
   return Boolean(process.env.DATABASE_URL && process.env.BETTER_AUTH_SECRET);
 }
 
-export async function createTestSession(): Promise<TestSession> {
+export async function createTestSession(
+  options: { verified?: boolean } = {},
+): Promise<TestSession> {
   const databaseUrl = process.env.DATABASE_URL;
   const secret = process.env.BETTER_AUTH_SECRET;
 
@@ -37,11 +39,10 @@ export async function createTestSession(): Promise<TestSession> {
   await client.connect();
 
   try {
-    await client.query('insert into "user" (id, name, email) values ($1, $2, $3)', [
-      userId,
-      "E2E Learner",
-      `e2e-${userId}@example.org`,
-    ]);
+    await client.query(
+      'insert into "user" (id, name, email, creator_verified_at) values ($1, $2, $3, $4)',
+      [userId, "E2E Learner", `e2e-${userId}@example.org`, options.verified ? new Date() : null],
+    );
     await client.query(
       "insert into session (id, expires_at, token, user_id) values ($1, $2, $3, $4)",
       [sessionId, expiresAt, token, userId],
@@ -78,6 +79,7 @@ export async function deleteTestUser(userId: string): Promise<void> {
   await client.connect();
 
   try {
+    await client.query("delete from courses where author_id = $1", [userId]);
     await client.query('delete from "user" where id = $1', [userId]);
   } finally {
     await client.end();

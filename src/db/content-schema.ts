@@ -169,6 +169,7 @@ export const courseDrafts = pgTable(
       .primaryKey()
       .references(() => courses.id, { onDelete: "cascade" }),
     document: jsonb("document").$type<CourseDraft>().notNull(),
+    revision: integer("revision").notNull().default(0),
     basedOnVersionId: uuid("based_on_version_id").references(() => courseVersions.id, {
       onDelete: "set null",
     }),
